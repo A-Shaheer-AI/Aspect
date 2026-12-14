@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { after } from "next/server";
 import { sanitizePhoneInput } from "@/lib/phone";
 
 const resend = new Resend(process.env.RESEND_API_KEY || "dummy_key");
@@ -163,36 +164,42 @@ export async function sendLeadEmail(data: LeadEmailData) {
         // Sanitize phone: strip accidental UK (+44) extension from browser autofill; never attach extensions
         const sanitizedPhone = sanitizePhoneInput(data.phone);
 
-        // Ingest lead profile and trigger automatic warm-up SMS
-        try {
-            const { ingestLead } = await import("@/lib/leads/ingest");
-            await ingestLead({
-                name: data.name,
-                phone: sanitizedPhone,
-                email: data.email,
-                suburb: data.suburb,
-                serviceType: serviceLabel,
-                storeys: data.storeys,
-                scope: data.scope,
-                bedrooms: data.bedrooms,
-                condition: data.condition,
-                selectedTier: data.selectedTier,
-                priceEstimate: data.priceEstimate,
-                message: data.message || data.flexibleNotes,
-                sourceUrl: displaySubmission,
-                landingUrl: displayLanding,
-                submissionUrl: displaySubmission,
-                referrer: extractedReferrer,
-                fullQuery: extractedFullQuery,
-                sourceSummary: displaySource,
-                formName: displayForm,
-                gclid: extractedGclid,
-                keyword: extractedKeyword,
-                device: extractedDevice,
-            });
-        } catch (leadErr) {
-            console.error("Auto-reply lead ingestion error:", leadErr);
-        }
+        // Ingest the lead profile and trigger the automatic warm-up SMS in the
+        // background. ingestLead() deliberately waits for the 4-minute safety
+        // window before texting the lead, so awaiting it here would keep every
+        // form submission (and this email notification) pending for minutes.
+        // `after()` lets the form resolve as soon as the email is sent.
+        after(async () => {
+            try {
+                const { ingestLead } = await import("@/lib/leads/ingest");
+                await ingestLead({
+                    name: data.name,
+                    phone: sanitizedPhone,
+                    email: data.email,
+                    suburb: data.suburb,
+                    serviceType: serviceLabel,
+                    storeys: data.storeys,
+                    scope: data.scope,
+                    bedrooms: data.bedrooms,
+                    condition: data.condition,
+                    selectedTier: data.selectedTier,
+                    priceEstimate: data.priceEstimate,
+                    message: data.message || data.flexibleNotes,
+                    sourceUrl: displaySubmission,
+                    landingUrl: displayLanding,
+                    submissionUrl: displaySubmission,
+                    referrer: extractedReferrer,
+                    fullQuery: extractedFullQuery,
+                    sourceSummary: displaySource,
+                    formName: displayForm,
+                    gclid: extractedGclid,
+                    keyword: extractedKeyword,
+                    device: extractedDevice,
+                });
+            } catch (leadErr) {
+                console.error("Auto-reply lead ingestion error:", leadErr);
+            }
+        });
 
         // Build email HTML
         const htmlContent = `
