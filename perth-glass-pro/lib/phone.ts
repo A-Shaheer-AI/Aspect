@@ -44,3 +44,15 @@ export function normalizePhoneNumber(val: string): string {
     return sanitizePhoneInput(val).trim();
 }
 
+/**
+ * Basic sanity check for a phone input. Accepts spaces, brackets, dashes and
+ * an optional leading +, but requires 8-12 digits so strings like "abc" or a
+ * single character are not accepted as a lead phone number.
+ */
+export function isValidPhoneInput(val: string): boolean {
+    const cleaned = sanitizePhoneInput(val).trim();
+    if (!cleaned) return false;
+    if (!/^[0-9+\s().-]+$/.test(cleaned)) return false;
+    const digits = cleaned.replace(/\D/g, "");
+    return digits.length >= 8 && digits.length <= 12;
+}

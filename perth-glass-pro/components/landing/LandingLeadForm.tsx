@@ -8,6 +8,7 @@ export interface LandingLeadFormProps {
     formData: { name: string; phone: string; suburb: string; promo?: string };
     setFormData: (d: { name: string; phone: string; suburb: string; promo?: string }) => void;
     onSubmit: () => void;
+    error?: string | null;
     dark?: boolean;
     includeTracks?: boolean;
     setIncludeTracks?: (v: boolean) => void;
@@ -18,6 +19,7 @@ export function LeadForm({
     formData,
     setFormData,
     onSubmit,
+    error,
     dark = false,
     showPromo = true,
     includeTracks = false,
@@ -57,6 +59,14 @@ export function LeadForm({
             <input type="hidden" name="source" value="landing-lead-form" />
             <input type="hidden" name="service" value="Residential Window Cleaning" />
             <input type="hidden" name="tracksAddon" value={includeTracks ? "Yes - Deep Track Detailing" : "No"} />
+            <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-px w-px opacity-0"
+            />
             {fields
                 .filter((f) => !(f.key === "promo" && !showPromo))
                 .map((f) => (
@@ -114,6 +124,11 @@ export function LeadForm({
             >
                 Send Me a Quote ➔
             </button>
+            {error && (
+                <p role="alert" className={`text-xs font-medium text-center ${dark ? "text-red-300" : "text-red-600"}`}>
+                    {error}
+                </p>
+            )}
             <p className="text-center text-xs mt-1" style={{ color: dark ? "rgba(255,255,255,0.45)" : "#aaa" }}>
                 🔒 We never share your details
             </p>

@@ -2,9 +2,20 @@
 
 import { Resend } from "resend";
 import { after } from "next/server";
-import { sanitizePhoneInput } from "@/lib/phone";
+import { headers } from "next/headers";
+import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
+import { checkRateLimit, getClientIpFromHeaders } from "@/lib/rate-limit";
 
 const resend = new Resend(process.env.RESEND_API_KEY || "dummy_key");
+
+function escapeHtml(value: unknown): string {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
 
 export interface LeadEmailData {
     name: string;
@@ -45,13 +56,39 @@ export interface LeadEmailData {
     utmContent?: string;
     device?: string;
     landingTime?: string;
+    honeypot?: string;
 }
 
 export async function sendLeadEmail(data: LeadEmailData) {
     try {
+        // Silently drop submissions that filled the hidden honeypot field.
+        if (data.honeypot) {
+            return { success: true };
+        }
+
         // Validate required fields
         if (!data.name || !data.phone) {
             return { success: false, error: "Name and phone are required" };
+        }
+
+        // Sanitize phone: strip accidental UK (+44) extension from browser autofill; never attach extensions
+        const sanitizedPhone = sanitizePhoneInput(data.phone);
+        if (!isValidPhoneInput(sanitizedPhone)) {
+            return { success: false, error: "Please enter a valid phone number" };
+        }
+
+        // Per-IP and per-phone throttling to stop form spam / SMS-cost abuse.
+        const requestHeaders = await headers();
+        const clientIp = getClientIpFromHeaders(requestHeaders);
+        const phoneKey = sanitizedPhone.replace(/\D/g, "");
+        if (
+            !checkRateLimit(`lead:ip:${clientIp}`, 8, 10 * 60 * 1000)
+            || !checkRateLimit(`lead:phone:${phoneKey}`, 5, 30 * 60 * 1000)
+        ) {
+            return {
+                success: false,
+                error: "Too many requests. Please wait a few minutes or call 0426 996 192.",
+            };
         }
 
         const toEmail = process.env.MY_EMAIL;
@@ -62,7 +99,8 @@ export async function sendLeadEmail(data: LeadEmailData) {
 
         // Build email subject
         const serviceLabel = data.serviceType || data.selectedTier || "General Inquiry";
-        const subject = `🏠 New Lead: ${data.name} - ${serviceLabel}`;
+        const subjectName = String(data.name).replace(/[\r\n]+/g, " ").trim();
+        const subject = `🏠 New Lead: ${subjectName} - ${String(serviceLabel).replace(/[\r\n]+/g, " ").trim()}`;
 
         // Normalise attribution data
         const rawUrl = data.landingUrl || data.sourceUrl || data.submissionUrl || "";
@@ -161,9 +199,6 @@ export async function sendLeadEmail(data: LeadEmailData) {
             return notes || null;
         })();
 
-        // Sanitize phone: strip accidental UK (+44) extension from browser autofill; never attach extensions
-        const sanitizedPhone = sanitizePhoneInput(data.phone);
-
         // Ingest the lead profile and trigger the automatic warm-up SMS in the
         // background. ingestLead() deliberately waits for the 4-minute safety
         // window before texting the lead, so awaiting it here would keep every
@@ -201,6 +236,32 @@ export async function sendLeadEmail(data: LeadEmailData) {
             }
         });
 
+        // Escape every user-supplied / request-derived value before putting it
+        // into the notification email HTML.
+        const safe = {
+            name: escapeHtml(data.name),
+            phone: escapeHtml(sanitizedPhone),
+            email: escapeHtml(data.email),
+            suburb: escapeHtml(data.suburb),
+            storeys: escapeHtml(displayStoreys),
+            tier: escapeHtml(displayTier),
+            packagePrice: escapeHtml(displayPackagePrice),
+            scope: escapeHtml(displayScope),
+            bedrooms: escapeHtml(data.bedrooms),
+            condition: escapeHtml(data.condition),
+            source: escapeHtml(displaySource),
+            form: escapeHtml(displayForm),
+            landing: escapeHtml(displayLanding),
+            submission: escapeHtml(displaySubmission),
+            referrer: escapeHtml(extractedReferrer || "Direct Visit / No Referrer"),
+            gclid: escapeHtml(extractedGclid),
+            campaign: escapeHtml(extractedCampaign),
+            keyword: escapeHtml(extractedKeyword),
+            fullQuery: escapeHtml(extractedFullQuery),
+            device: escapeHtml(extractedDevice || "Desktop / Mobile"),
+            notes: escapeHtml(displayNotes),
+        };
+
         // Build email HTML
         const htmlContent = `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
@@ -215,21 +276,21 @@ export async function sendLeadEmail(data: LeadEmailData) {
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><strong>Name:</strong></td>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">
-                            ${data.name}</td>
+                            ${safe.name}</td>
                         </tr>
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><strong>Phone:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><a href="tel:${sanitizedPhone}" style="color: #D4AF37;">${sanitizedPhone}</a></td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><a href="tel:${safe.phone}" style="color: #D4AF37;">${safe.phone}</a></td>
                         </tr>
                         ${data.email ? `
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><strong>Email:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><a href="mailto:${data.email}" style="color: #D4AF37;">${data.email}</a></td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><a href="mailto:${safe.email}" style="color: #D4AF37;">${safe.email}</a></td>
                         </tr>
                         ` : ""}
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;"><strong>Suburb:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${data.suburb}</td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${safe.suburb}</td>
                         </tr>
                     </table>
 
@@ -239,14 +300,14 @@ export async function sendLeadEmail(data: LeadEmailData) {
                         ${displayStoreys ? `
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Storeys:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: #0F2B4C;">${displayStoreys}</td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: #0F2B4C;">${safe.storeys}</td>
                         </tr>
                         ` : ""}
                         ${displayTier ? `
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Selected Package:</strong></td>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #D4AF37;">
-                                ${displayTier}
+                                ${safe.tier}
                             </td>
                         </tr>
                         ` : ""}
@@ -254,26 +315,26 @@ export async function sendLeadEmail(data: LeadEmailData) {
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Package Rate:</strong></td>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: bold; color: #0F2B4C; font-size: 15px;">
-                                ${displayPackagePrice}
+                                ${safe.packagePrice}
                             </td>
                         </tr>
                         ` : ""}
                         ${displayScope ? `
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Scope:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${displayScope}</td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${safe.scope}</td>
                         </tr>
                         ` : ""}
                         ${data.bedrooms ? `
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Bedrooms:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${data.bedrooms}</td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${safe.bedrooms}</td>
                         </tr>
                         ` : ""}
                         ${data.condition ? `
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Window Condition:</strong></td>
-                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${data.condition}</td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0;">${safe.condition}</td>
                         </tr>
                         ` : ""}
                     </table>
@@ -283,7 +344,7 @@ export async function sendLeadEmail(data: LeadEmailData) {
                     <div style="margin-top: 30px; background: white; border-radius: 12px; border: 1.5px solid #D4AF37; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
                         <div style="margin-bottom: 15px; border-bottom: 2px solid #0F2B4C; padding-bottom: 8px;">
                             <span style="background: #0F2B4C; color: #FFE54D; padding: 4px 10px; border-radius: 20px; font-weight: bold; font-size: 11px; float: right;">
-                                ${displaySource}
+                                ${safe.source}
                             </span>
                             <h2 style="color: #0F2B4C; margin: 0; font-size: 18px; text-transform: uppercase; letter-spacing: 0.5px;">
                                 📍 Traffic & Lead Source
@@ -294,20 +355,20 @@ export async function sendLeadEmail(data: LeadEmailData) {
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; width: 35%; color: #64748b;"><strong>Primary Source:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-weight: bold; color: #0F2B4C;">
-                                    ${displaySource}
+                                    ${safe.source}
                                 </td>
                             </tr>
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Form Submitted:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0F2B4C;">
-                                    ${displayForm}
+                                    ${safe.form}
                                 </td>
                             </tr>
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>First Landing Page:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; word-break: break-all;">
-                                    <a href="${displayLanding}" target="_blank" style="color: #000080; font-weight: 500;">
-                                        ${displayLanding}
+                                    <a href="${safe.landing}" target="_blank" style="color: #000080; font-weight: 500;">
+                                        ${safe.landing}
                                     </a>
                                 </td>
                             </tr>
@@ -315,8 +376,8 @@ export async function sendLeadEmail(data: LeadEmailData) {
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Submission Page:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; word-break: break-all;">
-                                    <a href="${displaySubmission}" target="_blank" style="color: #64748b;">
-                                        ${displaySubmission}
+                                    <a href="${safe.submission}" target="_blank" style="color: #64748b;">
+                                        ${safe.submission}
                                     </a>
                                 </td>
                             </tr>
@@ -324,14 +385,14 @@ export async function sendLeadEmail(data: LeadEmailData) {
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Initial Referrer:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #334155; word-break: break-all;">
-                                    ${extractedReferrer || "Direct Visit / No Referrer"}
+                                    ${safe.referrer}
                                 </td>
                             </tr>
                             ${extractedGclid ? `
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Google Click ID (GCLID):</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-family: monospace; font-size: 11px; color: #0F2B4C; word-break: break-all; background: #fffbeb; padding: 4px 6px; border-radius: 4px;">
-                                    ${extractedGclid}
+                                    ${safe.gclid}
                                 </td>
                             </tr>
                             ` : ""}
@@ -339,7 +400,7 @@ export async function sendLeadEmail(data: LeadEmailData) {
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Campaign / Keyword:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C;">
-                                    ${extractedCampaign ? `Campaign: <strong>${extractedCampaign}</strong> ` : ""}${extractedKeyword ? `| Keyword: <em>${extractedKeyword}</em>` : ""}
+                                    ${extractedCampaign ? `Campaign: <strong>${safe.campaign}</strong> ` : ""}${extractedKeyword ? `| Keyword: <em>${safe.keyword}</em>` : ""}
                                 </td>
                             </tr>
                             ` : ""}
@@ -347,14 +408,14 @@ export async function sendLeadEmail(data: LeadEmailData) {
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Full Query String:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-family: monospace; font-size: 11px; color: #475569; word-break: break-all; background: #f8fafc; padding: 4px 6px; border-radius: 4px;">
-                                    ${extractedFullQuery}
+                                    ${safe.fullQuery}
                                 </td>
                             </tr>
                             ` : ""}
                             <tr>
                                 <td style="padding: 7px 0; color: #64748b;"><strong>Device:</strong></td>
                                 <td style="padding: 7px 0; color: #334155;">
-                                    ${extractedDevice || "Desktop / Mobile"}
+                                    ${safe.device}
                                 </td>
                             </tr>
                         </table>
@@ -371,7 +432,7 @@ export async function sendLeadEmail(data: LeadEmailData) {
                     ${displayNotes ? `
                     <h2 style="color: #0F2B4C; margin-top: 30px;">Additional Notes</h2>
                     <p style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                        ${displayNotes}
+                        ${safe.notes}
                     </p>
                     ` : ""}
                 </div>

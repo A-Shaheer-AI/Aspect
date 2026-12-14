@@ -10,13 +10,15 @@ import { sanitizePhoneInput } from "@/lib/phone";
 export function FreeTrialForm() {
     const [formData, setFormData] = useState({ name: "", phone: "", address: "" });
     const [submitted, setSubmitted] = useState(false);
+    const [error, setError] = useState("");
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!formData.name || !formData.phone || !formData.address) return;
+        setError("");
         try {
             const attribution = getLeadAttribution("Landing Page - Free Trial Form");
-            await sendLeadEmail({
+            const result = await sendLeadEmail({
                 name: formData.name,
                 phone: formData.phone,
                 email: "No Email Provided (Free Trial)",
@@ -25,10 +27,15 @@ export function FreeTrialForm() {
                 message: "User requested the 2-window free trial.",
                 ...attribution,
             });
-            setSubmitted(true);
-            trackFormCompleted();
+            if (result.success) {
+                setSubmitted(true);
+                trackFormCompleted();
+            } else {
+                setError(result.error || "Failed to send your request. Please try again or call us.");
+            }
         } catch (error) {
             console.error(error);
+            setError("An unexpected error occurred. Please try again or call us.");
         }
     };
 
@@ -51,6 +58,14 @@ export function FreeTrialForm() {
         >
             <input type="hidden" name="service" value="FREE TRIAL - 2 Windows" />
             <input type="hidden" name="message" value="User requested the 2-window free trial." />
+            <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="absolute -left-[9999px] h-px w-px opacity-0"
+            />
             <input
                 id="trial-name"
                 name="name"
@@ -92,6 +107,7 @@ export function FreeTrialForm() {
             >
                 Claim 2 Free Windows
             </button>
+            {error && <p role="alert" className="text-xs font-medium text-center text-red-600">{error}</p>}
         </form>
     );
 }

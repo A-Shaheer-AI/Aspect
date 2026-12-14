@@ -10,6 +10,7 @@ export interface QuoteModalProps {
     formData: { name: string; phone: string; suburb: string; promo?: string };
     setFormData: (d: { name: string; phone: string; suburb: string; promo?: string }) => void;
     onSubmit: () => void;
+    error?: string | null;
     showPromo?: boolean;
     includeTracks?: boolean;
     setIncludeTracks?: (v: boolean) => void;
@@ -22,6 +23,7 @@ export function QuoteModal({
     formData,
     setFormData,
     onSubmit,
+    error,
     showPromo = false,
     includeTracks = false,
     setIncludeTracks,
@@ -113,6 +115,7 @@ export function QuoteModal({
                         formData={formData}
                         setFormData={setFormData}
                         onSubmit={onSubmit}
+                        error={error}
                         dark
                         showPromo={showPromo}
                         includeTracks={includeTracks}

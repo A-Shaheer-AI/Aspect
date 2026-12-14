@@ -48,6 +48,7 @@ export default function WindowCleaningAdsPage() {
     const [scrollPopupShown, setScrollPopupShown] = useState(false);
     const [formData, setFormData] = useState<FormDataType>({ name: "", phone: "", suburb: "", promo: "", });
     const [submitted, setSubmitted] = useState(false);
+    const [formError, setFormError] = useState<string | null>(null);
     const [selectedPkg, setSelectedPkg] = useState<{name: string, price: string} | null>(null);
     const [selectedInclusion, setSelectedInclusion] = useState<InclusionItem | null>(null);
 
@@ -61,6 +62,7 @@ export default function WindowCleaningAdsPage() {
     };
 
     const handleSubmit = async () => {
+        setFormError(null);
         try {
             const attribution = getLeadAttribution("Landing Page - Hero Quote Form");
             const combinedMessage = `${formData.promo || ""}${includeTracks ? " | Deep Track Restoration Add-On Requested" : ""}`.trim();
@@ -74,11 +76,13 @@ export default function WindowCleaningAdsPage() {
             if (result.success) {
                 trackFormCompleted();
                 setSubmitted(true);
+            } else {
+                setFormError(result.error || "Failed to send request. Please try again or call 0426 996 192.");
             }
         } catch (e) {
             console.error(e);
+            setFormError("An unexpected error occurred. Please try again or call 0426 996 192.");
         }
-        if (formData.name && formData.phone && formData.suburb) setSubmitted(true);
     };
 
     const NAVY = "#07077E";
@@ -94,6 +98,7 @@ export default function WindowCleaningAdsPage() {
                 formData={formData}
                 setFormData={setFormData}
                 onSubmit={handleSubmit}
+                error={formError}
                 showPromo={showPromo}
                 includeTracks={includeTracks}
                 setIncludeTracks={setIncludeTracks}
@@ -221,6 +226,7 @@ export default function WindowCleaningAdsPage() {
                                 formData={formData}
                                 setFormData={setFormData}
                                 onSubmit={handleSubmit}
+                                error={formError}
                                 showPromo={false}
                                 includeTracks={includeTracks}
                                 setIncludeTracks={setIncludeTracks}

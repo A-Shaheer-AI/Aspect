@@ -20,6 +20,14 @@ export async function POST(request: NextRequest) {
             data = await request.json();
         }
 
+        // Hidden honeypot field filled in by bots: acknowledge without sending.
+        if (data.website || data.honeypot) {
+            return NextResponse.json(
+                { success: true, message: "Quote request received" },
+                { status: 200 }
+            );
+        }
+
         // Determine attribution data
         const refererHeader = request.headers.get("referer") || "";
         const submissionUrl = (data.submissionUrl as string) || (data.sourceUrl as string) || refererHeader || "https://aspectwindowcleaning.com.au/landing";
@@ -30,8 +38,12 @@ export async function POST(request: NextRequest) {
         const cleanPhone = sanitizePhoneInput(rawPhone);
 
         // Send lead email notification via Server Action logic
+        let leadResult: { success: boolean; error?: string } = {
+            success: false,
+            error: "Failed to process quote request",
+        };
         try {
-            await sendLeadEmail({
+            leadResult = await sendLeadEmail({
                 name: (data.name as string) || "Anonymous",
                 phone: cleanPhone,
                 email: (data.email as string) || "",
@@ -66,6 +78,23 @@ export async function POST(request: NextRequest) {
             });
         } catch (mailErr) {
             console.error("Lead email notification error:", mailErr);
+        }
+
+        if (!leadResult.success) {
+            if (isFormSubmit) {
+                return new NextResponse(
+                    `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quote Request Failed</title><style>body{font-family:Arial,sans-serif;background:#07077E;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;text-align:center}.card{background:#fff;color:#07077E;border-radius:24px;padding:32px 24px;max-width:460px;width:100%}a{color:#07077E;font-weight:700}</style></head><body><div class="card"><h1>We couldn&apos;t send your request</h1><p>Please try again in a moment or call <a href="tel:0426996192">0426 996 192</a>.</p></div></body></html>`,
+                    { status: 500, headers: { "Content-Type": "text/html; charset=utf-8" } }
+                );
+            }
+            return NextResponse.json(
+                {
+                    success: false,
+                    error: leadResult.error || "Failed to send quote request",
+                    message: leadResult.error || "Failed to send quote request",
+                },
+                { status: 500 }
+            );
         }
 
         if (process.env.BREVO_API && data.email && String(data.email).includes("@")) {

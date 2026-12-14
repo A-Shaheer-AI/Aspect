@@ -669,7 +669,7 @@ export default function ResidentialEstimator() {
                             <div className="text-center">
                                 <h2 className="text-2xl font-heading font-bold text-brand-navy mb-2">Request Sent!</h2>
                                 <p className="text-brand-slate">
-                                    We'll get back to you within 2 hours with a confirmed quote.
+            We'll get back to you within 60 minutes with a confirmed quote.
                                 </p>
                             </div>
                             <div className="bg-brand-navy/5 p-4 rounded-xl border border-brand-navy/10 w-full max-w-sm">
