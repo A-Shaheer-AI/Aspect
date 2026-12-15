@@ -145,7 +145,7 @@ export default async function Footer() {
                             <li>
                                 <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-2.5 text-gray-300 hover:text-action-gold transition-colors text-xs sm:text-sm">
                                     <Mail className="w-4 h-4 text-action-gold shrink-0" aria-hidden="true" />
-                                    <span>{BUSINESS.email}</span>
+                                    <span className="min-w-0 break-all">{BUSINESS.email}</span>
                                 </a>
                             </li>
                         </ul>
