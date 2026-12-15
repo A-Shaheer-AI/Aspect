@@ -25,12 +25,9 @@ export default function Navbar() {
     // Updated links with full anchor paths for inner page compatibility
     const navLinks = [
         { name: "Services", href: "/services" },
-        { name: "Office Cleaning", href: "/services/commercial-cleaning" },
         { name: "Commercial", href: "/services/commercial-window-cleaning" },
-        { name: "Areas", href: "/#areas" },
         { name: "Reviews", href: "/#reviews" },
         { name: "Pricing", href: "/pricing" },
-        { name: "Blog", href: "/blog" },
         { name: "Case Studies", href: "/case-studies" },
         { name: "Contact", href: "/contact" },
     ];

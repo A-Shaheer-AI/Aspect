@@ -12,7 +12,7 @@ export default async function Footer() {
     const services = [
         { name: "Residential Window Cleaning", href: "/services/residential-window-cleaning" },
         { name: "Commercial Window Cleaning", href: "/services/commercial-window-cleaning" },
-        { name: "Commercial Office Cleaning", href: "/services/commercial-cleaning" },
+        { name: "Office Cleaning", href: "/services/commercial-cleaning" },
         { name: "Solar Panel Washing", href: "/services/solar-panel-washing" },
         { name: "Gutter Cleaning", href: "/services/gutter-cleaning" },
         { name: "Pressure Washing", href: "/services/pressure-washing" },
