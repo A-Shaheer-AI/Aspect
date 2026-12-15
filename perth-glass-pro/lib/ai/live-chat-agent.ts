@@ -1,4 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
+import { AI_AUTOMATION_ENABLED } from "@/lib/automation";
 import { ASPECT_KNOWLEDGE } from "./knowledge";
 import { LiveChatSession } from "@/lib/chat/store";
 
@@ -108,6 +109,10 @@ export function evaluateLiveChatWithHeuristics(message: string, session: LiveCha
  * Evaluates live chat message using Gemini with local heuristic fallback
  */
 export async function evaluateLiveChatMessage(incomingMessage: string, session: LiveChatSession): Promise<string> {
+  if (!AI_AUTOMATION_ENABLED) {
+    return "";
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return evaluateLiveChatWithHeuristics(incomingMessage, session);

@@ -1,4 +1,5 @@
 import twilio from "twilio";
+import { AI_AUTOMATION_ENABLED } from "@/lib/automation";
 
 /**
  * Normalizes any Australian mobile number into standard E.164 format (+614XXXXXXXX)
@@ -180,6 +181,15 @@ export async function sendSms(
   to: string,
   message: string
 ): Promise<{ success: boolean; messageId?: string; simulated?: boolean; provider: SmsProvider; error?: string }> {
+  if (!AI_AUTOMATION_ENABLED) {
+    console.log(`🚫 [SMS Automation Disabled] Blocked outbound SMS to ${normalizeAuPhone(to)}`);
+    return {
+      success: false,
+      provider: "simulation",
+      error: "SMS automation is disabled",
+    };
+  }
+
   const normTo = normalizeAuPhone(to);
   const provider = getActiveProvider();
 
