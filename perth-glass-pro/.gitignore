@@ -12,6 +12,9 @@ out
 data/
 __pycache__/
 *.pyc
+*.tsbuildinfo
+public/sitemap.xml
+public/robots.txt
 *credentials*.json
 service-account*.json
 gsc-credentials.json

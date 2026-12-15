@@ -10,6 +10,7 @@ import {
   evaluateLiveChatMessage
 } from "@/lib/ai/live-chat-agent";
 import { sendSms, getOwnerAlertPhone } from "@/lib/telephony/sms-service";
+import { checkRateLimit, getClientIpFromHeaders } from "@/lib/rate-limit";
 
 export const maxDuration = 60;
 
@@ -30,6 +31,11 @@ function formatFullTranscript(session: any): string {
  */
 export async function POST(req: NextRequest) {
   try {
+    const clientIp = getClientIpFromHeaders(req.headers);
+    if (!checkRateLimit(`live-chat:ip:${clientIp}`, 20, 10 * 60 * 1000)) {
+      return NextResponse.json({ error: "Too many messages. Please try again shortly." }, { status: 429 });
+    }
+
     if (process.env.NEXT_PUBLIC_ENABLE_AI_CHAT !== "true") {
       return NextResponse.json({ error: "Live chat is currently offline" }, { status: 503 });
     }

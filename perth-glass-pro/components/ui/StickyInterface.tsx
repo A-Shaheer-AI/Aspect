@@ -53,42 +53,36 @@ export default function StickyInterface() {
         <>
             {/* Mobile: Sticky Bottom Bar with full labels */}
             {isMobile && showMobileCTA && (
-                <div
+                <nav
+                    aria-label="Quick actions"
                     className="fixed bottom-0 left-0 right-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white/95 backdrop-blur-md border-t border-slate-200 md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.1)]"
                     style={{ animation: "slideUp 0.3s ease-out" }}
                 >
                     <div className="flex gap-2">
-                        {/* Residential - Full name */}
+                        <a
+                            href={`tel:${BUSINESS.phoneRaw}`}
+                            className="flex-1 bg-white border border-slate-200 text-brand-navy font-bold py-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition-colors hover:bg-slate-50"
+                        >
+                            <Phone className="w-4 h-4" aria-hidden="true" />
+                            Call
+                        </a>
                         <button
+                            type="button"
                             onClick={() => setIsModalOpen(true)}
-                            className="flex-1 bg-action-gold text-brand-navy font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform"
+                            className="flex-1 bg-action-gold text-brand-navy font-bold py-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition-colors hover:bg-action-gold/90"
                         >
                             <Home className="w-4 h-4" aria-hidden="true" />
-                            Residential
+                            Quote
                         </button>
-
-                        {/* Commercial - Full name */}
                         <Link
                             href="/services/commercial-window-cleaning"
-                            className="flex-1 bg-brand-navy text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 active:scale-95 transition-transform"
+                            className="flex-1 bg-brand-navy text-white font-bold py-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition-colors hover:bg-brand-navy/90"
                         >
                             <Building2 className="w-4 h-4" aria-hidden="true" />
                             Commercial
                         </Link>
                     </div>
-                </div>
-            )}
-
-            {/* Mobile: Floating green call button */}
-            {isMobile && showMobileCTA && (
-                <a
-                    href={`tel:${BUSINESS.phoneRaw}`}
-                    className="fixed bottom-20 right-4 z-40 w-14 h-14 bg-green-500 text-white rounded-full shadow-lg flex items-center justify-center hover:bg-green-600 active:scale-95 transition-all md:hidden shiny-call-btn"
-                    aria-label="Call now"
-                    style={{ animation: "scaleIn 0.3s ease-out" }}
-                >
-                    <Phone className="w-6 h-6" aria-hidden="true" />
-                </a>
+                </nav>
             )}
 
             {/* Desktop: Scroll to top button */}

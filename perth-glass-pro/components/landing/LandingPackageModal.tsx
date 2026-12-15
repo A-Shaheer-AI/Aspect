@@ -152,6 +152,14 @@ export function LandingPackageModal({
 
                         <form onSubmit={handlePkgSubmit} action="/api/quote" method="POST" className="space-y-4 text-left">
                             <input
+                                type="text"
+                                name="website"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="absolute -left-[9999px] h-px w-px opacity-0"
+                            />
+                            <input
                                 type="hidden"
                                 name="service"
                                 value={`Residential Window Cleaning - ${selectedPkg.name} (${

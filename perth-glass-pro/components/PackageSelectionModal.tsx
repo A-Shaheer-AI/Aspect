@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { X, CheckCircle2 } from "lucide-react";
 import { getLeadAttribution } from "@/lib/attribution";
-import { sanitizePhoneInput } from "@/lib/phone";
+import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 
 type PackageSelectionModalProps = {
     isOpen: boolean;
@@ -14,6 +14,7 @@ type PackageSelectionModalProps = {
 
 export default function PackageSelectionModal({ isOpen, onClose, packageName, packagePrice, storeys }: PackageSelectionModalProps) {
     const [pkgForm, setPkgForm] = useState({ name: "", phone: "", suburb: "" });
+    const [honeypot, setHoneypot] = useState("");
     const [includeTracks, setIncludeTracks] = useState(false);
     const [isPkgSubmitting, setIsPkgSubmitting] = useState(false);
     const [pkgSubmitted, setPkgSubmitted] = useState(false);
@@ -36,6 +37,10 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
 
     const handlePkgSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!isValidPhoneInput(pkgForm.phone)) {
+            alert("Please enter a valid phone number.");
+            return;
+        }
         setIsPkgSubmitting(true);
         try {
             const attribution = getLeadAttribution("Pricing Page - Package Selection Modal");
@@ -52,14 +57,18 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                     packagePrice: activePrice,
                     quoteType: "Pricing Page Package Selection",
                     message: `Selected Price: ${activePrice}${includeTracks ? " | Deep Track Restoration Add-On Requested" : ""}`,
+                    website: honeypot,
                     ...attribution,
                 }),
             });
             const data = await res.json();
-            if (data.error) throw new Error(data.error);
+            if (!res.ok || data.error || data.success === false) {
+                throw new Error(data.error || data.message || "Failed to send request");
+            }
             
             setPkgSubmitted(true);
             setPkgForm({ name: "", phone: "", suburb: "" });
+            setHoneypot("");
         } catch (error) {
             console.error("Error submitting package form:", error);
             alert("Something went wrong. Please try again or call us.");
@@ -121,6 +130,16 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                         </div>
                         
                         <form onSubmit={handlePkgSubmit} className="space-y-4 text-left">
+                            <input
+                                type="text"
+                                name="website"
+                                value={honeypot}
+                                onChange={(e) => setHoneypot(e.target.value)}
+                                tabIndex={-1}
+                                autoComplete="off"
+                                aria-hidden="true"
+                                className="absolute -left-[9999px] h-px w-px opacity-0"
+                            />
                             <div>
                                 <label className="block text-xs font-bold text-[#00173C] uppercase tracking-wider mb-1">Name</label>
                                 <input

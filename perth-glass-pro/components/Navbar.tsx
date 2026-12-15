@@ -36,18 +36,23 @@ export default function Navbar() {
     ];
 
     const router = usePathname();
+    const isLightTop = router === "/blog-daily"
+        || router.startsWith("/blog-daily/")
+        || router === "/auto-blogs"
+        || router.startsWith("/auto-blogs/");
+    const solidNav = isScrolled || isLightTop;
 
     return (
         <>
             <nav
-                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "navbar-glass shadow-lg py-2.5 sm:py-3" :
+                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${solidNav ? "navbar-glass shadow-lg py-2.5 sm:py-3" :
                     "bg-transparent py-4 sm:py-5 lg:py-6"}`}>
                 <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
                     <div className="flex items-center justify-between gap-4 xl:gap-8">
                         {/* Logo */}
                         <Link href="/" className="shrink-0 flex items-center">
                             <Image
-                                src={isScrolled ? "/assets/images/logo-dark.png" : "/assets/images/logo-white.png"}
+                                src={solidNav ? "/assets/images/logo-dark.png" : "/assets/images/logo-white.png"}
                                 width={120}
                                 height={62}
                                 priority
@@ -63,7 +68,7 @@ export default function Navbar() {
                                 <Link
                                     key={link.name}
                                     href={link.href}
-                                    className={`font-medium transition-colors hover:text-action-gold py-1 ${isScrolled ? "text-brand-navy" : "text-white"}`}
+                                    className={`font-medium transition-colors hover:text-action-gold py-1 ${solidNav ? "text-brand-navy" : "text-white"}`}
                                 >
                                     {link.name}
                                 </Link>
@@ -73,7 +78,7 @@ export default function Navbar() {
                         {/* CTA Buttons */}
                         <div className="hidden xl:flex items-center shrink-0 gap-3.5 xl:gap-4 2xl:gap-5">
                             {/* Subtle divider before phone number */}
-                            <div className={`h-5 w-px ${isScrolled ? "bg-slate-300" : "bg-white/20"} hidden xl:block`} />
+                            <div className={`h-5 w-px ${solidNav ? "bg-slate-300" : "bg-white/20"} hidden xl:block`} />
 
                             {/* Phone Icon - Vibrant Green */}
                             <a
@@ -81,7 +86,7 @@ export default function Navbar() {
                                 className="flex items-center gap-2 font-semibold text-xs xl:text-sm transition-all hover:opacity-80"
                             >
                                 <Phone className="w-4 h-4 xl:w-4.5 xl:h-4.5 text-emerald-400 shrink-0" />
-                                <span className={isScrolled ? "text-brand-navy" : "text-white"}>{BUSINESS.phone}</span>
+                                <span className={solidNav ? "text-brand-navy" : "text-white"}>{BUSINESS.phone}</span>
                             </a>
                             <a
                                 href="/pricing"
@@ -98,7 +103,7 @@ export default function Navbar() {
                                 href={`tel:${BUSINESS.phoneRaw}`}
                                 aria-label={`Call Aspect Window Cleaning at ${BUSINESS.phone}`}
                                 className={`p-2 sm:px-3 sm:py-1.5 rounded-full flex items-center gap-1.5 text-xs font-bold transition-colors ${
-                                    isScrolled
+                                    solidNav
                                         ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                         : "bg-white/10 text-white border border-white/20 hover:bg-white/20"
                                 }`}
@@ -110,7 +115,7 @@ export default function Navbar() {
                                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                                 aria-expanded={isMobileMenuOpen}
-                                className={`p-2.5 rounded-xl transition-colors ${(isScrolled || isMobileMenuOpen) ? "text-brand-navy hover:bg-slate-100" : "text-white hover:bg-white/10"}`}
+                                className={`p-2.5 rounded-xl transition-colors ${(solidNav || isMobileMenuOpen) ? "text-brand-navy hover:bg-slate-100" : "text-white hover:bg-white/10"}`}
                             >
                                 {isMobileMenuOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
                             </button>

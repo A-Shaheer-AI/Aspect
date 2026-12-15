@@ -6,12 +6,13 @@ import { sendLeadEmail } from "@/app/actions/send-email";
 import { trackFormCompleted } from "@/hooks/useGtm";
 import { getOpinlyAnonId } from "@/lib/opinly-client";
 import { getLeadAttribution } from "@/lib/attribution";
-import { sanitizePhoneInput } from "@/lib/phone";
+import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 
 export default function HomeQuoteForm() {
     const [isLoading, setIsLoading] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [honeypot, setHoneypot] = useState("");
 
     const [formData, setFormData] = useState({
         name: "",
@@ -24,6 +25,10 @@ export default function HomeQuoteForm() {
         
         if (!formData.name || !formData.phone || !formData.suburb) {
             setErrorMessage("Please fill in all fields.");
+            return;
+        }
+        if (!isValidPhoneInput(formData.phone)) {
+            setErrorMessage("Please enter a valid phone number.");
             return;
         }
 
@@ -41,6 +46,7 @@ export default function HomeQuoteForm() {
                 serviceType: "General (Quick Form)",
                 message: "Submitted from Home Page Quick Form",
                 anonId: getOpinlyAnonId(),
+                honeypot,
                 ...attribution,
             });
             
@@ -84,6 +90,16 @@ export default function HomeQuoteForm() {
                 </div>
             ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col md:flex-row items-stretch md:items-center gap-4 w-full">
+                    <input
+                        type="text"
+                        name="website"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="absolute -left-[9999px] h-px w-px opacity-0"
+                    />
                     <div className="flex-1 relative">
                         <label htmlFor="quick-name" className="sr-only">Your Name</label>
                         <input

@@ -81,6 +81,8 @@ module.exports = {
           '/admin',
           '/auto-blogs',
           '/booking',
+          '/crm',
+          '/tech',
         ],
       },
     ],
@@ -93,6 +95,8 @@ module.exports = {
   exclude: [
     '/admin',
     '/auto-blogs',
+    '/crm',
+    '/tech',
     '/landing',
     '/residential',
     '/commercial',

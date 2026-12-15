@@ -8,10 +8,12 @@ import StickyInterface from "@/components/ui/StickyInterface";
 export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const addsPages = ["/landing", "/solar-cleaning", "/gutter-cleaning", "/pressure-cleaning"];
-    const isCrm = pathname?.startsWith("/crm");
+    const isInternal = pathname?.startsWith("/crm")
+        || pathname?.startsWith("/tech")
+        || pathname?.startsWith("/admin");
     const isAdsPage = addsPages.some((route) => pathname.startsWith(route));
 
-    if (isCrm) {
+    if (isInternal) {
         return <main id="main-content" className="min-h-screen bg-slate-50">{children}</main>;
     }
 

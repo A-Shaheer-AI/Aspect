@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, ArrowRight, Loader2, CheckCircle, Home, Building2, MapPin, Sparkles } from "lucide-react";
 import { sendLeadEmail } from "@/app/actions/send-email";
 import { trackFormStart, trackFormStep2, trackFormCompleted } from "@/hooks/useGtm";
 import { getOpinlyAnonId, identifyOpinly } from "@/lib/opinly-client";
 import { getLeadAttribution } from "@/lib/attribution";
-import { sanitizePhoneInput } from "@/lib/phone";
+import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 
 interface QuoteModalProps {
     isOpen: boolean;
@@ -27,6 +27,10 @@ export default function QuoteModal({
     const [isLoading, setIsLoading] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const [honeypot, setHoneypot] = useState("");
+    const modalRef = useRef<HTMLDivElement>(null);
+    const loadingRef = useRef(false);
+    loadingRef.current = isLoading;
 
     const [formData, setFormData] = useState({
         name: "",
@@ -50,6 +54,8 @@ export default function QuoteModal({
     }, [isOpen, initialService, initialSuburb]);
 
     const handleNextStep = () => {
+        if (!formData.name.trim() || !formData.suburb.trim()) return;
+        setErrorMessage(null);
         trackFormStep2(formData.service, formData.suburb);
         setStep(2);
     }
@@ -67,6 +73,14 @@ export default function QuoteModal({
     };
 
     const handleSubmit = async () => {
+        const phoneValid = isValidPhoneInput(formData.phone);
+        const emailValue = formData.email.trim();
+        const emailValid = !emailValue || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+        if (!phoneValid || !emailValid) {
+            setErrorMessage("Please enter a valid phone number and email address.");
+            return;
+        }
+
         setIsLoading(true);
         setErrorMessage(null);
 
@@ -84,6 +98,7 @@ export default function QuoteModal({
                 serviceType: formData.service || quoteType || "General Inquiry",
                 message: formData.message.trim(),
                 anonId: getOpinlyAnonId(),
+                honeypot,
                 ...attribution,
             });
             if (result.success) {
@@ -103,34 +118,91 @@ export default function QuoteModal({
     const handleClose = () => {
         setStep(1);
         setIsSuccess(false);
+        setErrorMessage(null);
+        setHoneypot("");
         setFormData({ name: "", email: "", phone: "", service: "", suburb: "", message: "" });
         onClose();
     };
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const previousActive = document.activeElement as HTMLElement | null;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        const initialFocus = modalRef.current?.querySelector<HTMLElement>(
+            'input:not([tabindex="-1"]), textarea:not([tabindex="-1"])'
+        ) ?? modalRef.current?.querySelector<HTMLElement>("button:not([disabled])");
+        initialFocus?.focus();
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape" && !loadingRef.current) {
+                event.preventDefault();
+                handleClose();
+                return;
+            }
+            if (event.key !== "Tab") return;
+
+            const focusable = Array.from(
+                modalRef.current?.querySelectorAll<HTMLElement>(
+                    'button:not([disabled]):not([tabindex="-1"]), [href], input:not([disabled]):not([tabindex="-1"]), textarea:not([disabled]):not([tabindex="-1"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                ) ?? []
+            );
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+            document.removeEventListener("keydown", handleKeyDown);
+            document.body.style.overflow = previousOverflow;
+            previousActive?.focus();
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isOpen]);
 
     if (!isOpen) return null;
 
     // Check if we have pre-filled service/suburb to show them
     const hasPrefilledData = formData.service || formData.suburb;
+    const emailValue = formData.email.trim();
+    const emailValid = !emailValue || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+    const phoneValid = isValidPhoneInput(formData.phone);
+    const inputClass = "w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-brand-navy focus:ring-2 focus:ring-brand-navy/40 outline-none text-base transition-all";
 
     return (
         <div className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto py-10 p-4">
             {/* Backdrop */}
             <div
-                onClick={handleClose}
+                onClick={() => { if (!isLoading) handleClose(); }}
                 className="absolute inset-0 bg-black/60 backdrop-blur-sm"
                 style={{ animation: "fadeIn 0.2s ease-out" }}
             />
 
             {/* Modal Card */}
             <div
+                ref={modalRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="quote-modal-title"
                 className="relative bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 sm:p-8 max-h-[92vh] overflow-y-auto my-auto"
                 style={{ animation: "scaleIn 0.2s ease-out" }}
             >
                 {/* Close Button */}
                 <button
+                    type="button"
                     onClick={handleClose}
+                    disabled={isLoading}
                     aria-label="Close modal"
-                    className="cursor-pointer absolute top-4 right-4 p-2 text-brand-slate hover:text-brand-navy transition-colors"
+                    className="cursor-pointer absolute top-4 right-4 p-3 text-brand-slate hover:text-brand-navy transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                     <X className="w-5 h-5" aria-hidden="true" />
                 </button>
@@ -141,11 +213,11 @@ export default function QuoteModal({
                         <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                             <CheckCircle className="w-8 h-8 text-green-600" />
                         </div>
-                        <h3 className="text-2xl font-heading font-bold text-brand-navy mb-2">
+                        <h3 id="quote-modal-title" className="text-2xl font-heading font-bold text-brand-navy mb-2">
                             Quote Request Sent!
                         </h3>
                         <p className="text-brand-slate mb-6">
-                            We&apos;ll get back to you within 2 hours.
+                            We&apos;ll get back to you within 60 minutes.
                         </p>
                         <button
                             onClick={handleClose}
@@ -167,7 +239,7 @@ export default function QuoteModal({
                                     <Sparkles className="w-10 h-10 text-action-gold" aria-hidden="true" />
                                 )}
                             </div>
-                            <h3 className="text-xl sm:text-2xl font-heading font-bold text-brand-navy">
+                            <h3 id="quote-modal-title" className="text-xl sm:text-2xl font-heading font-bold text-brand-navy">
                                 {getGreeting()}
                             </h3>
                             <p className="text-brand-slate text-sm mt-1">
@@ -193,56 +265,98 @@ export default function QuoteModal({
 
                         {/* Step 1: Basic Info */}
                         {step === 1 && (
-                            <div className="space-y-4">
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    handleNextStep();
+                                }}
+                                className="space-y-4"
+                                noValidate
+                            >
+                                <input
+                                    type="text"
+                                    name="website"
+                                    value={honeypot}
+                                    onChange={(e) => setHoneypot(e.target.value)}
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    aria-hidden="true"
+                                    className="absolute -left-[9999px] h-px w-px opacity-0"
+                                />
                                 <div>
-                                    <label htmlFor="name" className="sr-only">Your name</label>
+                                    <label htmlFor="name" className="block text-xs font-semibold text-brand-slate mb-1">Your name</label>
                                     <input
                                         id="name"
                                         type="text"
+                                        autoComplete="name"
                                         placeholder="Your name"
                                         value={formData.name}
                                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                        className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-action-gold focus:ring-2 focus:ring-action-gold/20 outline-none text-base transition-all"
+                                        className={inputClass}
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="suburb" className="sr-only">Your suburb</label>
+                                    <label htmlFor="suburb" className="block text-xs font-semibold text-brand-slate mb-1">Your suburb</label>
                                     <input
                                         id="suburb"
                                         type="text"
+                                        autoComplete="address-level2"
                                         placeholder="Your suburb (e.g., Joondalup)"
                                         value={formData.suburb}
                                         onChange={(e) => setFormData({ ...formData, suburb: e.target.value })}
-                                        className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-action-gold focus:ring-2 focus:ring-action-gold/20 outline-none text-base transition-all"
+                                        className={inputClass}
                                     />
                                 </div>
                                 <button
-                                    onClick={handleNextStep}
-                                    disabled={!formData.name || !formData.suburb}
+                                    type="submit"
+                                    disabled={!formData.name.trim() || !formData.suburb.trim()}
                                     className="w-full bg-action-gold text-brand-navy font-bold py-3 rounded-full flex items-center justify-center gap-2 hover:bg-action-gold/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                                 >
                                     Continue
                                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                                 </button>
-                            </div>
+                            </form>
                         )}
 
                         {/* Step 2: Contact Details */}
                         {step === 2 && (
-                            <div className="space-y-4">
+                            <form
+                                onSubmit={(e) => {
+                                    e.preventDefault();
+                                    handleSubmit();
+                                }}
+                                className="space-y-4"
+                                noValidate
+                            >
+                                <input
+                                    type="text"
+                                    name="website"
+                                    value={honeypot}
+                                    onChange={(e) => setHoneypot(e.target.value)}
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    aria-hidden="true"
+                                    className="absolute -left-[9999px] h-px w-px opacity-0"
+                                />
                                 <div>
-                                    <label htmlFor="email" className="sr-only">Email address</label>
+                                    <label htmlFor="email" className="block text-xs font-semibold text-brand-slate mb-1">Email address (optional)</label>
                                     <input
                                         id="email"
                                         type="email"
+                                        autoComplete="email"
                                         placeholder="Email address (optional)"
                                         value={formData.email}
                                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                        className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-action-gold focus:ring-2 focus:ring-action-gold/20 outline-none text-base transition-all"
+                                        aria-invalid={!!emailValue && !emailValid}
+                                        aria-describedby={emailValue && !emailValid ? "email-error" : undefined}
+                                        className={inputClass}
                                     />
+                                    {emailValue && !emailValid && (
+                                        <p id="email-error" className="text-xs text-red-600 mt-1">Enter a valid email address.</p>
+                                    )}
                                 </div>
                                 <div>
-                                    <label htmlFor="phone" className="sr-only">Phone number</label>
+                                    <label htmlFor="phone" className="block text-xs font-semibold text-brand-slate mb-1">Phone number</label>
                                     <input
                                         id="phone"
                                         name="phone"
@@ -253,22 +367,27 @@ export default function QuoteModal({
                                         value={formData.phone}
                                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                                         onBlur={(e) => setFormData({ ...formData, phone: sanitizePhoneInput(e.target.value) })}
-                                        className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-action-gold focus:ring-2 focus:ring-action-gold/20 outline-none text-base transition-all"
+                                        aria-invalid={!!formData.phone && !phoneValid}
+                                        aria-describedby={formData.phone && !phoneValid ? "phone-error" : undefined}
+                                        className={inputClass}
                                     />
+                                    {formData.phone && !phoneValid && (
+                                        <p id="phone-error" className="text-xs text-red-600 mt-1">Enter a valid phone number (e.g. 0400 000 000).</p>
+                                    )}
                                 </div>
                                 <div>
-                                    <label htmlFor="message" className="sr-only">Additional details</label>
+                                    <label htmlFor="message" className="block text-xs font-semibold text-brand-slate mb-1">Additional details (optional)</label>
                                     <textarea
                                         id="message"
                                         placeholder="Any additional details? (optional)"
                                         value={formData.message}
                                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                                         rows={3}
-                                        className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:border-action-gold focus:ring-2 focus:ring-action-gold/20 outline-none text-base transition-all resize-none"
+                                        className={`${inputClass} resize-none`}
                                     />
                                 </div>
                                 {errorMessage && (
-                                    <div className="text-red-600 text-xs text-center bg-red-50 p-2.5 rounded-lg border border-red-200">
+                                    <div role="alert" className="text-red-600 text-xs text-center bg-red-50 p-2.5 rounded-lg border border-red-200">
                                         <p>{errorMessage}</p>
                                         <a href="tel:0426996192" className="font-bold underline text-[#000080] hover:text-action-gold mt-1 inline-block">
                                             Call 0426 996 192 directly
@@ -277,14 +396,16 @@ export default function QuoteModal({
                                 )}
                                 <div className="flex gap-3">
                                     <button
+                                        type="button"
                                         onClick={() => setStep(1)}
+                                        disabled={isLoading}
                                         className="flex-1 border border-slate-200 text-brand-slate font-medium py-3 rounded-full hover:bg-slate-50 transition-colors"
                                     >
                                         Back
                                     </button>
                                     <button
-                                        onClick={handleSubmit}
-                                        disabled={!formData.phone || isLoading}
+                                        type="submit"
+                                        disabled={!phoneValid || !emailValid || isLoading}
                                         className="flex-1 bg-brand-navy text-white font-bold py-3 rounded-full flex items-center justify-center gap-2 hover:bg-brand-navy/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                                     >
                                         {isLoading ? (
@@ -297,7 +418,7 @@ export default function QuoteModal({
                                         )}
                                     </button>
                                 </div>
-                            </div>
+                            </form>
                         )}
                     </>
                 )}
