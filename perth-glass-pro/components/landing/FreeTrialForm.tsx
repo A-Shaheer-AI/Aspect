@@ -5,17 +5,23 @@ import { CheckCircle2 } from "lucide-react";
 import { sendLeadEmail } from "@/app/actions/send-email";
 import { trackFormCompleted } from "@/hooks/useGtm";
 import { getLeadAttribution } from "@/lib/attribution";
-import { sanitizePhoneInput } from "@/lib/phone";
+import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 
 export function FreeTrialForm() {
     const [formData, setFormData] = useState({ name: "", phone: "", address: "" });
     const [submitted, setSubmitted] = useState(false);
     const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!formData.name || !formData.phone || !formData.address) return;
+        if (!isValidPhoneInput(formData.phone)) {
+            setError("Please enter a valid phone number.");
+            return;
+        }
         setError("");
+        setIsSubmitting(true);
         try {
             const attribution = getLeadAttribution("Landing Page - Free Trial Form");
             const result = await sendLeadEmail({
@@ -36,6 +42,8 @@ export function FreeTrialForm() {
         } catch (error) {
             console.error(error);
             setError("An unexpected error occurred. Please try again or call us.");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -66,6 +74,7 @@ export function FreeTrialForm() {
                 aria-hidden="true"
                 className="absolute -left-[9999px] h-px w-px opacity-0"
             />
+            <label htmlFor="trial-name" className="sr-only">Your Name</label>
             <input
                 id="trial-name"
                 name="name"
@@ -77,6 +86,7 @@ export function FreeTrialForm() {
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-gray-900 focus:border-brand-navy"
             />
+            <label htmlFor="trial-phone" className="sr-only">Phone Number</label>
             <input
                 id="trial-phone"
                 name="phone"
@@ -88,8 +98,16 @@ export function FreeTrialForm() {
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 onBlur={(e) => setFormData({ ...formData, phone: sanitizePhoneInput(e.target.value) })}
+                aria-invalid={!!formData.phone && !isValidPhoneInput(formData.phone)}
+                aria-describedby={!!formData.phone && !isValidPhoneInput(formData.phone) ? "trial-phone-error" : undefined}
                 className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-gray-900 focus:border-brand-navy"
             />
+            {!!formData.phone && !isValidPhoneInput(formData.phone) && (
+                <p id="trial-phone-error" role="alert" className="text-xs font-medium text-red-600">
+                    Enter a valid phone number (e.g. 0400 000 000).
+                </p>
+            )}
+            <label htmlFor="trial-address" className="sr-only">Full Property Address</label>
             <input
                 id="trial-address"
                 name="suburb"
@@ -103,9 +121,10 @@ export function FreeTrialForm() {
             />
             <button
                 type="submit"
-                className="w-full bg-brand-navy text-white font-bold rounded-xl py-3.5 text-sm mt-2 hover:shadow-lg transition-all cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full bg-brand-navy text-white font-bold rounded-xl py-3.5 text-sm mt-2 hover:shadow-lg transition-all cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed"
             >
-                Claim 2 Free Windows
+                {isSubmitting ? "Sending..." : "Claim 2 Free Windows"}
             </button>
             {error && <p role="alert" className="text-xs font-medium text-center text-red-600">{error}</p>}
         </form>

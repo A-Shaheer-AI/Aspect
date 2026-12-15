@@ -12,6 +12,7 @@ import { sendLeadEmail } from "../actions/send-email";
 import { trackFormCompleted } from "@/hooks/useGtm";
 import GoogleReviews from "@/components/GoogleReviews";
 import { getLeadAttribution } from "@/lib/attribution";
+import { isValidPhoneInput } from "@/lib/phone";
 
 import { LeadForm } from "@/components/landing/LandingLeadForm";
 import { QuoteModal } from "@/components/landing/LandingQuoteModal";
@@ -49,6 +50,7 @@ export default function WindowCleaningAdsPage() {
     const [formData, setFormData] = useState<FormDataType>({ name: "", phone: "", suburb: "", promo: "", });
     const [submitted, setSubmitted] = useState(false);
     const [formError, setFormError] = useState<string | null>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [selectedPkg, setSelectedPkg] = useState<{name: string, price: string} | null>(null);
     const [selectedInclusion, setSelectedInclusion] = useState<InclusionItem | null>(null);
 
@@ -62,7 +64,17 @@ export default function WindowCleaningAdsPage() {
     };
 
     const handleSubmit = async () => {
+        if (isSubmitting) return;
         setFormError(null);
+        if (!formData.name.trim() || !formData.phone.trim() || !formData.suburb.trim()) {
+            setFormError("Please fill in your name, phone and suburb.");
+            return;
+        }
+        if (!isValidPhoneInput(formData.phone)) {
+            setFormError("Please enter a valid phone number.");
+            return;
+        }
+        setIsSubmitting(true);
         try {
             const attribution = getLeadAttribution("Landing Page - Hero Quote Form");
             const combinedMessage = `${formData.promo || ""}${includeTracks ? " | Deep Track Restoration Add-On Requested" : ""}`.trim();
@@ -82,6 +94,8 @@ export default function WindowCleaningAdsPage() {
         } catch (e) {
             console.error(e);
             setFormError("An unexpected error occurred. Please try again or call 0426 996 192.");
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -99,6 +113,7 @@ export default function WindowCleaningAdsPage() {
                 setFormData={setFormData}
                 onSubmit={handleSubmit}
                 error={formError}
+                isSubmitting={isSubmitting}
                 showPromo={showPromo}
                 includeTracks={includeTracks}
                 setIncludeTracks={setIncludeTracks}
@@ -227,6 +242,7 @@ export default function WindowCleaningAdsPage() {
                                 setFormData={setFormData}
                                 onSubmit={handleSubmit}
                                 error={formError}
+                                isSubmitting={isSubmitting}
                                 showPromo={false}
                                 includeTracks={includeTracks}
                                 setIncludeTracks={setIncludeTracks}
