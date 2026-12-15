@@ -146,7 +146,7 @@ export default function ContactSection() {
                                     {BUSINESS.location}
                                 </p>
                                 <p className="text-xs text-brand-slate mt-2 leading-relaxed">
-                                    Verified Google business listing with 43+ five-star reviews.
+                            Verified Google business listing with 63+ five-star reviews.
                                 </p>
                             </div>
 

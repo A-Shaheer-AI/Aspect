@@ -256,7 +256,7 @@ export default function ResidentialWindowCleaning() {
                             "aggregateRating": {
                                 "@type": "AggregateRating",
                                 "ratingValue": "5.0",
-                                "reviewCount": "43",
+        "reviewCount": "63",
                                 "bestRating": "5",
                                 "worstRating": "1"
                             }
@@ -571,7 +571,7 @@ export default function ResidentialWindowCleaning() {
                             Why Perth Homeowners Choose Aspect
                         </h2>
                         <p className="text-brand-slate text-sm sm:text-base">
-                            With a 5.0 Google rating across 43+ verified homeowner reviews, we are Perth's most recommended residential window cleaners.
+                            With a 5.0 Google rating across 63+ verified homeowner reviews, we are Perth's most recommended residential window cleaners.
                         </p>
                     </div>
 
