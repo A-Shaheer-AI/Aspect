@@ -1,7 +1,6 @@
 "use server";
 
 import { Resend } from "resend";
-import { after } from "next/server";
 import { headers } from "next/headers";
 import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 import { checkRateLimit, getClientIpFromHeaders } from "@/lib/rate-limit";
@@ -198,43 +197,6 @@ export async function sendLeadEmail(data: LeadEmailData) {
             }
             return notes || null;
         })();
-
-        // Ingest the lead profile and trigger the automatic warm-up SMS in the
-        // background. ingestLead() deliberately waits for the 4-minute safety
-        // window before texting the lead, so awaiting it here would keep every
-        // form submission (and this email notification) pending for minutes.
-        // `after()` lets the form resolve as soon as the email is sent.
-        after(async () => {
-            try {
-                const { ingestLead } = await import("@/lib/leads/ingest");
-                await ingestLead({
-                    name: data.name,
-                    phone: sanitizedPhone,
-                    email: data.email,
-                    suburb: data.suburb,
-                    serviceType: serviceLabel,
-                    storeys: data.storeys,
-                    scope: data.scope,
-                    bedrooms: data.bedrooms,
-                    condition: data.condition,
-                    selectedTier: data.selectedTier,
-                    priceEstimate: data.priceEstimate,
-                    message: data.message || data.flexibleNotes,
-                    sourceUrl: displaySubmission,
-                    landingUrl: displayLanding,
-                    submissionUrl: displaySubmission,
-                    referrer: extractedReferrer,
-                    fullQuery: extractedFullQuery,
-                    sourceSummary: displaySource,
-                    formName: displayForm,
-                    gclid: extractedGclid,
-                    keyword: extractedKeyword,
-                    device: extractedDevice,
-                });
-            } catch (leadErr) {
-                console.error("Auto-reply lead ingestion error:", leadErr);
-            }
-        });
 
         // Escape every user-supplied / request-derived value before putting it
         // into the notification email HTML.

@@ -118,64 +118,6 @@ export default function CrmPage() {
     syncWebsiteLeads(false);
   }, [isHydrated]);
 
-  // 4-Minute Safety Window Monitor for New Leads: Auto-triggers AI contact if no human contacts within 4 mins
-  useEffect(() => {
-    if (!isHydrated) return;
-
-    const checkSafetyWindows = () => {
-      const now = Date.now();
-      let hasUpdates = false;
-
-      setJobs(prevJobs => {
-        const nextJobs = prevJobs.map(j => {
-          if (j.stageId !== "stage_new" || j.doNotContact || j.aiAutoContactTriggered) {
-            return j;
-          }
-
-          let expireTimestamp: number;
-          if (j.aiContactWindowExpiresAt) {
-            expireTimestamp = new Date(j.aiContactWindowExpiresAt).getTime();
-          } else {
-            const baseTime = j.leadReceivedAt ? new Date(j.leadReceivedAt).getTime() : new Date(j.createdAt).getTime();
-            expireTimestamp = baseTime + 4 * 60 * 1000;
-          }
-
-          // If 4-minute safety window has elapsed without human contact:
-          if (now >= expireTimestamp) {
-            hasUpdates = true;
-            const firstName = j.customerName.split(" ")[0] || "there";
-            const greetingMsg: ConversationMessage = {
-              id: `msg_auto_${Date.now()}_${j.id}`,
-              sender: "ai",
-              senderName: "Fazal AI (SMS)",
-              text: `Hi ${firstName}, thanks for your query with Aspect Window Cleaning! Could I grab a few more details so we can get you an instant quote? When would be a good time to chat — quick phone call or prefer text? Regards, Aspect Window Cleaning, Fazal.`,
-              timestamp: new Date().toISOString(),
-              channel: "sms"
-            };
-
-            return {
-              ...j,
-              stageId: "stage_contacted", // Moves directly to Contacted!
-              contactMethod: "ai_sms" as const,
-              contactedBy: "Fazal AI (SMS)",
-              contactTimestamp: new Date().toISOString(),
-              aiAutoContactTriggered: true,
-              conversationTrail: [...(j.conversationTrail || []), greetingMsg],
-              updatedAt: new Date().toISOString()
-            };
-          }
-
-          return j;
-        });
-
-        return hasUpdates ? nextJobs : prevJobs;
-      });
-    };
-
-    const interval = setInterval(checkSafetyWindows, 5000);
-    return () => clearInterval(interval);
-  }, [isHydrated]);
-
   // 2. Persist to LocalStorage on State Change
   useEffect(() => {
     if (!isHydrated) return;

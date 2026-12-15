@@ -2,6 +2,7 @@ import { getLeadByPhone, saveOrUpdateLead, appendMessage, muteAiForLead, unmuteA
 import { getLatestActiveChatSession, appendChatMessage, setChatHumanTakeover } from "@/lib/chat/store";
 import { evaluateCustomerMessage } from "@/lib/ai/sms-agent";
 import { sendSms, normalizeAuPhone, getOwnerAlertPhone, mirrorConversationToOwner } from "./sms-service";
+import { AI_AUTOMATION_ENABLED } from "@/lib/automation";
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -15,6 +16,11 @@ export interface InboundMessageParams {
  * Common inbound SMS handler for Telnyx and Twilio
  */
 export async function processInboundSms({ from, body, provider }: InboundMessageParams) {
+  if (!AI_AUTOMATION_ENABLED) {
+    console.log("🚫 [Inbound SMS Automation Disabled] Ignoring message without AI processing.");
+    return { status: "automation_disabled" };
+  }
+
   if (!from || !body) {
     return { status: "ignored_empty" };
   }

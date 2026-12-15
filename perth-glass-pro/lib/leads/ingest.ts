@@ -1,5 +1,6 @@
 import { saveOrUpdateLead, appendMessage } from "./store";
 import { sendSms, normalizeAuPhone, mirrorConversationToOwner } from "@/lib/telephony/sms-service";
+import { AI_AUTOMATION_ENABLED } from "@/lib/automation";
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -33,6 +34,11 @@ export interface IngestLeadPayload {
  * Profiles the lead and fires the initial 15-second outreach from Fazal
  */
 export async function ingestLead(data: IngestLeadPayload) {
+  if (!AI_AUTOMATION_ENABLED) {
+    console.log("🚫 [Lead Automation Disabled] Skipping lead ingestion and automated outreach.");
+    return null;
+  }
+
   if (!data.phone) {
     console.warn("⚠️ Lead ingestion skipped: No phone number provided.");
     return null;

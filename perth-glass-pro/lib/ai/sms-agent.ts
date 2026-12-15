@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
+import { AI_AUTOMATION_ENABLED } from "@/lib/automation";
 import { ASPECT_KNOWLEDGE } from "./knowledge";
 import { LeadProfile, LeadExtractedDetails, muteAiForLead, saveOrUpdateLead } from "@/lib/leads/store";
 import { alertCallRequested, alertLeadOffTrack, alertQuoteCompleted } from "@/lib/telephony/sms-service";
@@ -285,6 +286,14 @@ export async function evaluateCustomerMessage(
   profile: LeadProfile,
   incomingMessage: string
 ): Promise<AgentDecision> {
+  if (!AI_AUTOMATION_ENABLED) {
+    return {
+      can_answer: false,
+      reason: "AI automation is disabled",
+      reply_text: "",
+    };
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
 
   let decision: AgentDecision;
