@@ -189,7 +189,7 @@ const GutterCleaningServices = () => {
               "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "5.0",
-                "reviewCount": "43",
+        "reviewCount": "63",
                 "bestRating": "5",
                 "worstRating": "1"
               }
@@ -305,7 +305,7 @@ const GutterCleaningServices = () => {
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
                                     5.0 Google Reviews
                                 </div>
-                                <div className="text-xs text-brand-slate">43+ Happy Customers</div>
+                                <div className="text-xs text-brand-slate">63+ Happy Customers</div>
                             </div>
                         </ClickableBadge>
                     </div>
@@ -425,7 +425,7 @@ const GutterCleaningServices = () => {
 
                     {/* Intro paragraph */}
                     <p className="text-center text-brand-slate max-w-3xl mx-auto mb-12">
-                        With 43+ 5-star reviews across Perth, Aspect Window Cleaning is the trusted name for safe, professional,
+                        With 63+ 5-star reviews across Perth, Aspect Window Cleaning is the trusted name for safe, professional,
                         and thorough gutter cleaning.
                     </p>
 
@@ -517,5 +517,4 @@ const GutterCleaningServices = () => {
 }
 
 export default GutterCleaningServices
-
 

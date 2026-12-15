@@ -12,7 +12,7 @@ export default async function Footer() {
     const services = [
         { name: "Residential Window Cleaning", href: "/services/residential-window-cleaning" },
         { name: "Commercial Window Cleaning", href: "/services/commercial-window-cleaning" },
-        { name: "Commercial Office Cleaning", href: "/services/commercial-cleaning" },
+        { name: "Office Cleaning", href: "/services/commercial-cleaning" },
         { name: "Solar Panel Washing", href: "/services/solar-panel-washing" },
         { name: "Gutter Cleaning", href: "/services/gutter-cleaning" },
         { name: "Pressure Washing", href: "/services/pressure-washing" },
@@ -145,7 +145,7 @@ export default async function Footer() {
                             <li>
                                 <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-2.5 text-gray-300 hover:text-action-gold transition-colors text-xs sm:text-sm">
                                     <Mail className="w-4 h-4 text-action-gold shrink-0" aria-hidden="true" />
-                                    <span>{BUSINESS.email}</span>
+                                    <span className="min-w-0 break-all">{BUSINESS.email}</span>
                                 </a>
                             </li>
                         </ul>

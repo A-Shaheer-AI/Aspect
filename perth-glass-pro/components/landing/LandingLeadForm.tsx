@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
+import { isValidPhoneInput } from "@/lib/phone";
 
 export interface LandingLeadFormProps {
     submitted: boolean;
@@ -9,6 +10,7 @@ export interface LandingLeadFormProps {
     setFormData: (d: { name: string; phone: string; suburb: string; promo?: string }) => void;
     onSubmit: () => void;
     error?: string | null;
+    isSubmitting?: boolean;
     dark?: boolean;
     includeTracks?: boolean;
     setIncludeTracks?: (v: boolean) => void;
@@ -20,11 +22,13 @@ export function LeadForm({
     setFormData,
     onSubmit,
     error,
+    isSubmitting = false,
     dark = false,
     showPromo = true,
     includeTracks = false,
     setIncludeTracks,
 }: LandingLeadFormProps) {
+    const phoneInvalid = formData.phone.length > 0 && !isValidPhoneInput(formData.phone);
     const fields = [
         { key: "name", placeholder: "Your Name", type: "text", autoComplete: "name" },
         { key: "phone", placeholder: "Phone Number", type: "tel", autoComplete: "tel" },
@@ -77,6 +81,9 @@ export function LeadForm({
                         autoComplete={f.autoComplete}
                         type={f.type}
                         placeholder={f.placeholder}
+                        aria-label={f.placeholder}
+                        aria-invalid={f.key === "phone" ? phoneInvalid : undefined}
+                        aria-describedby={f.key === "phone" && phoneInvalid ? "landing-phone-error" : undefined}
                         value={formData[f.key as keyof typeof formData] || ""}
                         onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}
                         required={f.key !== "promo"}
@@ -90,6 +97,11 @@ export function LeadForm({
                         }}
                     />
                 ))}
+            {phoneInvalid && (
+                <p id="landing-phone-error" role="alert" className={`text-xs font-medium ${dark ? "text-red-300" : "text-red-600"}`}>
+                    Enter a valid phone number (e.g. 0400 000 000).
+                </p>
+            )}
             {setIncludeTracks && (
                 <label
                     className="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer select-none transition-all"
@@ -115,14 +127,15 @@ export function LeadForm({
             )}
             <button
                 type="submit"
-                className="w-full rounded-xl py-3.5 text-sm font-bold mt-1 transition-all hover:-translate-y-0.5 cursor-pointer"
+                disabled={isSubmitting}
+                className="w-full rounded-xl py-3.5 text-sm font-bold mt-1 transition-all hover:-translate-y-0.5 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                 style={{
                     background: "#FFE54D",
                     color: "#07077E",
                     boxShadow: "0 4px 20px rgba(255,229,77,0.4)",
                 }}
             >
-                Send Me a Quote ➔
+                {isSubmitting ? "Sending..." : "Send Me a Quote ➔"}
             </button>
             {error && (
                 <p role="alert" className={`text-xs font-medium text-center ${dark ? "text-red-300" : "text-red-600"}`}>

@@ -5,7 +5,7 @@ import { X, CheckCircle2 } from "lucide-react";
 import { sendLeadEmail } from "@/app/actions/send-email";
 import { trackFormCompleted } from "@/hooks/useGtm";
 import { getLeadAttribution } from "@/lib/attribution";
-import { sanitizePhoneInput } from "@/lib/phone";
+import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 
 export interface LandingPackageModalProps {
     selectedPkg: { name: string; price: string } | null;
@@ -28,11 +28,16 @@ export function LandingPackageModal({
     const [isPkgSubmitting, setIsPkgSubmitting] = useState(false);
     const [pkgSubmitted, setPkgSubmitted] = useState(false);
     const [pkgError, setPkgError] = useState("");
+    const phoneInvalid = pkgForm.phone.length > 0 && !isValidPhoneInput(pkgForm.phone);
 
     if (!selectedPkg) return null;
 
     const handlePkgSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (!isValidPhoneInput(pkgForm.phone)) {
+            setPkgError("Please enter a valid phone number.");
+            return;
+        }
         setIsPkgSubmitting(true);
         setPkgError("");
         try {
@@ -49,7 +54,7 @@ export function LandingPackageModal({
                 message: `Selected Price: ${selectedPkg?.price}${includeTracks ? " | Deep Track Restoration Add-On Requested" : ""}`,
                 ...attribution,
             });
-            if (res.error) throw new Error(res.error);
+            if (!res.success || res.error) throw new Error(res.error || "Failed to send request");
 
             trackFormCompleted();
             setPkgSubmitted(true);
@@ -200,9 +205,16 @@ export function LandingPackageModal({
                                     value={pkgForm.phone}
                                     onChange={(e) => setPkgForm({ ...pkgForm, phone: e.target.value })}
                                     onBlur={(e) => setPkgForm({ ...pkgForm, phone: sanitizePhoneInput(e.target.value) })}
+                                    aria-invalid={phoneInvalid}
+                                    aria-describedby={phoneInvalid ? "pkg-phone-error" : undefined}
                                     className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-action-gold focus:border-transparent text-base"
                                     placeholder="0400 000 000"
                                 />
+                                {phoneInvalid && (
+                                    <p id="pkg-phone-error" role="alert" className="text-xs font-medium text-red-600 mt-1">
+                                        Enter a valid phone number (e.g. 0400 000 000).
+                                    </p>
+                                )}
                             </div>
                             <div>
                                 <label htmlFor="pkg-suburb" className="block text-sm font-bold text-gray-700 mb-1">

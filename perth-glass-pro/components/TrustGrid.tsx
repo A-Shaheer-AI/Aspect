@@ -315,7 +315,7 @@ export function GoogleRatingWidget({ className = "" }: { className?: string }) {
                     <Star key={i} className="w-3.5 h-3.5 fill-[#FBBC05] text-[#FBBC05]" />
                 ))}
             </div>
-            <span className="text-xs sm:text-sm font-semibold text-slate-700">{gmb.rating}★ ({gmb.reviewCount}+)</span>
+            <span className="text-xs sm:text-sm font-semibold text-slate-700">{gmb.rating}★ ({gmb.reviewCount})</span>
         </a>
     );
 }
@@ -444,7 +444,7 @@ export function ReviewsSection() {
                         </div>
                         <span className="text-slate-300 hidden sm:inline">•</span>
                         <span className="text-xs sm:text-sm font-medium text-slate-700">
-                            {gmb.reviewCount}+ Verified Client Ratings Across Google & Trustpilot • 100% 5-Star Track Record
+                            {gmb.reviewCount} Verified Client Ratings Across Google & Trustpilot • 100% 5-Star Track Record
                         </span>
                     </div>
                 </div>
@@ -453,7 +453,7 @@ export function ReviewsSection() {
                 <div className="hidden md:flex items-center justify-between mb-6 pb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
                         <span className="text-sm sm:text-base font-bold text-slate-900">
-                            {gmb.reviewCount}+ Verified Customer Reviews
+                            {gmb.reviewCount} Verified Customer Reviews
                         </span>
                         <span className="text-xs text-slate-300">•</span>
                         <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
@@ -643,7 +643,7 @@ export function ReviewsSection() {
                 <div className="md:hidden">
                     <div className="flex items-center justify-between mb-3 px-1">
                         <span className="text-xs font-semibold text-slate-700">
-                            {gmb.reviewCount}+ Customer Reviews (Swipe to view all →)
+                    {gmb.reviewCount} Customer Reviews (Swipe to view all →)
                         </span>
                         <span className="text-[11px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                             100% Verified
