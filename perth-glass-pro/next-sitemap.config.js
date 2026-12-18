@@ -90,6 +90,8 @@ module.exports = {
       return `${ROBOTS_SUMMARY}\n${robotsTxt}`;
     },
   },
+  // Leave out <lastmod>: every build stamps the same time on every page, which tells search engines nothing.
+  autoLastmod: false,
   changefreq: 'weekly',
   priority: 0.7,
   exclude: [
@@ -103,7 +105,10 @@ module.exports = {
     '/booking',
     '/gutter-cleaning',
     '/solar-cleaning',
-    '/pressure-cleaning'
+    '/pressure-cleaning',
+    // Not pages: the site icon, and the daily blog's own sitemap file.
+    '/icon.png',
+    '/blog-daily/sitemap.xml'
   ],
   transform: async (config, path) => {
     // Custom priorities

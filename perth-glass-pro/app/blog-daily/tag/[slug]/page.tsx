@@ -10,6 +10,10 @@ import type { BlogArticleSummary } from '../../types';
 
 export const revalidate = 86400;
 
+// This page reads ?page= on each request, so it cannot be built ahead as a static page.
+// Without this, Next.js answers every tag address with a 500 (DYNAMIC_SERVER_USAGE).
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   if (!process.env.BABYLOVEGROWTH_BLOG_API_KEY) {
     return [];
