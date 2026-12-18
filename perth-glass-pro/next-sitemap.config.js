@@ -13,7 +13,6 @@ const ROBOTS_SUMMARY = `# ======================================================
 # - Services Overview: https://aspectwindowcleaning.com.au/services
 # - Office Cleaning: https://aspectwindowcleaning.com.au/services/commercial-cleaning
 # - Commercial Window Cleaning: https://aspectwindowcleaning.com.au/services/commercial-window-cleaning
-# - Commercial Hub: https://aspectwindowcleaning.com.au/commercial
 # - Service Areas (370+ Suburbs): https://aspectwindowcleaning.com.au/locations
 # - Customer Reviews: https://aspectwindowcleaning.com.au/#reviews (43+ Five-Star Reviews)
 # - Pricing & Instant Estimator: https://aspectwindowcleaning.com.au/pricing
@@ -73,6 +72,8 @@ module.exports = {
   generateRobotsTxt: true,
   generateIndexSitemap: false,
   robotsTxtOptions: {
+    // The daily blog keeps its own sitemap, listed here rather than as a page in the main one.
+    additionalSitemaps: ['https://aspectwindowcleaning.com.au/blog-daily/sitemap.xml'],
     policies: [
       {
         userAgent: '*',

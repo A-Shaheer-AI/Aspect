@@ -8,24 +8,10 @@ import { blog } from '../../lib/blog-client';
 import { paginate, parsePage } from '../../pagination';
 import type { BlogArticleSummary } from '../../types';
 
-export const revalidate = 86400;
-
-// This page reads ?page= on each request, so it cannot be built ahead as a static page.
-// Without this, Next.js answers every tag address with a 500 (DYNAMIC_SERVER_USAGE).
+// This page reads ?page= on each request, so it cannot be built ahead as a static page: built that way, Next.js
+// answered every tag address with a 500 (DYNAMIC_SERVER_USAGE). It renders on request instead; the blog client still
+// caches its API calls for a day.
 export const dynamic = "force-dynamic";
-
-export async function generateStaticParams() {
-  if (!process.env.BABYLOVEGROWTH_BLOG_API_KEY) {
-    return [];
-  }
-  try {
-    const tags = await blog.getTags();
-    return (tags || []).map((tag) => ({ slug: tag.slug }));
-  } catch (error) {
-    console.warn('Failed to generateStaticParams for /blog-daily/tag/[slug]:', error);
-    return [];
-  }
-}
 
 export async function generateMetadata({
   params,
