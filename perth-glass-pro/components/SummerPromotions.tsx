@@ -98,7 +98,7 @@ const summerOffers: OfferCard[] = [
     tagColor: "bg-purple-500/10 text-purple-600 border-purple-300",
     discountText: "Free Solar Panel Cleaning (Up to 10 Panels)",
     requirement: "Book a Detailed Clean ($500+ min spend)",
-    description: "Book a Detailed Clean of $500 or more and our team will clean up to 10 rooftop solar panels completely free on the same visit.",
+    description: "While our crew is on site for your Detailed Clean, we'll wash up to 10 rooftop solar panels completely free on the same visit.",
     perks: [
       "100% deionised 0ppm pure water wash of up to 10 rooftop panels",
       "Strips baked-on summer dust, bird droppings, and eucalyptus pollen",

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 async function checkPricing() {
   const res = await fetch('http://localhost:3000/pricing');
   console.log('PRICING STATUS:', res.status);
@@ -18,14 +20,13 @@ async function checkPricing() {
   console.log('OFFERS IN DOM:', offersFound);
   console.log('All 7 offers present:', offersFound.every(o => o.found));
 
-  // Google doesn't allow rewards for reviews, so no offer may ask for a review or testimonial in return.
+  // Google doesn't allow rewards for reviews, so no offer may ask for a review or testimonial in return. The terms only
+  // render once opened, so the offers' source file is checked as well as the page.
+  const source = readFileSync(new URL('../components/SummerPromotions.tsx', import.meta.url), 'utf8');
   const reviewConditions = [
-    'Share a Customer Testimonial',
-    'Trustpilot/Google review',
-    'Customer Video/Trustpilot Review',
-    'testimonial or verified Trustpilot review',
-    'solar cleaning with customer review',
-  ].filter(phrase => html.includes(phrase));
+    ...(source.match(/[^\n]*(testimonial|trustpilot|google review)[^\n]*/gi) ?? []),
+    ...['Customer Testimonial', 'Trustpilot/Google review', 'with customer review'].filter(phrase => html.includes(phrase)),
+  ];
   console.log('No offer asks for a review in return:', reviewConditions.length === 0, reviewConditions);
 }
 
