@@ -25,7 +25,8 @@ const jolimont: AreaPage = {
         {
             title: "A lake that was once a swamp.",
             // Jolimont Lake (formerly Jolimont Swamp) in Mabel Talbot Park, surrounded by mature trees; drainage problems
-            // addressed in 1922; drainage works and lake beautification in the late 1950s.
+            // addressed in 1922; drainage works and lake beautification in the late 1950s. "Trees were planted by the Subiaco
+            // branch of the Tree Society, and in 1966 the surrounding reserve was named after the society's founder president."
             // Source: https://inherit.dplh.wa.gov.au/public/inventory/details/6d08e68d-3aec-46c9-9286-307a839dc81f
             text: "Jolimont Lake was once Jolimont Swamp. The area's drainage was fixed in 1922, and in the late 1950s it was improved again and the lake beautified. Today it sits in Mabel Talbot Park, ringed by mature trees. Trees there were planted by the Subiaco branch of the Tree Society, and in 1966 the park was named after the society's founding president.",
         },
@@ -47,9 +48,10 @@ const jolimont: AreaPage = {
         "Shared glass, such as entries, stairwells and common windows, is usually the strata's to book, while each owner looks after their own windows.",
         "Homes that back onto Mabel Talbot Park and its mature trees get leaves in their gutters and on their sills, so a window clean there is worth pairing with the gutters.",
     ],
-    // Prices: app/pricing/page.tsx (apartment $169 / $309; single storey $159 / $279; gutters $290).
+    // Prices: app/pricing/page.tsx (apartment $169 / $309; single storey $159 / $279; double storey $279 / $499;
+    // gutters $290). A two-storey townhouse is a double-storey home on that page's packages.
     prices:
-        "An apartment starts at $169 for the outside only, or $309 inside and out. A single-storey villa or house starts at $159 outside or $279 inside and out. Strata buildings get a free quote.",
+        "An apartment starts at $169 for the outside only, or $309 inside and out. A single-storey villa or house starts at $159 outside or $279 inside and out. A two-storey townhouse is priced as a double-storey home, from $279 for the outside or $499 for inside and out. Strata buildings get a free quote.",
     faqTitle: "Questions about window cleaning in Jolimont",
     faqs: [
         {

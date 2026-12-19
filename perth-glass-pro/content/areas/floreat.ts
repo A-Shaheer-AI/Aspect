@@ -46,7 +46,8 @@ const floreat: AreaPage = {
             // bushfire-prone areas." Source: https://www.cambridge.wa.gov.au/Plan-Build/Planning/Planning-Framework/Bushfire-Prone-Areas
             // "The fire started in Bold Park"; the advice warning covered "parts of City Beach, Floreat and Mount
             // Claremont". Source: https://aapnews.aap.com.au/news/warning-of-bushfire-threat-to-homes-in-perth-s-west
-            // The same fire, dated 23 October 2023: https://www.thenewdaily.com.au/news/state/wa/2023/10/23/bushfire-perth-bold-park
+            // The year: The New Daily filed its report of the Bold Park fire under 2023/10/23, a Monday, as in AAP's "early on
+            // Monday". Source: https://www.thenewdaily.com.au/news/state/wa/2023/10/23/bushfire-perth-bold-park
             text: "The Town of Cambridge designates its major reserves, and the homes beside them in Floreat, City Beach and Mount Claremont, as bushfire-prone. In 2023 a fire that started in Bold Park put parts of Floreat under a bushfire advice warning.",
         },
     ],
