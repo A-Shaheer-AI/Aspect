@@ -86,7 +86,8 @@ r = await run({ key: KEY, place: PLACE }, [answer(200, { rating: 9, userRatingCo
 report(same(r, FALLBACK_GMB), 'nonsense rating or count: shows the fallback count');
 
 // 2. The rendered pages, against a running build.
-const strip = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ');
+// React writes "67<!-- -->+" where a value meets text: drop that marker first, so the number keeps its "+".
+const strip = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ');
 let up = false;
 try {
   up = (await fetch(BASE + '/', { redirect: 'manual' })).ok;
