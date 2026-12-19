@@ -2,14 +2,14 @@
 // Usage: npm run build && npm start, then: node scripts/verify_area_pages.mjs [base url]
 const BASE = process.argv[2] || 'http://localhost:3000';
 
-// studies: the case studies each page shows, by slug. A study shows on a suburb within about 5 km of the job (Ahmed's
+// studies: the case studies each page shows, by slug, through each study's nearbySuburbs list. A study shows on a suburb within about 5 km of the job (Ahmed's
 // rule, 19 Dec 2026): West Perth's is about 3 km from Jolimont but 5.4 km from Floreat.
 const SUBIACO_STUDY = 'post-renovation-to-auction-window-cleaning-subiaco';
 const WEST_PERTH_STUDY = 'grounded-office-window-cleaning-west-perth';
 const AREAS = {
-  subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?', work: 'Our work in Subiaco', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
-  floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?', work: 'Our work near Floreat', studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY] },
-  jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?', work: 'Our work near Jolimont', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
+  subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
+  floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?', studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY] },
+  jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
 };
 // Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Fremantle's own),
 // the template meta description, and no Service schema or nearby links.
@@ -82,9 +82,8 @@ for (const [slug, want] of Object.entries(AREAS)) {
   for (const f of faqs) {
     const own = phrases(f.answer);
     const shared = [...own].filter((p) => guidePhrases.has(p)).length;
-    check(`${slug}: answer doesn't repeat the guide: "${f.name}"`, shared / Math.max(1, own.size) <= 0.1, `${shared} of ${own.size} phrases`);
+    check(`${slug}: answer doesn't repeat the guide: "${f.name}"`, shared <= 1, `${shared} of ${own.size} five-word phrases`);
   }
-  check(`${slug}: work card says "${want.work}"`, guides[slug].includes(want.work));
   const studies = new Set([...html.matchAll(/href="\/case-studies\/([a-z0-9-]+)"/g)].map((m) => m[1]));
   for (const cs of want.studies) check(`${slug}: shows the case study ${cs}`, studies.has(cs));
   for (const cs of want.notStudies) check(`${slug}: leaves out the case study ${cs} (over 5 km)`, !studies.has(cs));

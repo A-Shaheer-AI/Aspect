@@ -12,7 +12,7 @@ const jolimont: AreaPage = {
     metaDescription: "Window cleaning for Jolimont apartments, townhouses and homes by the lake, up to four storeys from the ground. Free quotes for owners and strata.",
     guideHeading: "Window cleaning in Jolimont: units and homes around the lake",
     answer:
-        "Aspect Window Cleaning cleans windows in Jolimont from our Nedlands base, a short drive away. Most Jolimont homes are apartments and townhouses. We clean their windows, balcony doors and sliding glass inside and out, reaching the outside from the ground up to four storeys, and quote strata managers separately for shared glass such as entries and stairwells.",
+        "Aspect Window Cleaning cleans windows in Jolimont from our Nedlands base, a short drive away. Most Jolimont homes are apartments and townhouses. We clean their windows, balcony doors and sliding glass inside and out.",
     seeHeading: "Jolimont at a glance",
     see: [
         {
@@ -38,20 +38,12 @@ const jolimont: AreaPage = {
     ],
     jobHeading: "How we clean in Jolimont",
     job: [
-        "Shared glass, such as entries, stairwells and common windows, is usually the strata's to book, while each owner looks after their own windows. We quote both, so a building can be done in one go if the owners and the strata agree.",
+        "Shared glass, such as entries, stairwells and common windows, is usually the strata's to book, while each owner looks after their own windows.",
         "Homes that back onto Mabel Talbot Park and its mature trees get leaves in their gutters and on their sills, so a window clean there is worth pairing with the gutters.",
     ],
     // Prices: app/pricing/page.tsx (apartment $169 / $309; single storey $159 / $279; gutters $290).
     prices:
         "An apartment starts at $169 for the outside only, or $309 inside and out. A single-storey villa or house starts at $159 outside or $279 inside and out. Strata buildings get a free quote.",
-    // Subiaco is under 2 km away in a straight line, inside Ahmed's 3 to 5 km rule for showing a nearby job (19 Dec 2026).
-    // Distances between suburb points on OpenStreetMap (Nominatim), measured 19 Dec 2026.
-    localWork: {
-        nearby: true,
-        text: "Our nearest published job is under 2 km away, in Subiaco: a home we looked after from its post-renovation clean to auction day, with photos from the job.",
-        href: "/case-studies/post-renovation-to-auction-window-cleaning-subiaco",
-        linkText: "Read the Subiaco case study",
-    },
     faqTitle: "Questions about window cleaning in Jolimont",
     faqs: [
         {
@@ -61,11 +53,11 @@ const jolimont: AreaPage = {
         },
         {
             question: "Can our strata book the common glass in Jolimont?",
-            answer: "Yes. We quote the shared glass for the strata, and owners can book their own windows for the same visit.",
+            answer: "Yes. We quote the shared glass for the strata, and owners can book their own windows for the same visit, so the building is done in one go.",
         },
         {
             question: "Do you clean gutters in Jolimont?",
-            answer: "Yes, on houses and villas, including those beside Mabel Talbot Park. We clear the debris and flush the downpipes, and gutters on a single-storey home start at $290.",
+            answer: "Yes, on houses and villas. We clear the debris and flush the downpipes, and gutters on a single-storey home start at $290.",
         },
     ],
     ctaLine: "Owners and strata managers: free quotes for Jolimont apartments, townhouses and homes.",

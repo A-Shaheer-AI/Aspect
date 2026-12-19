@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Eye, Wrench, Tag, Camera, ArrowRight } from "lucide-react";
+import { MapPin, Eye, Wrench, Tag } from "lucide-react";
 import type { AreaPage } from "@/content/areas";
 
 // The local guide for a suburb with words of its own (content/areas). It takes the place of the template's area profile
@@ -51,7 +51,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                 </div>
             </div>
 
-            <div className={`grid gap-6 ${area.localWork ? "md:grid-cols-2" : ""}`}>
+            <div>
                 <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm">
                     <h3 className="flex items-center gap-2 text-brand-navy font-bold text-base sm:text-lg mb-2">
                         <Tag className="w-4 h-4 text-action-gold shrink-0" />
@@ -62,19 +62,6 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                         See all prices
                     </Link>
                 </div>
-
-                {area.localWork && (
-                    <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm">
-                        <h3 className="flex items-center gap-2 text-brand-navy font-bold text-base sm:text-lg mb-2">
-                            <Camera className="w-4 h-4 text-action-gold shrink-0" />
-                            {area.localWork.nearby ? "Our work near" : "Our work in"} {area.name}
-                        </h3>
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-3">{area.localWork.text}</p>
-                        <Link href={area.localWork.href} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-navy hover:text-action-gold underline underline-offset-4 decoration-action-gold">
-                            {area.localWork.linkText} <ArrowRight className="w-4 h-4" />
-                        </Link>
-                    </div>
-                )}
             </div>
 
             <nav aria-label={`Suburbs near ${area.name}`} className="mt-8">

@@ -61,16 +61,11 @@ const subiaco: AreaPage = {
     // Prices: app/pricing/page.tsx (single storey $159 / $279, double storey $279 / $499, apartment $169 / $309).
     prices:
         "A single-storey house starts at $159 for the outside only, or $279 inside and out. A double-storey house starts at $279 outside or $499 inside and out, and an apartment at $169 outside or $309 inside and out.",
-    localWork: {
-        text: "The full story of a Subiaco home we looked after from its post-renovation clean to auction day, with photos from the job.",
-        href: "/case-studies/post-renovation-to-auction-window-cleaning-subiaco",
-        linkText: "Read the Subiaco case study",
-    },
     faqTitle: "Questions about window cleaning in Subiaco",
     faqs: [
         {
             question: "Can you work with my property manager or agent in Subiaco?",
-            answer: "Yes. In our Subiaco case study we worked closely with the property manager: three to four cleans over about six months, from the clean after the renovation to a touch-up in auction week. We can sort out access and timing with whoever manages the property.",
+            answer: "Yes. We sort out access and timing with whoever manages the property, and fit the cleans around photos, home opens and auction day, as we did for the Subiaco home above.",
         },
         {
             // Up to four storeys by pole or qualified lift operator: Ahmed's word (Google profile approvals, 19 Dec 2026).
@@ -79,7 +74,7 @@ const subiaco: AreaPage = {
         },
         {
             question: "Do you clean the windows on older Subiaco houses?",
-            answer: "Yes. Subiaco's heritage streets, such as Union and Redfern, are mostly Federation and Inter-War houses, and the home in our case study had delicate vintage windows beside skylights and a glass pool fence. Tell us about your windows when you book.",
+            answer: "Yes, Federation and Inter-War houses included. Tell us what the windows are like when you book, such as old sashes or original glass, so we come ready for them.",
         },
     ],
     ctaLine: "Free quotes for Subiaco houses, apartments and rentals, and we can work with your property manager.",

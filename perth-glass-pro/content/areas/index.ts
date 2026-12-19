@@ -40,11 +40,6 @@ export interface AreaPage {
     job: string[];
     /** The confirmed prices, said the way that fits this suburb. */
     prices: string;
-    /**
-     * A real job from a published case study: here, or with nearby set, within about 5 km (Ahmed's rule, 19 Dec 2026).
-     * Left out until there is one.
-     */
-    localWork?: { text: string; href: string; linkText: string; nearby?: boolean };
     faqTitle: string;
     faqs: { question: string; answer: string }[];
     /** The closing band's line. */

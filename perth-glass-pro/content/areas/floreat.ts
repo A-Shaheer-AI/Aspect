@@ -12,7 +12,7 @@ const floreat: AreaPage = {
     metaDescription: "Window and gutter cleaning for Floreat homes under one of the Town of Cambridge's highest tree canopies. Gutters from $290. Free quotes.",
     guideHeading: "Window and gutter cleaning in Floreat: houses under big trees",
     answer:
-        "Aspect Window Cleaning cleans windows, gutters and solar panels for homes across Floreat, a short drive from our Nedlands base. Nine in ten Floreat homes are separate houses under one of the Town of Cambridge's highest tree canopies, so we can do the whole house in one visit: glass inside and out, frames, sills, flyscreens and gutters.",
+        "Aspect Window Cleaning cleans windows, gutters and solar panels for homes across Floreat, a short drive from our Nedlands base. Nine in ten Floreat homes are separate houses under one of the Town of Cambridge's highest tree canopies, so we look after the whole house: glass inside and out, frames, sills, flyscreens and gutters.",
     seeHeading: "Floreat at a glance",
     see: [
         {
@@ -44,34 +44,26 @@ const floreat: AreaPage = {
     jobHeading: "How we clean in Floreat",
     job: [
         // Our gutter service: debris removal and downpipe flushing (the services list on this page, and
-        // app/services/gutter-cleaning). Windows and gutters on one visit: his "Roof-to-Glass Gutter Combo" offer
-        // (components/SummerPromotions.tsx, shown on /pricing).
-        "Under this much canopy, gutters fill with leaves and bark long before you notice. We clear the debris and flush the downpipes, and you can book the gutters and windows together, so the house is done in one visit.",
+        // app/services/gutter-cleaning).
+        "Under this much canopy, gutters fill with leaves and bark long before you notice. We clear the debris and flush the downpipes.",
         "Leaves and dust settle on solar panels too, most of all under a street tree. We wash them with pure water, so nothing is left on the glass to dry into spots.",
     ],
     // Prices: app/pricing/page.tsx (gutters $290 / $450; windows single storey $159 / $279, double storey $279 / $499).
     prices:
         "Gutters start at $290 on a single-storey home and $450 on a double-storey. Windows start at $159 outside only or $279 inside and out on a single-storey house, and at $279 or $499 on a double-storey.",
-    // Subiaco is about 3 km away in a straight line, inside Ahmed's 3 to 5 km rule for showing a nearby job (19 Dec 2026).
-    // West Perth, the other job near here, is about 5.4 km away, so it isn't shown. Distances between suburb points on
-    // OpenStreetMap (Nominatim), measured 19 Dec 2026.
-    localWork: {
-        nearby: true,
-        text: "Our nearest published job is about 3 km away, in Subiaco: a home we looked after from its post-renovation clean to auction day, with photos from the job.",
-        href: "/case-studies/post-renovation-to-auction-window-cleaning-subiaco",
-        linkText: "Read the Subiaco case study",
-    },
     faqTitle: "Questions about window and gutter cleaning in Floreat",
     faqs: [
         {
             question: "How often should gutters be cleaned in Floreat?",
-            answer: "It depends on the trees over and around your roof. With one of the highest tree canopies in the Town of Cambridge, Floreat gutters are worth checking every year before the winter rain.",
+            answer: "It depends on the trees over and around your roof. Under a canopy as thick as Floreat's, gutters are worth checking every year before the winter rain.",
         },
         {
             question: "Do you clean solar panels under trees in Floreat?",
-            answer: "Yes. Leaves and dust from Floreat's street and garden trees settle on panels and can cut their output. We wash them with pure water. See our prices page for solar panel cleaning.",
+            answer: "Yes, on their own or on the same visit as your windows or gutters. Solar panel cleaning prices are on our prices page.",
         },
         {
+            // Windows and gutters on one visit: his "Roof-to-Glass Gutter Combo" offer (components/SummerPromotions.tsx,
+            // shown on /pricing).
             question: "Can you clean the windows and gutters in one visit?",
             answer: "Yes. Tell us you'd like both when you book and we'll quote them together.",
         },

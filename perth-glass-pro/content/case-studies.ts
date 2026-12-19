@@ -414,7 +414,7 @@ export const caseStudies: CaseStudy[] = [
     date: "2026-09-12T09:00:00Z",
     suburb: "West Perth",
     nearbySuburbs: [
-      "west-perth", "perth", "subiaco", "leederville", "east-perth", "northbridge", "nedlands", "kings-park", "shenton-park", "highgate", "mount-lawley", "north-perth",
+      "west-perth", "perth", "subiaco", "leederville", "east-perth", "northbridge", "nedlands", "shenton-park", "highgate", "mount-lawley", "north-perth",
       // Within 5 km of this job, after the first eight, so the study's own page is unchanged (Ahmed's rule, 19 Dec 2026).
       "jolimont"
     ],
