@@ -421,7 +421,7 @@ export default function SolarPanelCleaningAdsPage() {
                             { icon: "🛡️", text: "$20M Insured" },
                             { icon: "👮", text: "Police Cleared" },
                             { icon: "💧", text: "Purified Water Tech" },
-                            { icon: "⭐", text: "5.0 Google Reviews" },
+                            { icon: "⭐", text: `${gmb.rating} Google Reviews` },
                         ].map((b) => (
                             <span
                                 key={b.text}
@@ -440,7 +440,7 @@ export default function SolarPanelCleaningAdsPage() {
                 <div className="mx-auto grid max-w-4xl grid-cols-4">
                     {[
                         { num: "30%", label: "Output Recovered" },
-                        { num: "5.0★", label: "Google Rating" },
+                        { num: `${gmb.rating}★`, label: "Google Rating" },
                         { num: "$20M", label: "Insured" },
                         { num: "24hr", label: "Response Time" },
                     ].map((s, i) => (

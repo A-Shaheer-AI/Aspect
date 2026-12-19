@@ -6,6 +6,9 @@
 // FALLBACK_GMB.
 //
 // The address is not taken from Google: the one written here always matches the site and the directory listings.
+//
+// This file has no "use server": GmbProvider, a client component, imports FALLBACK_GMB from it, and getGmbData is
+// only called on the server. The key has no NEXT_PUBLIC_ prefix, so it never reaches the browser.
 
 /**
  * Aspect Window Cleaning Perth's Google Place ID, from Google's Place ID Finder (19 Dec 2026). Not a secret: it is in

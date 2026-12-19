@@ -104,6 +104,11 @@ if (!up) {
     const shown = [...text.matchAll(/(\d{2,4})\+(?=\)| [^.]{0,40}?(review|customer|rating))/gi)].map((m) => Number(m[1]))
       .filter((n) => !(path === '/services/solar-panel-washing' && n === 200));
     const old = /\b63\+|reviewCount\\?":\s*\\?"63\\?"/.test(html);
+    // The rating in the schema and every "5.0 Google Reviews" or "5.0★ Google Rating" badge: one value.
+    const ratingSchema = [...html.matchAll(/\\?"ratingValue\\?":\s*\\?"?(\d(?:\.\d)?)/g)].map((m) => Number(m[1]).toFixed(1));
+    const ratingShown = [...text.matchAll(/(\d\.\d)\s*★?\s*Google (?:Reviews|Rating|rating)/g)].map((m) => m[1]);
+    report(new Set([...ratingSchema, ...ratingShown]).size <= 1,
+      `${path}: rating in schema ${JSON.stringify([...new Set(ratingSchema)])}, on the page ${JSON.stringify([...new Set(ratingShown)])}`);
     const all = [...schema, ...shown];
     for (const n of all) counts.set(n, (counts.get(n) || 0) + 1);
     // Every page has the count in its schema; most show it in the text too (the commercial window page doesn't).

@@ -343,7 +343,7 @@ const CommercialWindowCleaning = async () => {
                             </div>
                             <div className="min-w-0">
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
-                                    5.0 Google Reviews
+                                    {gmb.rating.toFixed(1)} Google Reviews
                                 </div>
                                 <div className="text-xs text-brand-slate">Trusted by Perth Businesses</div>
                             </div>

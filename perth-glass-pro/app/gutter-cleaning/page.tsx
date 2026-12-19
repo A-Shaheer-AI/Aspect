@@ -414,7 +414,7 @@ export default function GutterCleaningAdsPage() {
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-2">
-                        {[{ icon: "🛡️", text: "$20M Insured" }, { icon: "👮", text: "Police Cleared" }, { icon: "🍃", text: "Full Debris Removal" }, { icon: "⭐", text: "5.0 Google Reviews" }].map((b) => (
+                        {[{ icon: "🛡️", text: "$20M Insured" }, { icon: "👮", text: "Police Cleared" }, { icon: "🍃", text: "Full Debris Removal" }, { icon: "⭐", text: `${gmb.rating} Google Reviews` }].map((b) => (
                             <span key={b.text} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium" style={{ background: "rgba(255,255,255,0.07)", border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.8)" }}>
                                 {b.icon} {b.text}
                             </span>
@@ -426,7 +426,7 @@ export default function GutterCleaningAdsPage() {
             {/* ─── SECTION 2: STATS STRIP ─── */}
             <section style={{ background: YELLOW }}>
                 <div className="mx-auto grid max-w-4xl grid-cols-4">
-                    {[{ num: "100+", label: "Happy Clients" }, { num: "5.0★", label: "Google Rating" }, { num: "$20M", label: "Insured" }, { num: "24hr", label: "Response Time" }].map((s, i) => (
+                    {[{ num: "100+", label: "Happy Clients" }, { num: `${gmb.rating}★`, label: "Google Rating" }, { num: "$20M", label: "Insured" }, { num: "24hr", label: "Response Time" }].map((s, i) => (
                         <div key={s.label} className="flex flex-col items-center justify-center py-5 text-center" style={{ borderRight: i < 3 ? `1px solid rgba(7,7,126,0.15)` : "none" }}>
                             <span className="leading-none font-black" style={{ fontSize: "clamp(18px,4vw,34px)", color: NAVY }}>{s.num}</span>
                             <span className="mt-1 text-xs font-semibold uppercase tracking-wider" style={{ color: "rgba(7,7,126,0.55)" }}>{s.label}</span>

@@ -138,7 +138,7 @@ export default function ContactSection() {
                                     </div>
                                     <span className="text-[11px] font-bold tracking-wider uppercase bg-action-gold/20 text-brand-navy px-2.5 py-1 rounded-full flex items-center gap-1">
                                         <Star className="w-3 h-3 fill-action-gold text-action-gold" />
-                                        5.0 Google
+                                        {gmb.rating} Google
                                     </span>
                                 </div>
                                 <h3 className="text-lg font-bold text-brand-navy mb-1">

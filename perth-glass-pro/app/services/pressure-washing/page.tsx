@@ -310,7 +310,7 @@ const PressureWashing = async () => {
                             <div className="w-9 h-9 flex items-center justify-center bg-action-gold/10 rounded-xl flex-shrink-0"><Star className="w-5 h-5 text-action-gold fill-action-gold" /></div>
                             <div className="min-w-0">
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
-                                    5.0 Google Reviews
+                                    {gmb.rating.toFixed(1)} Google Reviews
                                 </div>
                                 <div className="text-xs text-brand-slate">{gmb.reviewCount}+ Happy Customers</div>
                             </div>
