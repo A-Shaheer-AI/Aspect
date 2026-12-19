@@ -57,8 +57,6 @@ const subiaco: AreaPage = {
         // From our case study: post-renovation-to-auction-window-cleaning-subiaco (content/case-studies.ts).
         "The Subiaco home in our case study had a bit of everything: delicate vintage windows, large modern panels, sliding doors, skylights and a glass pool fence. After the renovation, the glass was covered in paint marks, oil and builders' dust, and each kind of glass needed its own approach.",
         "We cleaned it three to four times over about six months, working with the property manager: a full clean before the photos and home opens, and a touch-up in auction week. Knowing the house made every visit quicker.",
-        // Up to four storeys by pole or qualified lift operator: Ahmed's word (Google profile approvals, 19 Dec 2026).
-        "We reach apartments and townhouses up to four storeys from the ground, with pure water poles or a qualified lift operator. A tower like Wandana, or the ones proposed for Subi East, needs a look at the building first and a quote of its own.",
     ],
     // Prices: app/pricing/page.tsx (single storey $159 / $279, double storey $279 / $499, apartment $169 / $309).
     prices:
@@ -75,16 +73,13 @@ const subiaco: AreaPage = {
             answer: "Yes. In our Subiaco case study we worked closely with the property manager: three to four cleans over about six months, from the clean after the renovation to a touch-up in auction week. We can sort out access and timing with whoever manages the property.",
         },
         {
+            // Up to four storeys by pole or qualified lift operator: Ahmed's word (Google profile approvals, 19 Dec 2026).
             question: "Do you clean Subiaco apartments and strata buildings?",
             answer: "Yes, up to four storeys from the ground, using pure water poles or a qualified lift operator. Taller buildings, like the towers proposed for Subi East, need a site visit and a quote of their own.",
         },
         {
             question: "Do you clean the windows on older Subiaco houses?",
             answer: "Yes. Subiaco's heritage streets, such as Union and Redfern, are mostly Federation and Inter-War houses, and the home in our case study had delicate vintage windows beside skylights and a glass pool fence. Tell us about your windows when you book.",
-        },
-        {
-            question: "What does window cleaning cost in Subiaco?",
-            answer: "A single-storey house starts at $159 for the outside only, or $279 inside and out. A double-storey house starts at $279 outside or $499 inside and out, and an apartment at $169 outside or $309 inside and out. Bigger buildings get a free quote.",
         },
     ],
     ctaLine: "Free quotes for Subiaco houses, apartments and rentals, and we can work with your property manager.",

@@ -52,6 +52,15 @@ const floreat: AreaPage = {
     // Prices: app/pricing/page.tsx (gutters $290 / $450; windows single storey $159 / $279, double storey $279 / $499).
     prices:
         "Gutters start at $290 on a single-storey home and $450 on a double-storey. Windows start at $159 outside only or $279 inside and out on a single-storey house, and at $279 or $499 on a double-storey.",
+    // Subiaco is about 3 km away in a straight line, inside Ahmed's 3 to 5 km rule for showing a nearby job (19 Dec 2026).
+    // West Perth, the other job near here, is about 5.4 km away, so it isn't shown. Distances between suburb points on
+    // OpenStreetMap (Nominatim), measured 19 Dec 2026.
+    localWork: {
+        nearby: true,
+        text: "Our nearest published job is about 3 km away, in Subiaco: a home we looked after from its post-renovation clean to auction day, with photos from the job.",
+        href: "/case-studies/post-renovation-to-auction-window-cleaning-subiaco",
+        linkText: "Read the Subiaco case study",
+    },
     faqTitle: "Questions about window and gutter cleaning in Floreat",
     faqs: [
         {
@@ -65,10 +74,6 @@ const floreat: AreaPage = {
         {
             question: "Can you clean the windows and gutters in one visit?",
             answer: "Yes. Tell us you'd like both when you book and we'll quote them together.",
-        },
-        {
-            question: "What does it cost in Floreat?",
-            answer: "Gutters start at $290 on a single-storey home and $450 on a double-storey. Windows on a single-storey house start at $159 for the outside only, or $279 inside and out.",
         },
     ],
     ctaLine: "Windows, gutters or both: free quotes for Floreat homes.",

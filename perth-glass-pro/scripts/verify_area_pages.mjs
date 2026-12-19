@@ -2,10 +2,14 @@
 // Usage: npm run build && npm start, then: node scripts/verify_area_pages.mjs [base url]
 const BASE = process.argv[2] || 'http://localhost:3000';
 
+// studies: the case studies each page shows, by slug. A study shows on a suburb within about 5 km of the job (Ahmed's
+// rule, 19 Dec 2026): West Perth's is about 3 km from Jolimont but 5.4 km from Floreat.
+const SUBIACO_STUDY = 'post-renovation-to-auction-window-cleaning-subiaco';
+const WEST_PERTH_STUDY = 'grounded-office-window-cleaning-west-perth';
 const AREAS = {
-  subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?' },
-  floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?' },
-  jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?' },
+  subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?', work: 'Our work in Subiaco', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
+  floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?', work: 'Our work near Floreat', studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY] },
+  jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?', work: 'Our work near Jolimont', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
 };
 // Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Fremantle's own),
 // the template meta description, and no Service schema or nearby links.
@@ -32,7 +36,7 @@ const faqSchema = (html) => {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
       const data = JSON.parse(m[1]);
-      if (data['@type'] === 'FAQPage') return data.mainEntity.map((q) => q.name);
+      if (data['@type'] === 'FAQPage') return data.mainEntity.map((q) => ({ name: q.name, answer: q.acceptedAnswer?.text || '' }));
     } catch {}
   }
   return [];
@@ -59,7 +63,7 @@ for (const [slug, want] of Object.entries(AREAS)) {
   if (slug === 'floreat') check('floreat: no "City of Perth"', !t.includes('City of Perth'));
   if (slug === 'jolimont') check('jolimont: no "Pat Goodridge"', !t.includes('Pat Goodridge'));
   const faqs = faqSchema(html);
-  check(`${slug}: FAQ schema holds the local questions`, faqs.includes(want.faq) && faqs.length === 4, `${faqs.length} questions`);
+  check(`${slug}: FAQ schema holds the local questions`, faqs.some((f) => f.name === want.faq) && faqs.length === 3, `${faqs.length} questions`);
   const service = serviceSchema(html);
   const name = slug[0].toUpperCase() + slug.slice(1);
   check(`${slug}: Service schema names the area and provider`, service?.areaServed?.name === `${name}, Western Australia` && Boolean(service?.provider?.['@id']));
@@ -73,6 +77,17 @@ for (const [slug, want] of Object.entries(AREAS)) {
   const guide = html.match(/id="local-guide"[\s\S]*?<\/nav>/);
   guides[slug] = guide ? text(guide[0]) : '';
   check(`${slug}: guide section found`, Boolean(guide));
+  // No FAQ answer repeats the guide above it (Ahmed asked for duplicates to go, 19 Dec 2026).
+  const guidePhrases = phrases(guides[slug]);
+  for (const f of faqs) {
+    const own = phrases(f.answer);
+    const shared = [...own].filter((p) => guidePhrases.has(p)).length;
+    check(`${slug}: answer doesn't repeat the guide: "${f.name}"`, shared / Math.max(1, own.size) <= 0.1, `${shared} of ${own.size} phrases`);
+  }
+  check(`${slug}: work card says "${want.work}"`, guides[slug].includes(want.work));
+  const studies = new Set([...html.matchAll(/href="\/case-studies\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+  for (const cs of want.studies) check(`${slug}: shows the case study ${cs}`, studies.has(cs));
+  for (const cs of want.notStudies) check(`${slug}: leaves out the case study ${cs} (over 5 km)`, !studies.has(cs));
 }
 
 // The data behind the template has the same two fixes, so they hold even where the template reads it.
@@ -99,7 +114,7 @@ for (const page of TEMPLATE_PAGES) {
   const faqs = faqSchema(html);
   const meta = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
   check(`${page.slug}: template guide unchanged`, status === 200 && text(html).includes(`Window & Exterior Cleaning Guide for ${page.name}`));
-  check(`${page.slug}: template FAQs unchanged`, faqs.length === page.faqs && faqs.includes(page.faq), `${faqs.length} questions`);
+  check(`${page.slug}: template FAQs unchanged`, faqs.length === page.faqs && faqs.some((f) => f.name === page.faq), `${faqs.length} questions`);
   check(`${page.slug}: template meta description`, meta.includes(page.name) && !Object.keys(AREAS).some((s) => meta.toLowerCase().includes(s)));
   check(`${page.slug}: no Service schema or nearby links`, !serviceSchema(html) && !html.includes('Suburbs near'));
 }
