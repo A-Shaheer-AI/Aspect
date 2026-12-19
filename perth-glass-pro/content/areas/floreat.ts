@@ -48,7 +48,7 @@ const floreat: AreaPage = {
             // Claremont". Source: https://aapnews.aap.com.au/news/warning-of-bushfire-threat-to-homes-in-perth-s-west
             // The year: The New Daily filed its report of the Bold Park fire under 2023/10/23, a Monday, as in AAP's "early on
             // Monday". Source: https://www.thenewdaily.com.au/news/state/wa/2023/10/23/bushfire-perth-bold-park
-            text: "The Town of Cambridge designates its major reserves, and the homes beside them in Floreat, City Beach and Mount Claremont, as bushfire-prone. In 2023 a fire that started in Bold Park put parts of Floreat under a bushfire advice warning.",
+            text: "Major reserves in the Town of Cambridge, and the homes beside them in Floreat, City Beach and Mount Claremont, are designated bushfire-prone. In 2023 a fire that started in Bold Park put parts of Floreat under a bushfire advice warning.",
         },
     ],
     jobHeading: "How we clean in Floreat",
@@ -59,7 +59,7 @@ const floreat: AreaPage = {
         // DFES, 13 October 2025: "In the lead-up to summer residents are encouraged to: ... clear gutters and
         // undergrowth", and embers "can travel kilometres ahead of the fire front".
         // Source: https://news.dfes.wa.gov.au/media-releases-feature-stories/dfes-burn-smart-2025/
-        "Beside the bush, a clear gutter matters for more than rainwater. DFES asks residents to clear their gutters in the lead-up to summer, because embers can travel kilometres ahead of a fire and dry leaves in a gutter can catch.",
+        "Beside the bush, a clear gutter matters for more than rainwater. DFES asks residents to clear their gutters in the lead-up to summer, and warns that embers can travel kilometres ahead of a fire.",
         "Leaves and dust settle on solar panels too, most of all under a street tree. We wash them with pure water, so nothing is left on the glass to dry into spots.",
     ],
     // Prices: app/pricing/page.tsx (gutters $290 / $450; windows single storey $159 / $279, double storey $279 / $499).
