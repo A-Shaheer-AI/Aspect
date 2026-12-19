@@ -92,7 +92,9 @@ export const caseStudies: CaseStudy[] = [
     date: "2026-09-07T10:00:00Z",
     suburb: "Subiaco",
     nearbySuburbs: [
-      "perth", "subiaco", "nedlands", "claremont", "dalkeith", "cottesloe", "city-beach", "mosman-park", "mount-lawley", "south-perth"
+      "perth", "subiaco", "nedlands", "claremont", "dalkeith", "cottesloe", "city-beach", "mosman-park", "mount-lawley", "south-perth",
+      // Within 5 km of this job, after the first eight, so the study's own page is unchanged (Ahmed's rule, 19 Dec 2026).
+      "jolimont", "floreat"
     ],
     thumbnail: "https://res.cloudinary.com/dr8tjrszy/image/upload/f_auto,q_auto,w_800/v1789578382/Pre-sale_Window_Cleaning_in_Subiaco_tf2rtg.jpg",
     images: [
@@ -412,7 +414,9 @@ export const caseStudies: CaseStudy[] = [
     date: "2026-09-12T09:00:00Z",
     suburb: "West Perth",
     nearbySuburbs: [
-      "west-perth", "perth", "subiaco", "leederville", "east-perth", "northbridge", "nedlands", "kings-park", "shenton-park", "highgate", "mount-lawley", "north-perth"
+      "west-perth", "perth", "subiaco", "leederville", "east-perth", "northbridge", "nedlands", "shenton-park", "highgate", "mount-lawley", "north-perth",
+      // Within 5 km of this job, after the first eight, so the study's own page is unchanged (Ahmed's rule, 19 Dec 2026).
+      "jolimont"
     ],
     thumbnail: "https://res.cloudinary.com/dr8tjrszy/image/upload/f_auto,q_auto,w_800/v1789575306/Grounded_Office_Window_Cleaning_after-hours_r9kc23.jpg",
     clientLogo: "/brand/grounded-logo-dark.svg",
