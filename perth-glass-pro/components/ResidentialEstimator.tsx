@@ -223,14 +223,23 @@ export default function ResidentialEstimator() {
         }
     }
 
+    // One pick at a time: a second click or key press while the first is still sending would email the lead twice
+    // and skip a step.
+    const pickingTier = useRef(false);
     const handleTierSelect = async (tier: Tier) => {
-        updateField("selectedTier", tier);
+        if (pickingTier.current) return;
+        pickingTier.current = true;
+        try {
+            updateField("selectedTier", tier);
 
-        if (!formData.isFlexible) {
-            await handleSubmitForNotFelxible(tier);
+            if (!formData.isFlexible) {
+                await handleSubmitForNotFelxible(tier);
+            }
+
+            nextStep();
+        } finally {
+            pickingTier.current = false;
         }
-
-        nextStep();
     }
 
     // The package cards work from a keyboard too: Tab reaches each one, and Enter or Space picks it, as a click does.

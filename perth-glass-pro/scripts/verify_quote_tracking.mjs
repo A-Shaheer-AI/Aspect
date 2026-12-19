@@ -256,7 +256,8 @@ try {
 
   // The estimator's steps: dates, contact details (the first send), the home, a package (the second send if a date
   // was set), then for flexible dates the final request (the second send). The package is picked from the keyboard:
-  // the Window Care card takes focus like a button, then Enter (a set date) or Space (flexible dates) picks it.
+  // the Window Care card takes focus like a button, then Enter (a set date) or Space (flexible dates) picks it. With a
+  // set date, Enter goes twice in a row, as an impatient visitor would: the package must still be sent only once.
   const estimator = (flexible) => async (page) => {
     await page.go('/pricing');
     const next = `within(est(), 'button').find((b) => b.textContent.trim().startsWith('Next Step') && !b.disabled)`;
@@ -277,6 +278,7 @@ try {
     await page.run(`(${card}).focus();`);
     await page.waitFor(`document.activeElement === (${card}) && document.activeElement.tabIndex === 0`, 'the Window Care card to take keyboard focus');
     await page.press(flexible ? 'Space' : 'Enter');
+    if (!flexible) await page.press('Enter');
     if (flexible) await page.click(`textIn(est(), 'SUBMIT REQUEST', 'button')`, 'SUBMIT REQUEST');
   };
 
@@ -297,7 +299,7 @@ try {
       },
     },
     { name: 'Estimator, flexible dates, package picked with Space: two sends count once', mode: 'ok', sends: 2, outcome: 'Request Sent!', expect: ['pricing_estimator'], steps: estimator(true) },
-    { name: 'Estimator, a set date, package picked with Enter: two sends count once', mode: 'ok', sends: 2, outcome: 'Select Your Slot:', expect: ['pricing_estimator'], steps: estimator(false) },
+    { name: 'Estimator, a set date, package picked with Enter pressed twice: two sends count once', mode: 'ok', sends: 2, outcome: 'Select Your Slot:', expect: ['pricing_estimator'], steps: estimator(false) },
     {
       name: 'Home page quick quote: counts once, with its name',
       mode: 'ok', sends: 1, outcome: 'Quote Request Sent!', expect: ['home_quick_quote'],
