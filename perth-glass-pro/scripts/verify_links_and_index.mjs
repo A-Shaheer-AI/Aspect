@@ -93,8 +93,10 @@ for (const path of ['/blog-daily', '/blog-daily/some-old-article', '/blog-daily/
   const to = local(r.headers.get('location') || '') || r.headers.get('location');
   report([301, 308].includes(r.status) && to === '/blog', `old daily blog address ${path}: answers ${r.status} to ${to}`);
 }
-const robots = await (await get('/robots.txt')).text();
-report(!/blog-daily/i.test(robots), `robots.txt: ${/blog-daily/i.test(robots) ? 'still names' : 'no longer names'} the daily blog`);
+const robotsRes = await get('/robots.txt');
+const robots = await robotsRes.text();
+report(robotsRes.status === 200 && /Sitemap:/i.test(robots) && !/blog-daily/i.test(robots),
+  `robots.txt: answers ${robotsRes.status}, ${/blog-daily/i.test(robots) ? 'still names' : 'no longer names'} the daily blog`);
 
 console.log(failed ? `${failed} FAIL` : 'All PASS');
 process.exit(failed ? 1 : 0);
