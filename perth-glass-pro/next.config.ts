@@ -17,10 +17,6 @@ const nextConfig: NextConfig = {
                 hostname: "res.cloudinary.com",
                 pathname: "/**",
             },
-            {
-                protocol: "https",
-                hostname: "**.babylovegrowth.ai",
-            },
         ],
     },
     eslint: {
@@ -71,6 +67,17 @@ const nextConfig: NextConfig = {
             {
                 source: "/booking/:path*",
                 destination: "/pricing",
+                permanent: true,
+            },
+            // The daily blog is gone (Ahmed, 19 Dec 2026). Anyone with an old link lands on the blog.
+            {
+                source: "/blog-daily",
+                destination: "/blog",
+                permanent: true,
+            },
+            {
+                source: "/blog-daily/:path*",
+                destination: "/blog",
                 permanent: true,
             },
             {

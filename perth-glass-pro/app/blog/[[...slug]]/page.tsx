@@ -18,7 +18,7 @@ import type { FullPost, Post, CategorySummary, AuthorPage, Authors } from '@opin
 import { opinly } from '@/clients/opinly';
 import { blogs, type BlogPost as LocalBlogPost } from '@/content/blogs';
 import { SITE_URL } from '@/lib/constants';
-import '@/app/blog-daily/blog-content.css';
+import '@/app/blog/blog-content.css';
 
 export const revalidate = 3600;
 

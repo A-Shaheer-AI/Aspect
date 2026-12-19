@@ -72,8 +72,6 @@ module.exports = {
   generateRobotsTxt: true,
   generateIndexSitemap: false,
   robotsTxtOptions: {
-    // The daily blog keeps its own sitemap, listed here rather than as a page in the main one.
-    additionalSitemaps: ['https://aspectwindowcleaning.com.au/blog-daily/sitemap.xml'],
     policies: [
       {
         userAgent: '*',
@@ -107,9 +105,8 @@ module.exports = {
     '/gutter-cleaning',
     '/solar-cleaning',
     '/pressure-cleaning',
-    // Not pages: the site icon, and the daily blog's own sitemap file.
-    '/icon.png',
-    '/blog-daily/sitemap.xml'
+    // Not a page: the site icon.
+    '/icon.png'
   ],
   transform: async (config, path) => {
     // Custom priorities

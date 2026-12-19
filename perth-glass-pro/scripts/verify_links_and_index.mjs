@@ -1,7 +1,7 @@
 // Checks what search engines see when they crawl the site: every internal link lands on a page (no 404s, no redirects),
 // a missing page answers 404 with a single `noindex`, the sitemap lists only real pages with no made-up dates, and the
-// daily blog's tag addresses answer 404 rather than a server error. Run it against a production build
-// (`npm run build && npm start`): the sitemap only exists after a build, and the tag-page fault only shows in production.
+// removed daily blog's old addresses send visitors to the blog. Run it against a production build
+// (`npm run build && npm start`): the sitemap and robots.txt only exist after a build.
 //
 //   node scripts/verify_links_and_index.mjs [base URL, default http://localhost:3000]
 const BASE = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
@@ -86,10 +86,15 @@ const conflicting = missingRobots.some((c) => /(^|[\s,])index/i.test(c.replace(/
 report(missing.status === 404 && missingRobots.length > 0 && !conflicting,
   `missing page: answers ${missing.status}, robots ${missingRobots.map((c) => `"${c}"`).join(' and ') || 'none'}`);
 
-// 4. A daily blog tag that does not exist answers 404, not a server error.
-const tag = await get(`/blog-daily/tag/no-such-tag-${Date.now()}`);
-await drain(tag);
-report(tag.status === 404, `daily blog tag page: answers ${tag.status}`);
+// 4. The daily blog is gone: its old addresses redirect permanently to the blog, and robots.txt no longer lists its sitemap.
+for (const path of ['/blog-daily', '/blog-daily/some-old-article', '/blog-daily/tag/some-tag']) {
+  const r = await get(path);
+  await drain(r);
+  const to = local(r.headers.get('location') || '') || r.headers.get('location');
+  report([301, 308].includes(r.status) && to === '/blog', `old daily blog address ${path}: answers ${r.status} to ${to}`);
+}
+const robots = await (await get('/robots.txt')).text();
+report(!/blog-daily/i.test(robots), `robots.txt: ${/blog-daily/i.test(robots) ? 'still names' : 'no longer names'} the daily blog`);
 
 console.log(failed ? `${failed} FAIL` : 'All PASS');
 process.exit(failed ? 1 : 0);
