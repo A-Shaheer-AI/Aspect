@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 
 type FAQItem = {
     question: string;
@@ -15,6 +15,7 @@ type Faqs = {
 
 export default function FAQ({ faqs, title, heading }: Faqs) {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
+    const baseId = useId();
 
     return (
         <section id="faqs" className="py-16 bg-white scroll-mt-20 relative">
@@ -37,6 +38,7 @@ export default function FAQ({ faqs, title, heading }: Faqs) {
                 <div className="space-y-4">
                     {faqs.map((faq, index) => {
                         const isOpen = openIndex === index;
+                        const answerId = `${baseId}-answer-${index}`;
                         return (
                             <div
                                 key={index}
@@ -46,7 +48,9 @@ export default function FAQ({ faqs, title, heading }: Faqs) {
                                     onClick={() =>
                                         setOpenIndex(isOpen ? null : index)
                                     }
+                                    type="button"
                                     aria-expanded={isOpen}
+                                    aria-controls={answerId}
                                     className="w-full text-left p-5 font-semibold flex justify-between items-center cursor-pointer gap-4 text-brand-navy hover:text-action-gold transition-colors"
                                 >
                                     <span className="text-base sm:text-lg leading-snug">{faq.question}</span>
@@ -55,11 +59,15 @@ export default function FAQ({ faqs, title, heading }: Faqs) {
                                     </span>
                                 </button>
 
-                                {isOpen && (
-                                    <div className="p-5 pt-0 text-brand-slate leading-relaxed text-sm sm:text-base border-t border-slate-100 bg-slate-50/50">
-                                        <div className="pt-3">{faq.answer}</div>
-                                    </div>
-                                )}
+                                {/* Every answer is in the page HTML, so crawlers read the same text as the FAQ schema;
+                                    closed answers stay hidden until opened. */}
+                                <div
+                                    id={answerId}
+                                    hidden={!isOpen}
+                                    className="p-5 pt-0 text-brand-slate leading-relaxed text-sm sm:text-base border-t border-slate-100 bg-slate-50/50"
+                                >
+                                    <div className="pt-3">{faq.answer}</div>
+                                </div>
                             </div>
                         );
                     })}
