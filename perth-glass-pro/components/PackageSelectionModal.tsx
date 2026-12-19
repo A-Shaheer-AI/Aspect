@@ -3,6 +3,7 @@ import { useState } from "react";
 import { X, CheckCircle2 } from "lucide-react";
 import { getLeadAttribution } from "@/lib/attribution";
 import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
+import { trackFormCompleted } from "@/hooks/useGtm";
 
 type PackageSelectionModalProps = {
     isOpen: boolean;
@@ -66,6 +67,7 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                 throw new Error(data.error || data.message || "Failed to send request");
             }
             
+            trackFormCompleted("package_modal");
             setPkgSubmitted(true);
             setPkgForm({ name: "", phone: "", suburb: "" });
             setHoneypot("");

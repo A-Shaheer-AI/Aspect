@@ -51,7 +51,7 @@ export default function HomeQuoteForm() {
             });
             
             if (result.success) {
-                trackFormCompleted();
+                trackFormCompleted("home_quick_quote");
                 setIsSuccess(true);
                 setFormData({ name: "", phone: "", suburb: "" });
             } else {

@@ -102,7 +102,7 @@ export default function QuoteModal({
                 ...attribution,
             });
             if (result.success) {
-                trackFormCompleted();
+                trackFormCompleted("quote_popup");
                 setIsSuccess(true);
             } else {
                 setErrorMessage(result.error || "Failed to send quote request. Please call us directly or try again.");

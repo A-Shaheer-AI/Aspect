@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { ArrowRight, ArrowLeft, CheckCircle, AlertCircle, Sparkles, Loader2 } from "lucide-react";
@@ -11,6 +11,7 @@ import { CAL_LINK } from "@/lib/config";
 import { getOpinlyAnonId, identifyOpinly } from "@/lib/opinly-client";
 import { getLeadAttribution } from "@/lib/attribution";
 import { sanitizePhoneInput } from "@/lib/phone";
+import { trackFormCompleted } from "@/hooks/useGtm";
 
 // --- Math Engine Constants ---
 const PRICING = {
@@ -94,6 +95,16 @@ export default function ResidentialEstimator() {
     // Submission states
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    // The estimator sends the visitor's details twice: at the phone step, then at
+    // the package choice (a set date) or the final request (flexible dates).
+    // Count the request once, on the first send that succeeds, so one visitor is
+    // one quote request.
+    const quoteCounted = useRef(false);
+    const countQuoteOnce = () => {
+        if (quoteCounted.current) return;
+        quoteCounted.current = true;
+        trackFormCompleted("pricing_estimator");
+    };
     const [submissionError, setSubmissionError] = useState<string | null>(null);
 
     // --- Price Calculation ---
@@ -173,6 +184,7 @@ export default function ResidentialEstimator() {
                 ...attribution,
             });
             if (result.success) {
+                countQuoteOnce();
                 console.log("successfully submited!")
             }
         } catch (error) {
@@ -200,6 +212,7 @@ export default function ResidentialEstimator() {
                 ...attribution,
             });
             if (result.success) {
+                countQuoteOnce();
                 console.log("successfully submited form")
             }
         } catch (error) {
@@ -241,6 +254,7 @@ export default function ResidentialEstimator() {
             });
 
             if (result.success) {
+                countQuoteOnce();
                 setIsSuccess(true);
                 setStep(6); // Move to success step
             } else {
