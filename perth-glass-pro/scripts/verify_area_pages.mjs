@@ -7,9 +7,9 @@ const BASE = process.argv[2] || 'http://localhost:3000';
 const SUBIACO_STUDY = 'post-renovation-to-auction-window-cleaning-subiaco';
 const WEST_PERTH_STUDY = 'grounded-office-window-cleaning-west-perth';
 const AREAS = {
-  subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
-  floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?', studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY] },
-  jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?', studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
+  subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?', faqs: 4, studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
+  floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?', faqs: 5, studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY] },
+  jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?', faqs: 4, studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
 };
 // Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Fremantle's own),
 // the template meta description, and no Service schema or nearby links.
@@ -63,7 +63,7 @@ for (const [slug, want] of Object.entries(AREAS)) {
   if (slug === 'floreat') check('floreat: no "City of Perth"', !t.includes('City of Perth'));
   if (slug === 'jolimont') check('jolimont: no "Pat Goodridge"', !t.includes('Pat Goodridge'));
   const faqs = faqSchema(html);
-  check(`${slug}: FAQ schema holds the local questions`, faqs.some((f) => f.name === want.faq) && faqs.length === 3, `${faqs.length} questions`);
+  check(`${slug}: FAQ schema holds the local questions`, faqs.some((f) => f.name === want.faq) && faqs.length === want.faqs, `${faqs.length} questions`);
   const service = serviceSchema(html);
   const name = slug[0].toUpperCase() + slug.slice(1);
   check(`${slug}: Service schema names the area and provider`, service?.areaServed?.name === `${name}, Western Australia` && Boolean(service?.provider?.['@id']));
@@ -74,6 +74,10 @@ for (const [slug, want] of Object.entries(AREAS)) {
     const r = await fetch(BASE + link, { method: 'HEAD' });
     check(`${slug}: nearby link ${link}`, r.status === 200, `status ${r.status}`);
   }
+  // Ahmed asked about pages under about 800 words (19 Dec 2026): count the words outside the menus and footer that
+  // every page shares.
+  const own = text(html.replace(/<(header|nav|footer)\b[\s\S]*?<\/\1>/g, ' ')).match(/[A-Za-z0-9$][A-Za-z0-9$'’.,-]*/g) || [];
+  check(`${slug}: at least 900 words outside the menus and footer`, own.length >= 900, `${own.length} words`);
   const guide = html.match(/id="local-guide"[\s\S]*?<\/nav>/);
   guides[slug] = guide ? text(guide[0]) : '';
   check(`${slug}: guide section found`, Boolean(guide));

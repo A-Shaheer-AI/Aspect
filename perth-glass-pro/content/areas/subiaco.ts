@@ -76,6 +76,14 @@ const subiaco: AreaPage = {
             question: "Do you clean the windows on older Subiaco houses?",
             answer: "Yes, Federation and Inter-War houses included. Tell us what the windows are like when you book, such as old sashes or original glass, so we come ready for them.",
         },
+        {
+            // Rokeby Road & Hay St Conservation Area: a heritage area, adopted 15 Oct 2013, taking in rows of shops and
+            // commercial premises. Source: https://inherit.dplh.wa.gov.au/Public/Inventory/Details/9afb550b-a0a5-4323-adfe-bdf68d1a2bc7
+            // Retail shopfronts, and "early morning cleans (before 8:00 AM) or weekend appointments so access equipment
+            // never blocks customer parking": app/services/commercial-window-cleaning.
+            question: "Do you clean shopfronts on Rokeby Road and Hay Street?",
+            answer: "Yes, through our commercial window cleaning, including the shops in the Rokeby Road and Hay Street heritage area. Most shops and offices book an early clean, before 8 am, or a weekend, so nothing gets in the way of customers or parking.",
+        },
     ],
     ctaLine: "Free quotes for Subiaco houses, apartments and rentals, and we can work with your property manager.",
     nearby: [

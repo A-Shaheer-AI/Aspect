@@ -27,13 +27,19 @@ const jolimont: AreaPage = {
             // Jolimont Lake (formerly Jolimont Swamp) in Mabel Talbot Park, surrounded by mature trees; drainage problems
             // addressed in 1922; drainage works and lake beautification in the late 1950s.
             // Source: https://inherit.dplh.wa.gov.au/public/inventory/details/6d08e68d-3aec-46c9-9286-307a839dc81f
-            text: "Jolimont Lake was once Jolimont Swamp. The area's drainage was fixed in 1922, and in the late 1950s it was improved again and the lake beautified. Today it sits in Mabel Talbot Park, ringed by mature trees.",
+            text: "Jolimont Lake was once Jolimont Swamp. The area's drainage was fixed in 1922, and in the late 1950s it was improved again and the lake beautified. Today it sits in Mabel Talbot Park, ringed by mature trees. Trees there were planted by the Subiaco branch of the Tree Society, and in 1966 the park was named after the society's founding president.",
         },
         {
             title: "Next to Subi Centro.",
             // Subi Centro is bounded by Salvado and Roberts Roads and Hay and Jersey Streets.
             // Source: https://www.wa.gov.au/government/media-statements/Gallop%20Labor%20Government/State-Government-delivers-Subi-Centro-back-to-City-of-Subiaco-20050918
             text: "Jersey Street marks the edge of Subi Centro, the redevelopment that put the railway underground, so some of Subiaco's newest apartment blocks are Jolimont's neighbours.",
+        },
+        {
+            title: "A third of homes are rented.",
+            // ABS 2021 QuickStats, Jolimont (SAL50700), tenure: rented 251 of 752 occupied private dwellings (33.4%).
+            // Source: https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL50700
+            text: "At the 2021 census, 33.4% of Jolimont's occupied homes were rented, so the booking often comes from a landlord or a property manager rather than the tenant.",
         },
     ],
     jobHeading: "How we clean in Jolimont",
@@ -57,7 +63,14 @@ const jolimont: AreaPage = {
         },
         {
             question: "Do you clean gutters in Jolimont?",
-            answer: "Yes, on houses and villas. We clear the debris and flush the downpipes, and gutters on a single-storey home start at $290.",
+            // Roof inspection: "Full gutter debris clearing, downpipe flush & roof inspection" (app/services/gutter-cleaning).
+            answer: "Yes, on houses and villas. We clear the debris, flush the downpipes and look over the roof while we're up there, and gutters on a single-storey home start at $290.",
+        },
+        {
+            // "rapid turnaround deadlines for real estate photography, auction day, end-of-lease handovers"
+            // (app/pricing/page.tsx).
+            question: "Can you clean the windows when a Jolimont tenant moves out?",
+            answer: "Yes. We clean for end-of-lease handovers, home opens and listing photos, and work to the deadline your agent or landlord gives you.",
         },
     ],
     ctaLine: "Owners and strata managers: free quotes for Jolimont apartments, townhouses and homes.",
