@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getGmbData } from "@/app/actions/gmb";
 import Image from "next/image";
 import Link from "next/link";
 import ClickableBadge from "@/components/ClickableBadge";
@@ -236,7 +237,8 @@ const residentialFAQs: FaqsType[] = [
     },
 ];
 
-export default function ResidentialWindowCleaning() {
+export default async function ResidentialWindowCleaning() {
+    const gmb = await getGmbData();
     return (
         <div className="min-h-screen bg-brand-snow text-brand-slate">
             {/* Structured Data Schemas */}
@@ -255,8 +257,8 @@ export default function ResidentialWindowCleaning() {
                             "url": "https://aspectwindowcleaning.com.au",
                             "aggregateRating": {
                                 "@type": "AggregateRating",
-                                "ratingValue": "5.0",
-        "reviewCount": "63",
+                                "ratingValue": gmb.rating.toFixed(1),
+        "reviewCount": String(gmb.reviewCount),
                                 "bestRating": "5",
                                 "worstRating": "1"
                             }
@@ -398,7 +400,7 @@ export default function ResidentialWindowCleaning() {
                             </div>
                             <div className="min-w-0">
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
-                                    5.0 Google Reviews
+                                    {gmb.rating.toFixed(1)} Google Reviews
                                 </div>
                                 <div className="text-xs text-brand-slate">200+ Happy Perth homeowners</div>
                             </div>
@@ -571,7 +573,7 @@ export default function ResidentialWindowCleaning() {
                             Why Perth Homeowners Choose Aspect
                         </h2>
                         <p className="text-brand-slate text-sm sm:text-base">
-                            With a 5.0 Google rating across 63+ verified homeowner reviews, we are Perth's most recommended residential window cleaners.
+                            With a {gmb.rating.toFixed(1)} Google rating across {gmb.reviewCount}+ verified homeowner reviews, we are Perth's most recommended residential window cleaners.
                         </p>
                     </div>
 

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getGmbData } from "@/app/actions/gmb";
 import Image from "next/image";
 import Link from "next/link";
 import ClickableBadge from "@/components/ClickableBadge";
@@ -41,7 +42,8 @@ export const metadata: Metadata = {
     alternates: { canonical: "https://aspectwindowcleaning.com.au/services/commercial-cleaning" }
 };
 
-const CommercialCleaning = () => {
+const CommercialCleaning = async () => {
+    const gmb = await getGmbData();
     return (
         <div className="bg-white text-brand-slate">
             {/* Structured Data Schemas */}
@@ -61,8 +63,8 @@ const CommercialCleaning = () => {
                             "openingHours": "Mo-Su 00:00-23:59",
                             "aggregateRating": {
                                 "@type": "AggregateRating",
-                                "ratingValue": "5.0",
-        "reviewCount": "63",
+                                "ratingValue": gmb.rating.toFixed(1),
+        "reviewCount": String(gmb.reviewCount),
                                 "bestRating": "5",
                                 "worstRating": "1"
                             }
@@ -225,9 +227,9 @@ const CommercialCleaning = () => {
                             </div>
                             <div className="min-w-0">
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
-                                    5.0 Google Reviews
+                                    {gmb.rating.toFixed(1)} Google Reviews
                                 </div>
-                                <div className="text-xs text-brand-slate">63+ Verified Reviews</div>
+                                <div className="text-xs text-brand-slate">{gmb.reviewCount}+ Verified Reviews</div>
                             </div>
                         </ClickableBadge>
                     </div>
@@ -558,7 +560,7 @@ const CommercialCleaning = () => {
                         Why Perth Businesses Choose Aspect
                     </h2>
                     <p className="text-center text-brand-slate max-w-3xl mx-auto mb-12">
-                        With 63+ 5-star reviews across Perth, Aspect Window Cleaning is the trusted name for professional, reliable commercial cleaning and office janitorial care that never cuts corners.
+                        With a {gmb.rating.toFixed(1)}-star Google rating from {gmb.reviewCount}+ reviews across Perth, Aspect Window Cleaning is the trusted name for professional, reliable commercial cleaning and office janitorial care that never cuts corners.
                     </p>
 
                     <div className="grid md:grid-cols-2 gap-8">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Phone, CheckCircle2, Star, Shield, Zap, Sun, ClipboardCheck, X, Tag } from "lucide-react";
 import { BUSINESS } from "@/lib/config";
+import { useGmb } from "@/components/GmbProvider";
 import Link from "next/link";
 import Image from "next/image";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
@@ -221,6 +222,7 @@ function QuoteModal({
    PAGE
 ───────────────────────────────────────── */
 export default function SolarPanelCleaningAdsPage() {
+    const gmb = useGmb();
     const [modalOpen, setModalOpen] = useState(false);
     const [showPromo, setShowPromo] = useState(false);
     const [scrollPopupShown, setScrollPopupShown] = useState(false);
@@ -419,7 +421,7 @@ export default function SolarPanelCleaningAdsPage() {
                             { icon: "🛡️", text: "$20M Insured" },
                             { icon: "👮", text: "Police Cleared" },
                             { icon: "💧", text: "Purified Water Tech" },
-                            { icon: "⭐", text: "5.0 Google Reviews" },
+                            { icon: "⭐", text: `${gmb.rating} Google Reviews` },
                         ].map((b) => (
                             <span
                                 key={b.text}
@@ -438,7 +440,7 @@ export default function SolarPanelCleaningAdsPage() {
                 <div className="mx-auto grid max-w-4xl grid-cols-4">
                     {[
                         { num: "30%", label: "Output Recovered" },
-                        { num: "5.0★", label: "Google Rating" },
+                        { num: `${gmb.rating}★`, label: "Google Rating" },
                         { num: "$20M", label: "Insured" },
                         { num: "24hr", label: "Response Time" },
                     ].map((s, i) => (
@@ -751,7 +753,7 @@ export default function SolarPanelCleaningAdsPage() {
                         className="text-sm font-medium hover:underline"
                         style={{ color: "#888" }}
                     >
-                            5.0 across 63+ Google Reviews
+                            {gmb.rating} across {gmb.reviewCount} Google Reviews
                     </Link>
                 </div>
                 <GoogleReviews reviews={solarCleaningReviews} />

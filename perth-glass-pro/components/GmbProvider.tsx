@@ -1,8 +1,10 @@
 "use client";
 
 import React, { createContext, useContext } from "react";
+import { FALLBACK_GMB } from "@/app/actions/gmb";
 
-const defaultGmb = { rating: 5.0, reviewCount: "63+", address: "183 Stirling Hwy, Nedlands WA 6009" };
+// Matches what the layout passes in: the rating to one decimal place and the count with a "+".
+const defaultGmb = { rating: FALLBACK_GMB.rating.toFixed(1), reviewCount: `${FALLBACK_GMB.reviewCount}+`, address: FALLBACK_GMB.address };
 export const GmbContext = createContext(defaultGmb);
 
 export const useGmb = () => useContext(GmbContext);
