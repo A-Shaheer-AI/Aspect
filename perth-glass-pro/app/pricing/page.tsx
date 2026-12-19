@@ -210,7 +210,7 @@ export default function PricingPage() {
         "@context": "https://schema.org",
         "@type": "SpecialAnnouncement",
         "name": "Aspect Window Cleaning Perth Summer Promotional Offers",
-        "text": "Perth summer promotional specials for bookings of $500 or greater: 15% off biannual window cleaning with half-price tracks and frames, 50% off single-storey gutters, free shower screen detailing for up to 2 screens on Supreme cleans, free 10-panel solar cleaning with customer review, 50% off glass pool fencing, and 20% off solar panel washing.",
+        "text": "Perth summer promotional specials for bookings of $500 or greater: 15% off biannual window cleaning with half-price tracks and frames, 50% off single-storey gutters, free shower screen detailing for up to 2 screens on Supreme cleans, free 10-panel solar cleaning with a detailed clean, 50% off glass pool fencing, and 20% off solar panel washing.",
         "category": "https://schema.org/SpecialAnnouncement",
         "url": "https://aspectwindowcleaning.com.au/pricing#summer-specials",
         "spatialCoverage": {

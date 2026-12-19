@@ -91,14 +91,14 @@ const summerOffers: OfferCard[] = [
     ctaText: "Claim Free Shower Detailing"
   },
   {
-    id: "testimonial-solar",
+    id: "solar-bonus",
     badge: "ENERGY HARVEST BONUS",
-    title: "The VIP Testimonial Solar Reward",
+    title: "The Summer Solar Bonus",
     tag: "FREE 10-PANEL SOLAR CLEAN",
     tagColor: "bg-purple-500/10 text-purple-600 border-purple-300",
     discountText: "Free Solar Panel Cleaning (Up to 10 Panels)",
-    requirement: "Book a Detailed Clean ($500+ min spend) + Share a Customer Testimonial",
-    description: "Share your honest experience via a quick video or verified Trustpilot/Google review, and our team will clean up to 10 rooftop solar panels completely free on the same visit.",
+    requirement: "Book a Detailed Clean ($500+ min spend)",
+    description: "While our crew is on site for your Detailed Clean, we'll wash up to 10 rooftop solar panels completely free on the same visit.",
     perks: [
       "100% deionised 0ppm pure water wash of up to 10 rooftop panels",
       "Strips baked-on summer dust, bird droppings, and eucalyptus pollen",
@@ -310,7 +310,7 @@ export default function SummerPromotions() {
               <p><strong>4. Deep Track &amp; Frame Detailing Bonus:</strong> Complimentary deep track and frame cleaning applies to your 6-month recurring follow-up clean when completed within 6 months of the initial service.</p>
               <p><strong>5. Gutter Cleaning Limitation:</strong> The 50% gutter cleaning discount applies strictly to single-storey rooflines and single-storey gutters (for technician safety, second-storey gutters requiring non-standard access or elevated scaffolding are excluded).</p>
               <p><strong>6. Shower Screen Inclusions:</strong> Complimentary shower screen detailing is limited to a maximum of two (2) standard shower screens on Supreme Detailed Cleans. Heavy silicate "glass cancer" requiring multi-stage cerium buffing will be assessed on site.</p>
-              <p><strong>7. Solar Panel Testimonial Offer:</strong> Free solar panel cleaning covers up to 10 panels and is contingent on the client providing a brief written/video testimonial or verified Trustpilot review upon completion.</p>
+              <p><strong>7. Summer Solar Bonus:</strong> Free solar panel cleaning covers up to 10 panels and applies to the same visit as a Detailed Clean of $500 or more.</p>
               <p><strong>8. Service Area:</strong> Valid across Greater Perth metropolitan suburbs only. Cannot be combined with other commercial voucher discounts.</p>
             </div>
           )}
@@ -358,9 +358,9 @@ export default function SummerPromotions() {
                   <td className="p-3 border border-slate-200">Acid descaling of Perth bore water &amp; calcium scale</td>
                 </tr>
                 <tr>
-                  <td className="p-3 border border-slate-200 font-semibold">VIP Testimonial Solar Reward</td>
+                  <td className="p-3 border border-slate-200 font-semibold">Summer Solar Bonus</td>
                   <td className="p-3 border border-slate-200">Free Rooftop Solar Washing (Up to 10 Panels)</td>
-                  <td className="p-3 border border-slate-200">Detailed Clean + Customer Video/Trustpilot Review</td>
+                  <td className="p-3 border border-slate-200">Detailed Clean ($500+ spend)</td>
                   <td className="p-3 border border-slate-200">100% deionised 0ppm pure water wash</td>
                 </tr>
                 <tr>
