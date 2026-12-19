@@ -6,8 +6,7 @@
 // The rule for what goes in a file:
 // - A local fact carries its public source in a comment beside it.
 // - Anything about our own work comes from our published case studies or Ahmed's word, never a guess.
-// - Prices are only the ones Ahmed confirmed (19 Dec 2026): single-storey windows outside only from $159, inside and out
-//   from $279; gutters on a single-storey home from $290. Anything else is a free quote.
+// - Prices are the published ones on app/pricing/page.tsx, with a comment naming them. If those change, change these.
 // - A sentence that would still be true with another suburb's name in it doesn't belong here.
 
 import subiaco from "./subiaco";
