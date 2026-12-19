@@ -307,7 +307,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                                     </Link>
                                 )}
                                 {cs.serviceType.includes("Office Window Cleaning") && (
-                                    <Link href="/commercial" className="inline-flex items-center gap-1 px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-brand-navy hover:border-action-gold hover:text-action-gold transition-colors">
+                                    <Link href="/services/commercial-window-cleaning" className="inline-flex items-center gap-1 px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-brand-navy hover:border-action-gold hover:text-action-gold transition-colors">
                                         Commercial Office Services <ArrowRight className="w-3 h-3" aria-hidden="true" />
                                     </Link>
                                 )}
