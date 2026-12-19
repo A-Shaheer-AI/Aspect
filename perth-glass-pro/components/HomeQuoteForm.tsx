@@ -51,7 +51,7 @@ export default function HomeQuoteForm() {
             });
             
             if (result.success) {
-                trackFormCompleted();
+                if (!honeypot) trackFormCompleted("home_quick_quote"); // a bot send: the server dropped it
                 setIsSuccess(true);
                 setFormData({ name: "", phone: "", suburb: "" });
             } else {

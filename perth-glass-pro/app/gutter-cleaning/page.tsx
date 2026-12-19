@@ -262,7 +262,7 @@ export default function GutterCleaningAdsPage() {
                 ...attribution,
             });
             if (result.success) {
-                trackFormCompleted();
+                trackFormCompleted("gutter_page_quote");
                 setSubmitted(true);
             } else {
                 alert(result.error || "Failed to send request. Please call us directly at 0426 996 192.");

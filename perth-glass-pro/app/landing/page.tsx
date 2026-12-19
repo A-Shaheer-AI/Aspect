@@ -86,7 +86,7 @@ export default function WindowCleaningAdsPage() {
                 ...attribution,
             });
             if (result.success) {
-                trackFormCompleted();
+                trackFormCompleted("landing_quote");
                 setSubmitted(true);
             } else {
                 setFormError(result.error || "Failed to send request. Please try again or call 0426 996 192.");
