@@ -4,7 +4,10 @@
 // - a successful send puts exactly one `quote_request_complete` in the dataLayer, with the form's form_name;
 // - a send that fails, or that the server turns down, puts none;
 // - the estimator counts once, although it sends the visitor's details twice;
-// - a tap on a phone number adds no quote event.
+// - the estimator's package cards work from a keyboard: each takes focus, and Enter or Space picks it;
+// - a tap on a phone number adds no quote event;
+// - the three old pages (/gutter-cleaning, /pressure-cleaning, /solar-cleaning) redirect permanently to their service
+//   page with old_page set, keeping any other parameter such as an ad's gclid.
 //
 // It sends no lead: every send is marked as a bot send on its way out (the `honeypot` / `website` field the server
 // already checks), so the server answers "sent" and emails no one. Any other send to the site is stopped. The browser
@@ -222,6 +225,14 @@ try {
     page.run = run;
     page.waitFor = waitFor;
     page.click = (code, what) => waitFor(code, what).then(() => run(`(${code}).click();`));
+    // A real key press, sent by the browser to whatever has focus, as a keyboard user's would be.
+    page.press = async (key) => {
+      const k = key === 'Space'
+        ? { key: ' ', code: 'Space', windowsVirtualKeyCode: 32, text: ' ' }
+        : { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' };
+      await s('Input.dispatchKeyEvent', { type: 'keyDown', ...k });
+      await s('Input.dispatchKeyEvent', { type: 'keyUp', key: k.key, code: k.code, windowsVirtualKeyCode: k.windowsVirtualKeyCode });
+    };
     page.fill = (code, value, what) => waitFor(code, what).then(() => run(`setValue(${code}, ${JSON.stringify(value)});`));
     page.quotes = () => run('return quotes();');
     return page;
@@ -244,7 +255,8 @@ try {
   };
 
   // The estimator's steps: dates, contact details (the first send), the home, a package (the second send if a date
-  // was set), then for flexible dates the final request (the second send).
+  // was set), then for flexible dates the final request (the second send). The package is picked from the keyboard:
+  // the Window Care card takes focus like a button, then Enter (a set date) or Space (flexible dates) picks it.
   const estimator = (flexible) => async (page) => {
     await page.go('/pricing');
     const next = `within(est(), 'button').find((b) => b.textContent.trim().startsWith('Next Step') && !b.disabled)`;
@@ -260,7 +272,11 @@ try {
     await page.fill(`within(est(), 'input[placeholder^="Suburb"]')[0]`, 'Subiaco', 'the suburb field');
     await page.click(next, 'Next Step (contact details)');
     await page.click(`textIn(est(), 'Get Quote', 'button')`, 'Get Quote');
-    await page.click(`textIn(est(), 'MOST POPULAR', 'div')`, 'the Window Care package');
+    const card = `textIn(est(), 'MOST POPULAR', '[role=button]')`;
+    await page.waitFor(card, 'the Window Care package card, as a button');
+    await page.run(`(${card}).focus();`);
+    await page.waitFor(`document.activeElement === (${card}) && document.activeElement.tabIndex === 0`, 'the Window Care card to take keyboard focus');
+    await page.press(flexible ? 'Space' : 'Enter');
     if (flexible) await page.click(`textIn(est(), 'SUBMIT REQUEST', 'button')`, 'SUBMIT REQUEST');
   };
 
@@ -280,8 +296,8 @@ try {
         await page.click(`within(pkgForm(), '[type=submit]')[0]`, 'the submit button');
       },
     },
-    { name: 'Estimator, flexible dates: two sends count once', mode: 'ok', sends: 2, outcome: 'Request Sent!', expect: ['pricing_estimator'], steps: estimator(true) },
-    { name: 'Estimator, a set date: two sends count once', mode: 'ok', sends: 2, outcome: 'Select Your Slot:', expect: ['pricing_estimator'], steps: estimator(false) },
+    { name: 'Estimator, flexible dates, package picked with Space: two sends count once', mode: 'ok', sends: 2, outcome: 'Request Sent!', expect: ['pricing_estimator'], steps: estimator(true) },
+    { name: 'Estimator, a set date, package picked with Enter: two sends count once', mode: 'ok', sends: 2, outcome: 'Select Your Slot:', expect: ['pricing_estimator'], steps: estimator(false) },
     {
       name: 'Home page quick quote: counts once, with its name',
       mode: 'ok', sends: 1, outcome: 'Quote Request Sent!', expect: ['home_quick_quote'],
@@ -303,7 +319,12 @@ try {
       },
     },
   ];
-  total = SCENARIOS.length;
+  const OLD_PAGES = [
+    ['/gutter-cleaning', '/services/gutter-cleaning'],
+    ['/pressure-cleaning', '/services/pressure-washing'],
+    ['/solar-cleaning', '/services/solar-panel-washing'],
+  ];
+  total = SCENARIOS.length + OLD_PAGES.length;
 
   for (const sc of SCENARIOS) {
     const page = await openPage(sc.mode);
@@ -329,6 +350,15 @@ try {
       verdict += `\nFAIL  ${sc.name}: a request reached another site: ${[...new Set(page.leaks)].join(', ')}`;
     }
     console.log(verdict);
+  }
+  // The old pages: a permanent redirect that marks the visit and keeps the visitor's own parameters.
+  for (const [old, page] of OLD_PAGES) {
+    const r = await fetch(`${BASE}${old}?gclid=verify-test`, { redirect: 'manual' });
+    const to = new URL(r.headers.get('location') || '/', BASE);
+    const ok = [301, 308].includes(r.status) && to.pathname === page
+      && to.searchParams.get('old_page') === old.slice(1) && to.searchParams.get('gclid') === 'verify-test';
+    if (!ok) failed++;
+    console.log(`${ok ? 'PASS' : 'FAIL'}  Old page ${old}: answers ${r.status} to ${to.pathname}${to.search}`);
   }
   await send('Browser.close').catch(() => {});
 } catch (err) {

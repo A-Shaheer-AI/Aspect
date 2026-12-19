@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, type KeyboardEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { ArrowRight, ArrowLeft, CheckCircle, AlertCircle, Sparkles, Loader2 } from "lucide-react";
@@ -231,6 +231,13 @@ export default function ResidentialEstimator() {
         }
 
         nextStep();
+    }
+
+    // The package cards work from a keyboard too: Tab reaches each one, and Enter or Space picks it, as a click does.
+    const handleTierKey = (tier: Tier) => (e: KeyboardEvent<HTMLDivElement>) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        if (!e.repeat) handleTierSelect(tier);
     }
 
     const handleSubmitRequest = async () => {
@@ -514,7 +521,10 @@ export default function ResidentialEstimator() {
 
                             {/* Tier 1: Essential */}
                             <div
+                                role="button"
+                                tabIndex={0}
                                 onClick={() => handleTierSelect("essential")}
+                                onKeyDown={handleTierKey("essential")}
                                 className="relative p-5 rounded-2xl border-2 border-slate-200 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98]"
                             >
                                 <div className="flex justify-between items-start mb-2">
@@ -541,7 +551,10 @@ export default function ResidentialEstimator() {
 
                             {/* Tier 2: Window Care - Running Light Border */}
                             <div
+                                role="button"
+                                tabIndex={0}
                                 onClick={() => handleTierSelect("standard")}
+                                onKeyDown={handleTierKey("standard")}
                                 className="relative p-5 rounded-2xl cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] running-light-border"
                             >
                                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-action-gold text-brand-navy text-xs font-bold px-4 py-1.5 rounded-full shadow-sm z-10">
@@ -566,7 +579,10 @@ export default function ResidentialEstimator() {
 
                             {/* Tier 3: Window Revival - Glitter Effect */}
                             <div
+                                role="button"
+                                tabIndex={0}
                                 onClick={() => handleTierSelect("premium")}
+                                onKeyDown={handleTierKey("premium")}
                                 className="relative p-5 rounded-2xl border-2 border-brand-navy bg-brand-navy/5 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] overflow-hidden"
                             >
                                 {/* Sparkle Icon */}
