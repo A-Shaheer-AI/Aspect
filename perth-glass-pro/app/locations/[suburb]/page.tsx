@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: { params: Promise<{ suburb: s
     ];
 
     // A suburb with words of its own (content/areas) has its own description; every other suburb keeps the templates.
-    const area = AREA_PAGES[suburbSlug];
+    const area = Object.hasOwn(AREA_PAGES, suburbSlug) ? AREA_PAGES[suburbSlug] : undefined;
     const description = area ? area.metaDescription : templates[suburbName.length % 4];
     const socialDescription = area ? area.metaDescription : `Trusted cleaning services for homes and businesses in ${suburbName}. Fully insured. 5-star rated.`;
 
@@ -108,7 +108,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
     if (!suburb) notFound();
 
     // Subiaco, Floreat and Jolimont have their own local guide, questions and nearby links (content/areas).
-    const area = AREA_PAGES[suburbSlug];
+    const area = Object.hasOwn(AREA_PAGES, suburbSlug) ? AREA_PAGES[suburbSlug] : undefined;
 
     const customFaqs: { question: string; answer: string }[] = [];
     if (suburbSlug === 'joondalup') {
@@ -225,13 +225,8 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
         "name": `Window cleaning in ${suburb.name}`,
         "url": `https://aspectwindowcleaning.com.au/locations/${suburbSlug}`,
         "description": area.metaDescription,
-        "provider": {
-            "@type": "LocalBusiness",
-            "@id": "https://aspectwindowcleaning.com.au/",
-            "name": "Aspect Window Cleaning",
-            "url": "https://aspectwindowcleaning.com.au",
-            "telephone": BUSINESS.phoneRaw
-        },
+        // The business itself: the site-wide LocalBusiness in app/layout.tsx, which has this @id.
+        "provider": { "@id": "https://aspectwindowcleaning.com.au/" },
         "areaServed": {
             "@type": "Place",
             "name": `${suburb.name}, Western Australia`
@@ -504,7 +499,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                             </Link>
                         </div>
                         {area ? (
-                        <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-6">Our services, each with its own page:</p>
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">Our services, each with its own page:</p>
                         ) : (
                         <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-6">
                             Aspect Window Cleaning delivers specialist residential, strata, and commercial facade detailing for properties throughout {suburb.name} and surrounding communities. As Western Australia&apos;s trusted team for pure-water detailing and high-reach access, we connect local clients to our dedicated service divisions:
@@ -603,7 +598,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                     </h2>
 
                     <p className="text-brand-water/80 mb-8">
-                        {area ? area.ctaLine : `Get a free, no-obligation quote for any service in ${suburb.name}.`}
+                        {area ? area.ctaLine : <>Get a free, no-obligation quote for any service in {suburb.name}.</>}
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

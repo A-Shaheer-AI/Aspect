@@ -7,8 +7,12 @@ const AREAS = {
   floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?' },
   jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?' },
 };
-// A suburb with no file of its own must render exactly as before.
-const TEMPLATE_PAGE = { slug: 'nedlands', heading: 'Window & Exterior Cleaning Guide for Nedlands' };
+// Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Fremantle's own),
+// the template meta description, and no Service schema or nearby links.
+const TEMPLATE_PAGES = [
+  { slug: 'nedlands', name: 'Nedlands', faqs: 8, faq: 'How often should windows be cleaned in Nedlands?' },
+  { slug: 'fremantle', name: 'Fremantle', faqs: 10, faq: 'How do you handle coastal salt spray on Fremantle windows?' },
+];
 
 const get = async (path) => {
   const res = await fetch(BASE + path);
@@ -57,7 +61,8 @@ for (const [slug, want] of Object.entries(AREAS)) {
   const faqs = faqSchema(html);
   check(`${slug}: FAQ schema holds the local questions`, faqs.includes(want.faq) && faqs.length === 4, `${faqs.length} questions`);
   const service = serviceSchema(html);
-  check(`${slug}: Service schema names the area and provider`, Boolean(service?.areaServed?.name?.startsWith(slug[0].toUpperCase()) && service?.provider?.name));
+  const name = slug[0].toUpperCase() + slug.slice(1);
+  check(`${slug}: Service schema names the area and provider`, service?.areaServed?.name === `${name}, Western Australia` && Boolean(service?.provider?.['@id']));
   const nav = html.match(/<nav aria-label="Suburbs near[\s\S]*?<\/nav>/);
   const links = nav ? [...nav[0].matchAll(/href="(\/locations\/[a-z-]+)"/g)].map((m) => m[1]) : [];
   check(`${slug}: nearby suburbs listed`, links.length >= 4, `${links.length} links`);
@@ -69,6 +74,13 @@ for (const [slug, want] of Object.entries(AREAS)) {
   guides[slug] = guide ? text(guide[0]) : '';
   check(`${slug}: guide section found`, Boolean(guide));
 }
+
+// The data behind the template has the same two fixes, so they hold even where the template reads it.
+const { readFileSync } = await import('node:fs');
+const data = JSON.parse(readFileSync(new URL('../lib/perth_suburbs.json', import.meta.url), 'utf8'));
+const record = (name) => Object.values(data.regions).flatMap((r) => r.suburbs).find((s) => s.name === name);
+check('data: Floreat is in the Town of Cambridge', record('Floreat')?.lga === 'Town of Cambridge');
+check('data: no "Pat Goodridge" in Jolimont', !JSON.stringify(record('Jolimont')).includes('Pat Goodridge'));
 
 // The three guides must not be one text with the names swapped: under 20% of five-word phrases shared, as the launch checks ask.
 const slugs = Object.keys(guides);
@@ -82,8 +94,15 @@ for (let i = 0; i < slugs.length; i++) {
   }
 }
 
-const template = await get(`/locations/${TEMPLATE_PAGE.slug}`);
-check(`${TEMPLATE_PAGE.slug}: template page unchanged`, template.status === 200 && text(template.html).includes(TEMPLATE_PAGE.heading) && !template.html.includes('Suburbs near') && !serviceSchema(template.html));
+for (const page of TEMPLATE_PAGES) {
+  const { status, html } = await get(`/locations/${page.slug}`);
+  const faqs = faqSchema(html);
+  const meta = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+  check(`${page.slug}: template guide unchanged`, status === 200 && text(html).includes(`Window & Exterior Cleaning Guide for ${page.name}`));
+  check(`${page.slug}: template FAQs unchanged`, faqs.length === page.faqs && faqs.includes(page.faq), `${faqs.length} questions`);
+  check(`${page.slug}: template meta description`, meta.includes(page.name) && !Object.keys(AREAS).some((s) => meta.toLowerCase().includes(s)));
+  check(`${page.slug}: no Service schema or nearby links`, !serviceSchema(html) && !html.includes('Suburbs near'));
+}
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` (${r.detail})` : ''}`);
 const failed = results.filter((r) => !r.ok).length;

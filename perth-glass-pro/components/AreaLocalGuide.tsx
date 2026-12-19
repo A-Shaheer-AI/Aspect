@@ -4,6 +4,7 @@ import type { AreaPage } from "@/content/areas";
 
 // The local guide for a suburb with words of its own (content/areas). It takes the place of the template's area profile
 // and cards on that suburb's page only.
+// Body text is slate-600 (7.6:1 on white), not brand-slate (#6d8196, 4.0:1), so it meets WCAG AA contrast.
 export default function AreaLocalGuide({ area }: { area: AreaPage }) {
     return (
         <div id="local-guide">
@@ -15,7 +16,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-4">
                     {area.guideHeading}
                 </h2>
-                <p className="text-brand-slate text-base sm:text-lg leading-relaxed">{area.answer}</p>
+                <p className="text-slate-600 text-base sm:text-lg leading-relaxed">{area.answer}</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6 mb-8">
@@ -26,7 +27,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                         </span>
                         {area.seeHeading}
                     </h3>
-                    <ul className="space-y-3 text-sm sm:text-base text-brand-slate leading-relaxed">
+                    <ul className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
                         {area.see.map((fact) => (
                             <li key={fact.title}>
                                 <strong className="text-brand-navy">{fact.title}</strong> {fact.text}
@@ -42,9 +43,9 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                         </span>
                         {area.jobHeading}
                     </h3>
-                    <div className="space-y-3 text-sm sm:text-base text-brand-slate leading-relaxed">
-                        {area.job.map((para) => (
-                            <p key={para.slice(0, 40)}>{para}</p>
+                    <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                        {area.job.map((para, i) => (
+                            <p key={i}>{para}</p>
                         ))}
                     </div>
                 </div>
@@ -56,7 +57,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                         <Tag className="w-4 h-4 text-action-gold shrink-0" />
                         Prices in {area.name}
                     </h3>
-                    <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-3">{area.prices}</p>
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-3">{area.prices}</p>
                     <Link href="/pricing" className="text-sm font-semibold text-brand-navy hover:text-action-gold underline underline-offset-4 decoration-action-gold">
                         See all prices
                     </Link>
@@ -68,7 +69,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                             <Camera className="w-4 h-4 text-action-gold shrink-0" />
                             Our work in {area.name}
                         </h3>
-                        <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-3">{area.localWork.text}</p>
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-3">{area.localWork.text}</p>
                         <Link href={area.localWork.href} className="inline-flex items-center gap-1 text-sm font-semibold text-brand-navy hover:text-action-gold underline underline-offset-4 decoration-action-gold">
                             {area.localWork.linkText} <ArrowRight className="w-4 h-4" />
                         </Link>
