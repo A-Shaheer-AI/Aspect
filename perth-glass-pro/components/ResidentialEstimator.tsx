@@ -97,8 +97,7 @@ export default function ResidentialEstimator() {
     const [isSuccess, setIsSuccess] = useState(false);
     // The estimator sends the visitor's details twice: at the phone step, then at
     // the package choice (a set date) or the final request (flexible dates).
-    // Count the request once, on the first send that succeeds, so one visitor is
-    // one quote request.
+    // Count the request once per page load, on the first send that succeeds.
     const quoteCounted = useRef(false);
     const countQuoteOnce = () => {
         if (quoteCounted.current) return;

@@ -67,7 +67,7 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                 throw new Error(data.error || data.message || "Failed to send request");
             }
             
-            trackFormCompleted("package_modal");
+            if (!honeypot) trackFormCompleted("package_modal"); // a bot send: the server dropped it
             setPkgSubmitted(true);
             setPkgForm({ name: "", phone: "", suburb: "" });
             setHoneypot("");

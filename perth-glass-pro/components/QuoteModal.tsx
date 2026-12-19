@@ -102,7 +102,7 @@ export default function QuoteModal({
                 ...attribution,
             });
             if (result.success) {
-                trackFormCompleted("quote_popup");
+                if (!honeypot) trackFormCompleted("quote_popup"); // a bot send: the server dropped it
                 setIsSuccess(true);
             } else {
                 setErrorMessage(result.error || "Failed to send quote request. Please call us directly or try again.");

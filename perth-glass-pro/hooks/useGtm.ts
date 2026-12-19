@@ -22,6 +22,6 @@ export type QuoteFormName =
 export const trackFormStart = () => sendGTMEvent({ event: "form_start", form_name: "quote_popup" });
 export const trackFormStep2 = (service: string, suburb: string) => sendGTMEvent({ event: 'form_step_2', service, suburb });
 
-/** Call once per quote request, only after the send really succeeded. */
+/** Call once per quote request, only after the send really succeeded, and not for a bot send. */
 export const trackFormCompleted = (formName: QuoteFormName) =>
     sendGTMEvent({ event: "quote_request_complete", form_name: formName });
