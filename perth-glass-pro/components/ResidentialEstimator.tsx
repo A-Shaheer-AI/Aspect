@@ -39,6 +39,8 @@ type FormData = {
     flexibleNotes: string;
 };
 
+type Tier = NonNullable<FormData["selectedTier"]>;
+
 const INITIAL_DATA: FormData = {
     date: "",
     isFlexible: false,
@@ -191,7 +193,9 @@ export default function ResidentialEstimator() {
         }
     }
 
-    const handleSubmitForNotFelxible = async () => {
+    // Takes the package the visitor just picked: formData still holds the
+    // previous choice until React re-renders, so it can't be read here.
+    const handleSubmitForNotFelxible = async (tier: Tier) => {
         try {
             const attribution = getLeadAttribution("Residential Estimator - Package Select");
             const result = await sendLeadEmail({
@@ -202,8 +206,8 @@ export default function ResidentialEstimator() {
                 scope: formData.scope,
                 bedrooms: formData.bedrooms,
                 condition: formData.condition,
-                selectedTier: formData.selectedTier || undefined,
-                priceEstimate: calculateTotal(formData.selectedTier || "standard"),
+                selectedTier: tier,
+                priceEstimate: calculateTotal(tier),
                 isUrgent,
                 flexibleNotes: formData.flexibleNotes,
                 serviceType: "Residential Window Cleaning",
@@ -219,11 +223,11 @@ export default function ResidentialEstimator() {
         }
     }
 
-    const handleTierSelect = async (tier: string) => {
+    const handleTierSelect = async (tier: Tier) => {
         updateField("selectedTier", tier);
 
         if (!formData.isFlexible) {
-            await handleSubmitForNotFelxible();
+            await handleSubmitForNotFelxible(tier);
         }
 
         nextStep();
