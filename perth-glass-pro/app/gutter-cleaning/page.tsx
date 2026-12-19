@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Phone, CheckCircle2, Star, Shield, Droplets, Zap, Home, X, Leaf, Droplet, AlertTriangle, Bug, Hammer, Tag } from "lucide-react";
 import { BUSINESS } from "@/lib/config";
+import { useGmb } from "@/components/GmbProvider";
 import Link from "next/link";
 import Image from "next/image";
 import { sendLeadEmail } from "../actions/send-email";
@@ -221,6 +222,7 @@ function QuoteModal({
    PAGE
 ───────────────────────────────────────── */
 export default function GutterCleaningAdsPage() {
+    const gmb = useGmb();
     const [modalOpen, setModalOpen] = useState(false);
     const [showPromo, setShowPromo] = useState(false);
     const [scrollPopupShown, setScrollPopupShown] = useState(false);
@@ -631,7 +633,7 @@ export default function GutterCleaningAdsPage() {
                         Perth Homeowners Love Us
                     </h2>
                     <Link href="https://www.google.com/maps/place/Aspect+Window+Cleaning/@-31.9806823,115.7929967,17z" target="_blank" className="text-sm font-medium hover:underline" style={{ color: "#888" }}>
-                            5.0 across 63+ Google Reviews
+                            {gmb.rating} across {gmb.reviewCount} Google Reviews
                     </Link>
                 </div>
 

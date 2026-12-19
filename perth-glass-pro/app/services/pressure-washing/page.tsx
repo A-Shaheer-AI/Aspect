@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getGmbData } from "@/app/actions/gmb";
 import Image from "next/image";
 import Link from "next/link";
 import ClickableBadge from "@/components/ClickableBadge";
@@ -175,7 +176,8 @@ const pressureWashing: FaqsType[] = [
     },
 ];
 
-const PressureWashing = () => {
+const PressureWashing = async () => {
+    const gmb = await getGmbData();
     return (
         <div className="bg-white text-brand-slate">
       <script
@@ -193,8 +195,8 @@ const PressureWashing = () => {
               "url": "https://aspectwindowcleaning.com.au",
               "aggregateRating": {
                 "@type": "AggregateRating",
-                "ratingValue": "5.0",
-        "reviewCount": "63",
+                "ratingValue": gmb.rating.toFixed(1),
+        "reviewCount": String(gmb.reviewCount),
                 "bestRating": "5",
                 "worstRating": "1"
               }
@@ -310,7 +312,7 @@ const PressureWashing = () => {
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
                                     5.0 Google Reviews
                                 </div>
-                                <div className="text-xs text-brand-slate">63+ Happy Customers</div>
+                                <div className="text-xs text-brand-slate">{gmb.reviewCount}+ Happy Customers</div>
                             </div>
                         </ClickableBadge>
                     </div>
@@ -431,7 +433,7 @@ const PressureWashing = () => {
 
                     {/* Intro paragraph */}
                     <p className="text-center text-brand-slate max-w-3xl mx-auto mb-12">
-                        With 63+ 5-star reviews across Perth, Aspect Window Cleaning is the trusted name for safe, effective pressure washing that delivers results every time.
+                        With a {gmb.rating.toFixed(1)}-star Google rating from {gmb.reviewCount}+ reviews across Perth, Aspect Window Cleaning is the trusted name for safe, effective pressure washing that delivers results every time.
                     </p>
 
                     {/* Points grid */}

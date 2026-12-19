@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getGmbData } from "@/app/actions/gmb";
 import Image from "next/image";
 import Link from "next/link";
 import ClickableBadge from "@/components/ClickableBadge";
@@ -235,7 +236,8 @@ const solarFAQs: FaqsType[] = [
     },
 ];
 
-const SolarPanelCleaningPage = () => {
+const SolarPanelCleaningPage = async () => {
+    const gmb = await getGmbData();
     return (
         <div className="bg-white text-brand-slate">
       <script
@@ -253,8 +255,8 @@ const SolarPanelCleaningPage = () => {
               "url": "https://aspectwindowcleaning.com.au",
               "aggregateRating": {
                 "@type": "AggregateRating",
-                "ratingValue": "5.0",
-        "reviewCount": "63",
+                "ratingValue": gmb.rating.toFixed(1),
+        "reviewCount": String(gmb.reviewCount),
                 "bestRating": "5",
                 "worstRating": "1"
               }

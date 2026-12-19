@@ -2,11 +2,13 @@
 
 import { Phone, Mail, MapPin, Clock, Search, FileText, ArrowRight, ExternalLink, Star } from "lucide-react";
 import { BUSINESS } from "@/lib/config";
+import { useGmb } from "@/components/GmbProvider";
 import Link from "next/link";
 import { getSuburbsByRegion } from "@/lib/suburbs";
 import GoogleMap from "./GoogleMap";
 
 export default function ContactSection() {
+    const gmb = useGmb();
 
     const { North, South } = getSuburbsByRegion();
 
@@ -146,7 +148,7 @@ export default function ContactSection() {
                                     {BUSINESS.location}
                                 </p>
                                 <p className="text-xs text-brand-slate mt-2 leading-relaxed">
-                            Verified Google business listing with 63+ five-star reviews.
+                            Verified Google business listing with {gmb.reviewCount} reviews, rated {gmb.rating}.
                                 </p>
                             </div>
 

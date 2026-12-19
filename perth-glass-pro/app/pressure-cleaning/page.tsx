@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Phone, CheckCircle2, Star, Shield, Zap, Droplets, Leaf, X, Tag } from "lucide-react";
 import { BUSINESS } from "@/lib/config";
+import { useGmb } from "@/components/GmbProvider";
 import Link from "next/link";
 import Image from "next/image";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
@@ -222,6 +223,7 @@ function QuoteModal({
    PAGE
 ───────────────────────────────────────── */
 export default function PressureWashingAdsPage() {
+    const gmb = useGmb();
     const [modalOpen, setModalOpen] = useState(false);
     const [showPromo, setShowPromo] = useState(false);
     const [scrollPopupShown, setScrollPopupShown] = useState(false);
@@ -766,7 +768,7 @@ export default function PressureWashingAdsPage() {
                         className="text-sm font-medium hover:underline"
                         style={{ color: "#888" }}
                     >
-                                5.0 across 63+ Google Reviews
+                                {gmb.rating} across {gmb.reviewCount} Google Reviews
                     </Link>
                 </div>
                 <GoogleReviews reviews={pressureCleaningReviews} />
