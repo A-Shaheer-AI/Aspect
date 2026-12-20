@@ -60,7 +60,6 @@ export const metadata: Metadata = {
         "gutter cleaning Perth",
     ],
     authors: [{ name: "Aspect Window Cleaning" }],
-    robots: "index, follow",
     openGraph: {
         title: "Aspect Window Cleaning | Perth's Premier Specialists",
         description:

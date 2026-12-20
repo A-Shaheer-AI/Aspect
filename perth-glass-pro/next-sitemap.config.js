@@ -13,7 +13,6 @@ const ROBOTS_SUMMARY = `# ======================================================
 # - Services Overview: https://aspectwindowcleaning.com.au/services
 # - Office Cleaning: https://aspectwindowcleaning.com.au/services/commercial-cleaning
 # - Commercial Window Cleaning: https://aspectwindowcleaning.com.au/services/commercial-window-cleaning
-# - Commercial Hub: https://aspectwindowcleaning.com.au/commercial
 # - Service Areas (370+ Suburbs): https://aspectwindowcleaning.com.au/locations
 # - Customer Reviews: https://aspectwindowcleaning.com.au/#reviews (43+ Five-Star Reviews)
 # - Pricing & Instant Estimator: https://aspectwindowcleaning.com.au/pricing
@@ -90,6 +89,8 @@ module.exports = {
       return `${ROBOTS_SUMMARY}\n${robotsTxt}`;
     },
   },
+  // Leave out <lastmod>: every build stamps the same time on every page, which tells search engines nothing.
+  autoLastmod: false,
   changefreq: 'weekly',
   priority: 0.7,
   exclude: [
@@ -103,7 +104,9 @@ module.exports = {
     '/booking',
     '/gutter-cleaning',
     '/solar-cleaning',
-    '/pressure-cleaning'
+    '/pressure-cleaning',
+    // Not a page: the site icon.
+    '/icon.png'
   ],
   transform: async (config, path) => {
     // Custom priorities
