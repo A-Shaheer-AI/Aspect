@@ -1,8 +1,6 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, X, CheckCircle2 } from "lucide-react";
 import { InclusionItem } from "./landingData";
 
@@ -19,19 +17,8 @@ export function InclusionCard({
     item: InclusionItem;
     onSelect: () => void;
 }) {
-    const cardRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: cardRef,
-        offset: ["start end", "center center"],
-    });
-
-    const textY = useTransform(scrollYProgress, [0, 0.75], [26, 0]);
-    const textOpacity = useTransform(scrollYProgress, [0, 0.5], [0.35, 1]);
-    const scrimOpacity = useTransform(scrollYProgress, [0, 0.5], [0.5, 0.95]);
-
     return (
         <div
-            ref={cardRef}
             onClick={onSelect}
             role="button"
             tabIndex={0}
@@ -68,12 +55,10 @@ export function InclusionCard({
             </div>
 
             {/* Mobile View: Text sits over the lower half of the image and smoothly rises as you scroll */}
-            <motion.div
-                style={{ y: textY, opacity: textOpacity }}
+            <div
                 className="md:hidden absolute inset-x-0 bottom-0 z-10 p-3.5 sm:p-4 flex flex-col justify-end"
             >
-                <motion.div
-                    style={{ opacity: scrimOpacity }}
+                <div
                     className="absolute inset-0 bg-gradient-to-t from-[#07077E] via-[#07077E]/85 via-50% to-transparent -z-10 pointer-events-none"
                 />
                 <h3 className="font-bold text-base sm:text-lg text-white group-hover:text-action-gold transition-colors mb-1 leading-tight drop-shadow-sm">
@@ -82,7 +67,7 @@ export function InclusionCard({
                 <p className="text-xs sm:text-sm leading-snug text-white/90 font-normal line-clamp-2 drop-shadow-sm">
                     {item.description}
                 </p>
-            </motion.div>
+            </div>
 
             {/* Desktop View: Clean text body under image */}
             <div className="hidden md:flex p-5 flex-col gap-2 flex-1 justify-between bg-white z-10">

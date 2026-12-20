@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { openCertificateModal } from "@/components/CertificateModalWrapper";
 import { Phone, Star, Shield, Droplets, Zap, Building2, Tag, ChevronLeft, ChevronRight, Camera, Check, ArrowRight, Sparkles, Eye, X, CheckCircle2 } from "lucide-react";
 import { BUSINESS } from "@/lib/config";
@@ -15,11 +16,9 @@ import { getLeadAttribution } from "@/lib/attribution";
 import { isValidPhoneInput } from "@/lib/phone";
 
 import { LeadForm } from "@/components/landing/LandingLeadForm";
-import { QuoteModal } from "@/components/landing/LandingQuoteModal";
 import { ScrollAutoplayVideo } from "@/components/landing/ScrollAutoplayVideo";
 import { FreeTrialForm } from "@/components/landing/FreeTrialForm";
 import { InclusionCard, InclusionDetailModal } from "@/components/landing/LandingInclusions";
-import { LandingPackageModal } from "@/components/landing/LandingPackageModal";
 import {
     whatsInclude,
     InclusionItem,
@@ -27,6 +26,16 @@ import {
     windowCleaningReviews,
     galleryImages,
 } from "@/components/landing/landingData";
+
+const QuoteModal = dynamic(
+    () => import("@/components/landing/LandingQuoteModal").then((mod) => mod.QuoteModal),
+    { ssr: false }
+);
+
+const LandingPackageModal = dynamic(
+    () => import("@/components/landing/LandingPackageModal").then((mod) => mod.LandingPackageModal),
+    { ssr: false }
+);
 
 type FormDataType = {
     name: string;
@@ -105,6 +114,7 @@ export default function WindowCleaningAdsPage() {
     return (
         <>
             {/*  MODAL  */}
+            {modalOpen && (
             <QuoteModal
                 open={modalOpen}
                 onClose={() => setModalOpen(false)}
@@ -118,6 +128,7 @@ export default function WindowCleaningAdsPage() {
                 includeTracks={includeTracks}
                 setIncludeTracks={setIncludeTracks}
             />
+            )}
 
             
             {/* ZERO-JS EMERGENCY CLICK-TO-CALL BANNER */}
@@ -183,7 +194,8 @@ export default function WindowCleaningAdsPage() {
                                         alt={`Recent Work ${index + 1}`}
                                         fill
                                         sizes="(max-width: 1024px) 192px, 33vw"
-                                        priority={index === 0}
+                                        loading={index === 0 ? "eager" : "lazy"}
+                                        fetchPriority={index === 0 ? "high" : undefined}
                                         className="object-cover"
                                         unoptimized
                                     />
@@ -1236,6 +1248,7 @@ export default function WindowCleaningAdsPage() {
             />
 
             {/* PACKAGE SELECTION MODAL */}
+            {selectedPkg && (
             <LandingPackageModal
                 selectedPkg={selectedPkg}
                 setSelectedPkg={setSelectedPkg}
@@ -1244,6 +1257,7 @@ export default function WindowCleaningAdsPage() {
                 includeTracks={includeTracks}
                 setIncludeTracks={setIncludeTracks}
             />
+            )}
         </>
     );
 }

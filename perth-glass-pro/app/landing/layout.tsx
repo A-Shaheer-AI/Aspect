@@ -13,12 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-    return (
-        <>
-            <head>
-                <link rel="preload" href="/landing-hero-bg.jpeg" as="image" />
-            </head>
-            {children}
-        </>
-    );
+    return children;
 }
