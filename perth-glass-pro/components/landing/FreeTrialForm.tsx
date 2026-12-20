@@ -35,7 +35,7 @@ export function FreeTrialForm() {
             });
             if (result.success) {
                 setSubmitted(true);
-                trackFormCompleted();
+                trackFormCompleted("landing_free_trial");
             } else {
                 setError(result.error || "Failed to send your request. Please try again or call us.");
             }

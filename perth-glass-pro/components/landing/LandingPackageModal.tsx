@@ -56,7 +56,7 @@ export function LandingPackageModal({
             });
             if (!res.success || res.error) throw new Error(res.error || "Failed to send request");
 
-            trackFormCompleted();
+            trackFormCompleted("landing_package");
             setPkgSubmitted(true);
             setPkgForm({ name: "", phone: "", suburb: "" });
         } catch (err) {

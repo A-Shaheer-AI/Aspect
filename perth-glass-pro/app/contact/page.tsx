@@ -8,6 +8,7 @@ import { BUSINESS } from '@/lib/config';
 import { getOpinlyAnonId, identifyOpinly } from '@/lib/opinly-client';
 import { getLeadAttribution } from '@/lib/attribution';
 import { sanitizePhoneInput } from '@/lib/phone';
+import { trackFormCompleted } from '@/hooks/useGtm';
 
 type FormData = { name: string; email: string; phone: string; suburb: string }
 type FormStatus = 'idle' | 'loading' | 'success' | 'error'
@@ -44,6 +45,7 @@ const ContactPage = () => {
         anonId: getOpinlyAnonId(),
         ...attribution,
       })
+      if (result.success) trackFormCompleted('contact_page')
       setStatus(result.success ? 'success' : 'error')
     } catch {
       setStatus('error')
