@@ -33,9 +33,7 @@ export default function Navbar() {
     ];
 
     const router = usePathname();
-    const isLightTop = router === "/blog-daily"
-        || router.startsWith("/blog-daily/")
-        || router === "/auto-blogs"
+    const isLightTop = router === "/auto-blogs"
         || router.startsWith("/auto-blogs/");
     const solidNav = isScrolled || isLightTop;
 

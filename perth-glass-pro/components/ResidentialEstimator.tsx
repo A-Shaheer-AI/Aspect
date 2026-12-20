@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type KeyboardEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { ArrowRight, ArrowLeft, CheckCircle, AlertCircle, Sparkles, Loader2 } from "lucide-react";
@@ -11,6 +11,7 @@ import { CAL_LINK } from "@/lib/config";
 import { getOpinlyAnonId, identifyOpinly } from "@/lib/opinly-client";
 import { getLeadAttribution } from "@/lib/attribution";
 import { sanitizePhoneInput } from "@/lib/phone";
+import { trackFormCompleted } from "@/hooks/useGtm";
 
 // --- Math Engine Constants ---
 const PRICING = {
@@ -37,6 +38,8 @@ type FormData = {
     selectedTier: "essential" | "standard" | "premium" | null;
     flexibleNotes: string;
 };
+
+type Tier = NonNullable<FormData["selectedTier"]>;
 
 const INITIAL_DATA: FormData = {
     date: "",
@@ -94,6 +97,15 @@ export default function ResidentialEstimator() {
     // Submission states
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    // The estimator sends the visitor's details twice: at the phone step, then at
+    // the package choice (a set date) or the final request (flexible dates).
+    // Count the request once per page load, on the first send that succeeds.
+    const quoteCounted = useRef(false);
+    const countQuoteOnce = () => {
+        if (quoteCounted.current) return;
+        quoteCounted.current = true;
+        trackFormCompleted("pricing_estimator");
+    };
     const [submissionError, setSubmissionError] = useState<string | null>(null);
 
     // --- Price Calculation ---
@@ -173,6 +185,7 @@ export default function ResidentialEstimator() {
                 ...attribution,
             });
             if (result.success) {
+                countQuoteOnce();
                 console.log("successfully submited!")
             }
         } catch (error) {
@@ -180,7 +193,9 @@ export default function ResidentialEstimator() {
         }
     }
 
-    const handleSubmitForNotFelxible = async () => {
+    // Takes the package the visitor just picked: formData still holds the
+    // previous choice until React re-renders, so it can't be read here.
+    const handleSubmitForNotFelxible = async (tier: Tier) => {
         try {
             const attribution = getLeadAttribution("Residential Estimator - Package Select");
             const result = await sendLeadEmail({
@@ -191,8 +206,8 @@ export default function ResidentialEstimator() {
                 scope: formData.scope,
                 bedrooms: formData.bedrooms,
                 condition: formData.condition,
-                selectedTier: formData.selectedTier || undefined,
-                priceEstimate: calculateTotal(formData.selectedTier || "standard"),
+                selectedTier: tier,
+                priceEstimate: calculateTotal(tier),
                 isUrgent,
                 flexibleNotes: formData.flexibleNotes,
                 serviceType: "Residential Window Cleaning",
@@ -200,6 +215,7 @@ export default function ResidentialEstimator() {
                 ...attribution,
             });
             if (result.success) {
+                countQuoteOnce();
                 console.log("successfully submited form")
             }
         } catch (error) {
@@ -207,14 +223,30 @@ export default function ResidentialEstimator() {
         }
     }
 
-    const handleTierSelect = async (tier: string) => {
-        updateField("selectedTier", tier);
+    // One pick at a time: a second click or key press while the first is still sending would email the lead twice
+    // and skip a step.
+    const pickingTier = useRef(false);
+    const handleTierSelect = async (tier: Tier) => {
+        if (pickingTier.current) return;
+        pickingTier.current = true;
+        try {
+            updateField("selectedTier", tier);
 
-        if (!formData.isFlexible) {
-            await handleSubmitForNotFelxible();
+            if (!formData.isFlexible) {
+                await handleSubmitForNotFelxible(tier);
+            }
+
+            nextStep();
+        } finally {
+            pickingTier.current = false;
         }
+    }
 
-        nextStep();
+    // The package cards work from a keyboard too: Tab reaches each one, and Enter or Space picks it, as a click does.
+    const handleTierKey = (tier: Tier) => (e: KeyboardEvent<HTMLDivElement>) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        if (!e.repeat) handleTierSelect(tier);
     }
 
     const handleSubmitRequest = async () => {
@@ -241,6 +273,7 @@ export default function ResidentialEstimator() {
             });
 
             if (result.success) {
+                countQuoteOnce();
                 setIsSuccess(true);
                 setStep(6); // Move to success step
             } else {
@@ -497,7 +530,10 @@ export default function ResidentialEstimator() {
 
                             {/* Tier 1: Essential */}
                             <div
+                                role="button"
+                                tabIndex={0}
                                 onClick={() => handleTierSelect("essential")}
+                                onKeyDown={handleTierKey("essential")}
                                 className="relative p-5 rounded-2xl border-2 border-slate-200 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98]"
                             >
                                 <div className="flex justify-between items-start mb-2">
@@ -524,7 +560,10 @@ export default function ResidentialEstimator() {
 
                             {/* Tier 2: Window Care - Running Light Border */}
                             <div
+                                role="button"
+                                tabIndex={0}
                                 onClick={() => handleTierSelect("standard")}
+                                onKeyDown={handleTierKey("standard")}
                                 className="relative p-5 rounded-2xl cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] running-light-border"
                             >
                                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-action-gold text-brand-navy text-xs font-bold px-4 py-1.5 rounded-full shadow-sm z-10">
@@ -549,7 +588,10 @@ export default function ResidentialEstimator() {
 
                             {/* Tier 3: Window Revival - Glitter Effect */}
                             <div
+                                role="button"
+                                tabIndex={0}
                                 onClick={() => handleTierSelect("premium")}
+                                onKeyDown={handleTierKey("premium")}
                                 className="relative p-5 rounded-2xl border-2 border-brand-navy bg-brand-navy/5 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] overflow-hidden"
                             >
                                 {/* Sparkle Icon */}

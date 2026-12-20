@@ -17,10 +17,6 @@ const nextConfig: NextConfig = {
                 hostname: "res.cloudinary.com",
                 pathname: "/**",
             },
-            {
-                protocol: "https",
-                hostname: "**.babylovegrowth.ai",
-            },
         ],
     },
     eslint: {
@@ -73,14 +69,28 @@ const nextConfig: NextConfig = {
                 destination: "/pricing",
                 permanent: true,
             },
+            // The daily blog is gone (Ahmed, 19 Dec 2026). Anyone with an old link lands on the blog.
+            {
+                source: "/blog-daily",
+                destination: "/blog",
+                permanent: true,
+            },
+            {
+                source: "/blog-daily/:path*",
+                destination: "/blog",
+                permanent: true,
+            },
             {
                 source: "/sitemap-0.xml",
                 destination: "/sitemap.xml",
                 permanent: true,
             },
+            // Ahmed keeps these three old pages for now (19 Dec 2026). old_page marks a visit that came through one, so
+            // Google Analytics shows whether anyone still uses them; if no one does within three months, they can go.
+            // The service pages' canonical tags leave old_page out, so search engines see one address per page.
             {
                 source: "/solar-cleaning",
-                destination: "/services/solar-panel-washing",
+                destination: "/services/solar-panel-washing?old_page=solar-cleaning",
                 permanent: true,
             },
             {
@@ -90,12 +100,12 @@ const nextConfig: NextConfig = {
             },
             {
                 source: "/gutter-cleaning",
-                destination: "/services/gutter-cleaning",
+                destination: "/services/gutter-cleaning?old_page=gutter-cleaning",
                 permanent: true,
             },
             {
                 source: "/pressure-cleaning",
-                destination: "/services/pressure-washing",
+                destination: "/services/pressure-washing?old_page=pressure-cleaning",
                 permanent: true,
             }
         ]

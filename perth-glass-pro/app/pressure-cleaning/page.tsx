@@ -263,7 +263,7 @@ export default function PressureWashingAdsPage() {
             });
             if (result.success) {
                 setSubmitted(true);
-                trackFormCompleted();
+                trackFormCompleted("pressure_page_quote");
             } else {
                 alert(result.error || "Failed to send request. Please call us directly at 0426 996 192.");
             }

@@ -8,6 +8,8 @@ import ServicesClient from "@/components/ServicesClient";
 import CaseStudiesSection from "@/components/CaseStudiesSection";
 import FAQ from "@/components/FAQ";
 import SuburbCustomDeepDive from "@/components/SuburbCustomDeepDive";
+import AreaLocalGuide from "@/components/AreaLocalGuide";
+import { AREA_PAGES } from "@/content/areas";
 
 interface SuburbRecord {
     name: string;
@@ -57,7 +59,10 @@ export async function generateMetadata({ params }: { params: Promise<{ suburb: s
         `Sparkling clean windows in ${suburbName} without the hassle. Pure water technology, frames & tracks included. Same-week service. Free instant quotes!`
     ];
 
-    const description = templates[suburbName.length % 4];
+    // A suburb with words of its own (content/areas) has its own description; every other suburb keeps the templates.
+    const area = Object.hasOwn(AREA_PAGES, suburbSlug) ? AREA_PAGES[suburbSlug] : undefined;
+    const description = area ? area.metaDescription : templates[suburbName.length % 4];
+    const socialDescription = area ? area.metaDescription : `Trusted cleaning services for homes and businesses in ${suburbName}. Fully insured. 5-star rated.`;
 
     return {
         title: { absolute: `Window Cleaning in ${suburbName} | Aspect Window Cleaning` },
@@ -65,7 +70,7 @@ export async function generateMetadata({ params }: { params: Promise<{ suburb: s
         alternates: { canonical: `https://aspectwindowcleaning.com.au/locations/${suburbSlug}` },
         openGraph: {
             title: `Window Cleaning in ${suburbName} | Aspect Window Cleaning`,
-            description: `Trusted cleaning services for homes and businesses in ${suburbName}. Fully insured. 5-star rated.`,
+            description: socialDescription,
             images: [
                 {
                     url: "/og-image.webp",
@@ -79,7 +84,7 @@ export async function generateMetadata({ params }: { params: Promise<{ suburb: s
         twitter: {
             card: "summary_large_image",
             title: `Window Cleaning in ${suburbName} | Aspect Window Cleaning`,
-            description: `Trusted cleaning services for homes and businesses in ${suburbName}. Fully insured. 5-star rated.`,
+            description: socialDescription,
             images: ["/og-image.webp"],
         },
     };
@@ -101,6 +106,9 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
     );
 
     if (!suburb) notFound();
+
+    // Subiaco, Floreat and Jolimont have their own local guide, questions and nearby links (content/areas).
+    const area = Object.hasOwn(AREA_PAGES, suburbSlug) ? AREA_PAGES[suburbSlug] : undefined;
 
     const customFaqs: { question: string; answer: string }[] = [];
     if (suburbSlug === 'joondalup') {
@@ -129,7 +137,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
 
     const localizedFaqs = suburb.suburb_faqs || [];
 
-    const SUBURB_FAQS = [
+    const SUBURB_FAQS = area ? area.faqs : [
         ...localizedFaqs,
         ...customFaqs,
         {
@@ -168,7 +176,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
             "name": "Aspect Window Cleaning",
             "url": "https://aspectwindowcleaning.com.au"
         },
-        "description": `Professional window cleaning, solar panel washing, gutter cleaning, and pressure washing in ${suburb.name}, Perth. Same-week service. Fully insured.`
+        "description": area ? area.metaDescription : `Professional window cleaning, solar panel washing, gutter cleaning, and pressure washing in ${suburb.name}, Perth. Same-week service. Fully insured.`
     };
 
     const breadcrumbSchema = {
@@ -209,12 +217,34 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
         }))
     };
 
+    // A suburb with its own page also says, in schema, which service it offers there and who provides it.
+    const serviceSchema = area ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "Window cleaning",
+        "name": `Window cleaning in ${suburb.name}`,
+        "url": `https://aspectwindowcleaning.com.au/locations/${suburbSlug}`,
+        "description": area.metaDescription,
+        // The business itself: the site-wide LocalBusiness in app/layout.tsx, which has this @id.
+        "provider": { "@id": "https://aspectwindowcleaning.com.au/" },
+        "areaServed": {
+            "@type": "Place",
+            "name": `${suburb.name}, Western Australia`
+        }
+    } : null;
+
     return (
         <div className="min-h-screen bg-brand-snow">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
             />
+            {serviceSchema && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+                />
+            )}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -231,10 +261,10 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                     <div className="inline-flex flex-wrap items-center justify-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-6">
                         <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
                         <span className="text-xs sm:text-sm font-medium">Same-Week Availability in {suburb.name}</span>
-                        {suburb.lga && (
+                        {(area?.council || suburb.lga) && (
                             <>
                                 <span className="text-white/40">•</span>
-                                <span className="text-xs sm:text-sm text-action-gold font-semibold">{suburb.lga}</span>
+                                <span className="text-xs sm:text-sm text-action-gold font-semibold">{area?.council || suburb.lga}</span>
                             </>
                         )}
                         {suburb.distance_from_base && (
@@ -254,7 +284,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                     </h1>
 
                     <p className="text-base sm:text-lg md:text-xl text-brand-water/80 max-w-2xl mx-auto mb-8">
-                        {suburb.service_description || `Professional streak-free window cleaning in ${suburb.name}. Specialized pure water technology, frames and tracks included, and zero callout fees.`}
+                        {area?.heroLine || suburb.service_description || `Professional streak-free window cleaning in ${suburb.name}. Specialized pure water technology, frames and tracks included, and zero callout fees.`}
                     </p>
 
                     <a
@@ -271,6 +301,10 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
             {/* Local Area Profile & Maintenance Notes (400-500 Words of Unique Content) */}
             <section className="py-16 bg-white border-b border-slate-200/80">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6">
+                    {area ? (
+                        <AreaLocalGuide area={area} />
+                    ) : (
+                    <>
                     <div className="text-center max-w-3xl mx-auto mb-10">
                         <div className="inline-flex items-center gap-1.5 bg-brand-navy/10 text-brand-navy px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
                             <MapPin className="w-3.5 h-3.5 text-action-gold" />
@@ -448,6 +482,8 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
 
                     {/* Specialized Suburb Deep Dive for High-Value & High-CPC Corridors */}
                     <SuburbCustomDeepDive suburbSlug={suburbSlug} suburbName={suburb.name} />
+                    </>
+                    )}
 
                     {/* High-Authority Perth Metro Service Gateway (Passing Exact PageRank to Core Hubs) */}
                     <div className="bg-slate-50/90 border border-slate-200 rounded-3xl p-6 sm:p-8 mt-10 shadow-sm">
@@ -462,9 +498,13 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                                 Service Area Directory &rarr;
                             </Link>
                         </div>
+                        {area ? (
+                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">Our services, each with its own page:</p>
+                        ) : (
                         <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-6">
                             Aspect Window Cleaning delivers specialist residential, strata, and commercial facade detailing for properties throughout {suburb.name} and surrounding communities. As Western Australia&apos;s trusted team for pure-water detailing and high-reach access, we connect local clients to our dedicated service divisions:
                         </p>
+                        )}
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
                             <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-action-gold/50 transition-colors">
                                 <span className="text-xs font-bold text-slate-400 block mb-1">Perth Head Authority</span>
@@ -546,7 +586,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
             {/* FAQs */}
             <FAQ
                 faqs={SUBURB_FAQS}
-                title={`Common questions about window and exterior cleaning in ${suburb.name}`}
+                title={area ? area.faqTitle : `Common questions about window and exterior cleaning in ${suburb.name}`}
             />
 
             {/* CTA */}
@@ -558,7 +598,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                     </h2>
 
                     <p className="text-brand-water/80 mb-8">
-                        Get a free, no-obligation quote for any service in {suburb.name}.
+                        {area ? area.ctaLine : <>Get a free, no-obligation quote for any service in {suburb.name}.</>}
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
