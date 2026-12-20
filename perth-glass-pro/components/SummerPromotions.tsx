@@ -41,14 +41,14 @@ const summerOffers: OfferCard[] = [
     id: "biannual-special",
     badge: "MOST POPULAR RECURRING",
     title: "The Summer Biannual Agreement",
-    tag: "15% OFF + FREE TRACKS ON RETURN",
+    tag: "15% OFF + HALF-PRICE TRACKS ON RETURN",
     tagColor: "bg-amber-500/10 text-amber-600 border-amber-300",
-    discountText: "Flat 15% Off Total Clean + Free Deep Tracks on Follow-Up Clean",
+    discountText: "Flat 15% Off Total Clean + Half-Price Deep Track Clean on Follow-Up",
     requirement: "Book a flexible recurring clean every 6 months ($500+ min spend)",
-    description: "Lock in streak-free clarity year-round. Get 15% off your initial complete clean—covering all glass, frames, tracks, sills, and flyscreens. Maintain your 6-month follow-up visit to keep the 15% discount PLUS receive 100% free deep track and frame detailing.",
+    description: "Lock in streak-free clarity year-round. Get 15% off your initial complete clean—covering all glass, frames, tracks, sills, and flyscreens. Maintain your 6-month follow-up visit to keep the 15% discount PLUS get a deep clean of your window and sliding door tracks at half price.",
     perks: [
       "Flat 15% discount applied immediately across your complete clean (glass, tracks, frames, flyscreens, & sills)",
-      "FREE deep track and frame cleaning bonus on your 6-month follow-up visit",
+      "Half-price deep clean of your window and sliding door tracks on your 6-month follow-up visit",
       "15% recurring discount locked in for future 6-month visits",
       "Zero lock-in contracts: keep your 15% initial discount with no cancellation penalty if you choose not to continue",
       "Backed by our complimentary re-clean guarantee (touch-ups scheduled as soon as possible on our next run in your area)"
@@ -306,8 +306,8 @@ export default function SummerPromotions() {
             <div className="mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
               <p><strong>1. Minimum Spend:</strong> All promotional offers require a minimum job value of $500 (before discounts).</p>
               <p><strong>2. Complimentary Re-Clean Guarantee:</strong> If any pane cleaned under our service does not meet our spotless standard, simply notify our team. Our crew will return to provide a complimentary touch-up on unsatisfactory panes as soon as possible, whenever our team is next scheduled in your area.</p>
-              <p><strong>3. Biannual Agreement &amp; 15% Discount:</strong> The 15% discount applies to your initial complete window clean (covering glass, tracks, frames, flyscreens, and sills at base price). Maintain your 6-month maintenance schedule to lock in the 15% discount PLUS receive 100% free deep track and frame detailing on your 6-month follow-up clean. If you choose not to proceed with recurring visits after the initial clean, you retain your initial 15% discount with zero cancellation fees.</p>
-              <p><strong>4. Deep Track &amp; Frame Detailing Bonus:</strong> Complimentary deep track and frame cleaning applies to your 6-month recurring follow-up clean when completed within 6 months of the initial service.</p>
+              <p><strong>3. Biannual Agreement &amp; 15% Discount:</strong> The 15% discount applies to your initial complete window clean (covering glass, tracks, frames, flyscreens, and sills at base price). Maintain your 6-month maintenance schedule to lock in the 15% discount PLUS receive a half-price deep track clean on your 6-month follow-up clean. If you choose not to proceed with recurring visits after the initial clean, you retain your initial 15% discount with zero cancellation fees.</p>
+              <p><strong>4. Half-Price Deep Track Clean:</strong> The half-price deep clean of your window and sliding door tracks applies to the second visit only, your 6-month follow-up clean completed within 6 months of the initial service, and is subject to availability.</p>
               <p><strong>5. Gutter Cleaning Limitation:</strong> The 50% gutter cleaning discount applies strictly to single-storey rooflines and single-storey gutters (for technician safety, second-storey gutters requiring non-standard access or elevated scaffolding are excluded).</p>
               <p><strong>6. Shower Screen Inclusions:</strong> Complimentary shower screen detailing is limited to a maximum of two (2) standard shower screens on Supreme Detailed Cleans. Heavy silicate "glass cancer" requiring multi-stage cerium buffing will be assessed on site.</p>
               <p><strong>7. Summer Solar Bonus:</strong> Free solar panel cleaning covers up to 10 panels and applies to the same visit as a Detailed Clean of $500 or more.</p>
@@ -341,7 +341,7 @@ export default function SummerPromotions() {
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr>
                   <td className="p-3 border border-slate-200 font-semibold">Biannual Window Maintenance</td>
-                  <td className="p-3 border border-slate-200">15% Off Total Clean + Free Deep Track Detailing on Follow-Up</td>
+                  <td className="p-3 border border-slate-200">15% Off Total Clean + Half-Price Deep Track Clean on Follow-Up</td>
                   <td className="p-3 border border-slate-200">$500 minimum booking value</td>
                   <td className="p-3 border border-slate-200">Complimentary touch-up on next run in area; zero lock-in contracts</td>
                 </tr>
