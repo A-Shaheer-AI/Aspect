@@ -1,7 +1,6 @@
 "use client";
 
 import { Star } from "lucide-react";
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 const reviewImages = [
@@ -54,10 +53,8 @@ export default function GoogleReviews({ reviews }: Props) {
             {/* Desktop Grid (RESTORED DESIGN) */}
             <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {reviews.slice(0, 6).map((review, i) => (
-                    <motion.div
+                    <div
                         key={review.id}
-                        initial={false}
-                        whileInView={{ opacity: 1, y: 0 }}
                         className="bg-white rounded-2xl shadow-lg border border-slate-100 hover:shadow-xl transition overflow-hidden flex flex-col"
                     >
                         {/* Image Header */}
@@ -117,7 +114,7 @@ export default function GoogleReviews({ reviews }: Props) {
                                     <span className="text-xs text-gray-400">Posted on Google</span>
                                 </div>
                         </div>
-                    </motion.div>
+                    </div>
                 ))}
             </div>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import Image from "next/image";
 
 interface BeforeAfterSliderProps {
@@ -23,10 +23,29 @@ const BeforeAfterSlider = ({
     const [sliderPosition, setSliderPosition] = useState(initial);
     const containerRef = useRef<HTMLDivElement>(null);
     const isDragging = useRef(false);
+    const rectRef = useRef<DOMRect | null>(null);
+
+    useEffect(() => {
+        const node = containerRef.current;
+        if (!node) return;
+        const measure = () => {
+            rectRef.current = node.getBoundingClientRect();
+        };
+        measure();
+        window.addEventListener("resize", measure);
+        const observer = typeof ResizeObserver !== "undefined"
+            ? new ResizeObserver(measure)
+            : null;
+        observer?.observe(node);
+        return () => {
+            window.removeEventListener("resize", measure);
+            observer?.disconnect();
+        };
+    }, []);
 
     const updatePositionFromClientX = useCallback((clientX: number) => {
         if (!containerRef.current) return;
-        const rect = containerRef.current.getBoundingClientRect();
+        const rect = rectRef.current ?? containerRef.current.getBoundingClientRect();
         const x = clientX - rect.left;
         const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
         setSliderPosition(Math.round(percentage * 10) / 10);

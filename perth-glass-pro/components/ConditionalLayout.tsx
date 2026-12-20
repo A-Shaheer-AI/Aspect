@@ -1,9 +1,10 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Navbar from "@/components/Navbar";
+import dynamic from "next/dynamic";
 import Footer from "@/components/Footer";
-import StickyInterface from "@/components/ui/StickyInterface";
+
+const SiteChrome = dynamic(() => import("@/components/SiteChrome"));
 
 export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
@@ -19,10 +20,9 @@ export default function ConditionalLayout({ children }: { children: React.ReactN
 
     return (
         <>
-            {!isAdsPage && <Navbar />}
+            {!isAdsPage && <SiteChrome />}
             <main id="main-content">{children}</main>
             <Footer />
-            {!isAdsPage && <StickyInterface />}
         </>
     );
 }
