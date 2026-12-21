@@ -542,7 +542,7 @@ const CommercialCleaning = () => {
                                 <div className="border-t border-slate-200/80 pt-4">
                                     <div className="font-bold text-sm text-brand-navy">{t.author}</div>
                                     <div className="text-xs text-action-gold font-medium">{t.role}</div>
-                                    <div className="text-xs text-brand-slate/80">{t.company}</div>
+                                    <div className="text-xs text-brand-slate">{t.company}</div>
                                 </div>
                             </div>
                         ))}
