@@ -547,7 +547,7 @@ export default function ResidentialEstimator() {
                                         </span>
                                     </div>
                                 </div>
-                                <p className="text-sm text-brand-slate/80">
+                                <p className="text-sm text-brand-slate">
                                     Glass & Sills Only. Basic external wash.
                                 </p>
                                 {isUrgent && (
@@ -578,7 +578,7 @@ export default function ResidentialEstimator() {
                                         </span>
                                     </div>
                                 </div>
-                                <p className="text-sm text-brand-slate/80">Glass, Frames, Flyscreens & Sills. Most Popular.</p>
+                                <p className="text-sm text-brand-slate">Glass, Frames, Flyscreens & Sills. Most Popular.</p>
                                 {isUrgent && (
                                     <div className="mt-2 text-xs text-orange-600 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded">
                                         <AlertCircle className="w-3 h-3" /> Includes Priority Fee
@@ -606,7 +606,7 @@ export default function ResidentialEstimator() {
                                         <span className="text-xs text-brand-slate uppercase font-bold">+ GST</span>
                                     </div>
                                 </div>
-                                <p className="text-sm text-brand-slate/80 relative z-10">Deep Track Clean + Paint/Residue Removal.</p>
+                                <p className="text-sm text-brand-slate relative z-10">Deep Track Clean + Paint/Residue Removal.</p>
                                 {isUrgent && (
                                     <div className="mt-2 text-xs text-orange-600 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded relative z-10">
                                         <AlertCircle className="w-3 h-3" /> Includes Priority Fee

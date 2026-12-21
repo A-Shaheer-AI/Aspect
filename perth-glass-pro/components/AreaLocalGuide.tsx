@@ -4,7 +4,7 @@ import type { AreaPage } from "@/content/areas";
 
 // The local guide for a suburb with words of its own (content/areas). It takes the place of the template's area profile
 // and cards on that suburb's page only.
-// Body text is slate-600 (7.6:1 on white), not brand-slate (#6d8196, 4.0:1), so it meets WCAG AA contrast.
+// Body text is slate-600 (7.6:1 on white), a step darker than brand-slate (#5d6f81, 5.2:1), so it reads as body copy.
 export default function AreaLocalGuide({ area }: { area: AreaPage }) {
     return (
         <div id="local-guide">
