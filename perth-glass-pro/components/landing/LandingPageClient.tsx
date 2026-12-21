@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { openCertificateModal } from "@/components/CertificateModalWrapper";
-import { Phone, Star, Shield, Droplets, Zap, ChevronLeft, ChevronRight, Check, ArrowRight, Sparkles, Eye, X, CheckCircle2 } from "lucide-react";
+import { Phone, Shield, Droplets, Zap, ChevronLeft, ChevronRight, Check, ArrowRight, Sparkles, Eye, X, CheckCircle2 } from "lucide-react";
 import { BUSINESS } from "@/lib/config";
 import { useGmb } from "@/components/GmbProvider";
 import Link from "next/link";
@@ -11,18 +11,15 @@ import Image from "next/image";
 import LazyVisible from "@/components/ui/LazyVisible";
 import { sendLeadEmail } from "@/app/actions/send-email";
 import { trackFormCompleted } from "@/hooks/useGtm";
-import GoogleReviews from "@/components/GoogleReviews";
 import { getLeadAttribution } from "@/lib/attribution";
 import { isValidPhoneInput } from "@/lib/phone";
 
 import { LeadForm } from "@/components/landing/LandingLeadForm";
-import { ScrollAutoplayVideo } from "@/components/landing/ScrollAutoplayVideo";
 import { InclusionCard, InclusionDetailModal } from "@/components/landing/LandingInclusions";
 import {
     whatsInclude,
     InclusionItem,
     processSteps,
-    windowCleaningReviews,
     galleryImages,
 } from "@/components/landing/landingData";
 
@@ -34,6 +31,11 @@ const QuoteModal = dynamic(
 const BeforeAfterSlider = dynamic(() => import("@/components/BeforeAfterSlider"), {
     ssr: false,
 });
+
+const ScrollAutoplayVideo = dynamic(
+    () => import("@/components/landing/ScrollAutoplayVideo").then((mod) => mod.ScrollAutoplayVideo),
+    { ssr: false }
+);
 
 const LandingPackageModal = dynamic(
     () => import("@/components/landing/LandingPackageModal").then((mod) => mod.LandingPackageModal),
@@ -48,12 +50,13 @@ type FormDataType = {
 };
 
 type LandingPageClientProps = {
+    reviewsBlock?: ReactNode;
     staticMiddle?: ReactNode;
     promoBlock?: ReactNode;
     stickyBar?: ReactNode;
 };
 
-export default function WindowCleaningAdsPage({ staticMiddle, promoBlock, stickyBar }: LandingPageClientProps) {
+export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, promoBlock, stickyBar }: LandingPageClientProps) {
     const gmb = useGmb();
     const [modalOpen, setModalOpen] = useState(false);
     const [isDoubleStorey, setIsDoubleStorey] = useState(false);
@@ -535,29 +538,7 @@ export default function WindowCleaningAdsPage({ staticMiddle, promoBlock, sticky
                 </div>
             </section>
 
-            {/* 🔹🔹🔹 SECTION 3.5: CUSTOMER REVIEWS & SOCIAL PROOF 🔹🔹🔹 */}
-            <section id="reviews" className="py-16 px-5 bg-slate-50 border-b border-gray-100 scroll-mt-20 relative">
-                <span id="testimonials" className="absolute -top-20 invisible pointer-events-none" />
-                <div className="max-w-7xl mx-auto">
-                    <div className="mx-auto mb-10 max-w-4xl text-center">
-                        <div className="mb-3 flex justify-center gap-1">
-                            {[...Array(5)].map((_, i) => <Star key={i} className="w-6 h-6 fill-yellow-400 text-yellow-400" />)}
-                        </div>
-                        <h2 className="mb-2 leading-none" style={{ fontSize: "clamp(24px,5vw,52px)", color: NAVY }}>
-                            Perth Homeowners Love Us
-                        </h2>
-                        <Link
-                            href="https://www.google.com/maps/place/Aspect+Window+Cleaning/@-31.9806823,115.7929967,17z"
-                            target="_blank"
-                            className="text-sm font-medium hover:underline"
-                            style={{ color: "#888" }}
-                        >
-                            {gmb.rating} across {gmb.reviewCount} Google Reviews
-                        </Link>
-                    </div>
-                    <GoogleReviews reviews={windowCleaningReviews} />
-                </div>
-            </section>
+            {reviewsBlock}
 
 {/* 🔹🔹🔹 SECTION 5: THE ASPECT DIFFERENCE (SEE & FEEL) 🔹🔹🔹 */}
             <section id="difference" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100 scroll-mt-20 relative">
@@ -630,10 +611,12 @@ export default function WindowCleaningAdsPage({ staticMiddle, promoBlock, sticky
 
                                 {/* Video Container */}
                                 <div className="mb-4 overflow-hidden rounded-2xl shadow-md border border-slate-200/60 bg-black relative" style={{ height: 260 }}>
-                                    <ScrollAutoplayVideo
-                                        src="/media/video/upload/q_auto:eco,w_800,vc_auto/v1772968701/VID-20260228-WA0016_xsz3cm_401388.mp4"
-                                        type="video/mp4"
-                                    />
+                                    <LazyVisible className="h-full w-full">
+                                        <ScrollAutoplayVideo
+                                            src="/media/video/upload/q_auto:eco,w_800,vc_auto/v1772968701/VID-20260228-WA0016_xsz3cm_401388.mp4"
+                                            type="video/mp4"
+                                        />
+                                    </LazyVisible>
                                     <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 border border-white/20 pointer-events-none">
                                         <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                                         <span>Perth Site Footage</span>

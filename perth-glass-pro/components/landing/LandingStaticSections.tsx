@@ -1,11 +1,43 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Building2, Camera, Tag, Droplets } from "lucide-react";
+import { Phone, Building2, Camera, Tag, Droplets, Star } from "lucide-react";
 import { FreeTrialForm } from "@/components/landing/FreeTrialForm";
 import { BUSINESS } from "@/lib/config";
+import GoogleReviews from "@/components/GoogleReviews";
+import { windowCleaningReviews } from "@/components/landing/landingData";
+import { getGmbData } from "@/app/actions/gmb";
 
 const NAVY = "#07077E";
 const YELLOW = "#FFE54D";
+
+export async function LandingReviews() {
+    const gmb = await getGmbData();
+
+    return (
+        <section id="reviews" className="py-16 px-5 bg-slate-50 border-b border-gray-100 scroll-mt-20 relative">
+            <span id="testimonials" className="absolute -top-20 invisible pointer-events-none" />
+            <div className="max-w-7xl mx-auto">
+                <div className="mx-auto mb-10 max-w-4xl text-center">
+                    <div className="mb-3 flex justify-center gap-1">
+                        {[...Array(5)].map((_, i) => <Star key={i} className="w-6 h-6 fill-yellow-400 text-yellow-400" />)}
+                    </div>
+                    <h2 className="mb-2 leading-none" style={{ fontSize: "clamp(24px,5vw,52px)", color: NAVY }}>
+                        Perth Homeowners Love Us
+                    </h2>
+                    <Link
+                        href="https://www.google.com/maps/place/Aspect+Window+Cleaning/@-31.9806823,115.7929967,17z"
+                        target="_blank"
+                        className="text-sm font-medium hover:underline"
+                        style={{ color: "#888" }}
+                    >
+                        {gmb.rating} across {gmb.reviewCount}+ Google Reviews
+                    </Link>
+                </div>
+                <GoogleReviews reviews={windowCleaningReviews} />
+            </div>
+        </section>
+    );
+}
 
 export function LandingStaticMiddle() {
     return (
