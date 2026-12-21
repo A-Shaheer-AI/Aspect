@@ -7,7 +7,7 @@ import { ArrowRight, ArrowLeft, CheckCircle, AlertCircle, Sparkles, Loader2 } fr
 import { addDays, isBefore, startOfToday } from "date-fns";
 import { ALL_SUBURBS } from "@/lib/suburbs";
 import { sendLeadEmail } from "@/app/actions/send-email";
-import { CAL_LINK } from "@/lib/config";
+import { BUSINESS, CAL_LINK } from "@/lib/config";
 import { getOpinlyAnonId, identifyOpinly } from "@/lib/opinly-client";
 import { getLeadAttribution } from "@/lib/attribution";
 import { sanitizePhoneInput } from "@/lib/phone";
@@ -721,7 +721,7 @@ export default function ResidentialEstimator() {
                                 <p className="text-center text-brand-slate text-sm mt-1">Indicative Quote</p>
                             </div>
                             <a
-                                href="tel:+61400000000"
+                                href={`tel:${BUSINESS.phoneRaw}`}
                                 className="text-action-gold font-medium hover:underline"
                             >
                                 Need it faster? Call us now
