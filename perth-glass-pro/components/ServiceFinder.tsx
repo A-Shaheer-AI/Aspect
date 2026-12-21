@@ -97,7 +97,7 @@ export default function ServiceFinder() {
                                     value={serviceInput}
                                     onChange={handleServiceChange}
                                     onFocus={() => setShowServiceSuggestions(true)}
-                                    className="w-full bg-transparent border-b-2 border-brand-slate/20 focus:border-action-gold rounded-lg outline-none text-action-gold font-bold text-center pb-2 placeholder-brand-slate/30 transition-colors focus:ring-2 focus:ring-action-gold"
+                                    className="w-full bg-transparent border-b-2 border-brand-slate/20 focus:border-action-gold rounded-lg outline-none text-action-gold font-bold text-center pb-2 placeholder-brand-slate transition-colors focus:ring-2 focus:ring-action-gold"
                                     placeholder="Window Cleaning..."
                                 />
                                 {showServiceSuggestions && filteredServices.length > 0 && (
@@ -126,7 +126,7 @@ export default function ServiceFinder() {
                                     value={suburbInput}
                                     onChange={handleSuburbChange}
                                     onFocus={() => setShowSuggestions(true)}
-                                    className="w-full bg-transparent border-b-2 border-brand-slate/20 focus:border-action-gold rounded-lg outline-none text-action-gold font-bold text-center pb-2 placeholder-brand-slate/30 transition-colors focus:ring-2 focus:ring-action-gold"
+                                    className="w-full bg-transparent border-b-2 border-brand-slate/20 focus:border-action-gold rounded-lg outline-none text-action-gold font-bold text-center pb-2 placeholder-brand-slate transition-colors focus:ring-2 focus:ring-action-gold"
                                     placeholder="Your suburb..."
                                 />
                                 {showSuggestions && filteredSuburbs.length > 0 && (
@@ -139,7 +139,7 @@ export default function ServiceFinder() {
                                             >
                                                 <MapPin className="w-4 h-4 text-action-gold" />
                                                 {s.name}
-                                                <span className="text-xs opacity-50 ml-auto uppercase">{s.region}</span>
+                                                <span className="text-xs ml-auto uppercase">{s.region}</span>
                                             </button>
                                         ))}
                                     </div>
