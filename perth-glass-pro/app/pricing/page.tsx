@@ -448,7 +448,7 @@ export default function PricingPage() {
                             </div>
                             <div className="p-6">
                                 <p className="text-sm text-gray-600 mb-6 leading-relaxed">
-                                    Restore the pristine curb appeal of paved surfaces, driveways, and concrete areas. We utilize rotary flat-surface cleaners and eco-friendly solutions to strip away oil, mould, and grime. <Link href="/services/pressure-washing" className="text-blue-600 hover:underline font-semibold">Read more about pressure cleaning</Link>
+                                    Restore the pristine curb appeal of paved surfaces, driveways, and concrete areas. We utilize rotary flat-surface cleaners and eco-friendly solutions to strip away oil, mould, and grime. <Link href="/services/pressure-washing" className="text-blue-600 hover:underline font-semibold">Read more about pressure washing</Link>
                                 </p>
                                 <ul className="space-y-3">
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Floors (Driveways/Bricks)</span><span className="font-bold text-brand-navy">From $190</span></li>
