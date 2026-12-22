@@ -166,7 +166,7 @@ export default async function Footer() {
                             <p className="text-[11px] text-gray-400 leading-normal">
                                 <button onClick={() => openCertificateModal('insured')} className="hover:text-white transition-colors underline decoration-dashed underline-offset-2">Fully insured</button> &bull;{" "}
                                 <button onClick={() => openCertificateModal('police')} className="hover:text-white transition-colors underline decoration-dashed underline-offset-2">Police cleared</button> &bull;{" "}
-                                ABN Registered
+                                <span className="whitespace-nowrap">ABN {BUSINESS.abn}</span>
                             </p>
                         </div>
                         <a

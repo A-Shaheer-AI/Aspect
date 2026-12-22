@@ -12,6 +12,14 @@ import ConditionalLayout from "@/components/ConditionalLayout";
 import { getGmbData } from "@/app/actions/gmb";
 import GmbProvider from "@/components/GmbProvider";
 import AttributionTracker from "@/components/AttributionTracker";
+import { BUSINESS } from "@/lib/config";
+
+const SITE_URL = "https://aspectwindowcleaning.com.au";
+// One service in the business details: what it is and the page that covers it.
+const offer = (name: string, path: string) => ({
+    "@type": "Offer",
+    "itemOffered": { "@type": "Service", "name": name, "url": `${SITE_URL}${path}` },
+});
 
 const montserrat = Montserrat({
     subsets: ["latin"],
@@ -111,6 +119,12 @@ export default async function RootLayout({
                             "url": "https://aspectwindowcleaning.com.au/",
                             "telephone": "+61426996192",
                             "priceRange": "$$",
+                            "taxID": BUSINESS.abn.replace(/\s/g, ""),
+                            "identifier": {
+                                "@type": "PropertyValue",
+                                "propertyID": "ABN",
+                                "value": BUSINESS.abn
+                            },
                             "aggregateRating": {
                                 "@type": "AggregateRating",
                                 "ratingValue": gmbData.rating.toString(),
@@ -120,8 +134,8 @@ export default async function RootLayout({
                             },
                             "address": {
                                 "@type": "PostalAddress",
-                                "streetAddress": "183 Stirling Hwy, Nedlands",
-                                "addressLocality": "Perth",
+                                "streetAddress": "183 Stirling Hwy",
+                                "addressLocality": "Nedlands",
                                 "addressRegion": "WA",
                                 "postalCode": "6009",
                                 "addressCountry": "AU"
@@ -154,6 +168,24 @@ export default async function RootLayout({
                                 "https://www.tiktok.com/@aspect.window.cle",
                                 "https://hipages.com.au/connect/aspectwindowcleaning"
                             ],
+                            "hasOfferCatalog": {
+                                "@type": "OfferCatalog",
+                                "name": "Cleaning services",
+                                "itemListElement": [
+                                    {
+                                        "@type": "OfferCatalog",
+                                        "name": "Window cleaning",
+                                        "itemListElement": [
+                                            offer("Residential window cleaning", "/services/residential-window-cleaning"),
+                                            offer("Commercial and strata window cleaning", "/services/commercial-window-cleaning"),
+                                        ]
+                                    },
+                                    offer("Solar panel cleaning", "/services/solar-panel-washing"),
+                                    offer("Gutter cleaning", "/services/gutter-cleaning"),
+                                    offer("Pressure cleaning", "/services/pressure-washing"),
+                                    offer("Office and commercial cleaning", "/services/commercial-cleaning"),
+                                ]
+                            },
                             "description": "Professional window cleaning in Perth. Residential and commercial multi-storey pure water specialists up to 4 storeys. Fully insured. 5-star rated."
                         })
                     }}
