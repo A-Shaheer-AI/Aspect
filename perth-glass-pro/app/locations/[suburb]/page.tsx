@@ -158,27 +158,6 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
         }
     ];
 
-    const localBusinessSchema = {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": `Aspect Window Cleaning - ${suburb.name}`,
-        "image": "https://aspectwindowcleaning.com.au/og-image.webp",
-        "logo": "https://aspectwindowcleaning.com.au/brand/white-logo.png",
-        "telephone": BUSINESS.phoneRaw,
-        "url": `https://aspectwindowcleaning.com.au/locations/${suburbSlug}`,
-        "priceRange": "$$",
-        "areaServed": {
-            "@type": "City",
-            "name": suburb.name
-        },
-        "parentOrganization": {
-            "@type": "LocalBusiness",
-            "name": "Aspect Window Cleaning",
-            "url": "https://aspectwindowcleaning.com.au"
-        },
-        "description": area ? area.metaDescription : `Professional window cleaning, solar panel washing, gutter cleaning, and pressure washing in ${suburb.name}, Perth. Same-week service. Fully insured.`
-    };
-
     const breadcrumbSchema = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -217,34 +196,29 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
         }))
     };
 
-    // A suburb with its own page also says, in schema, which service it offers there and who provides it.
-    const serviceSchema = area ? {
+    // Every suburb page says, in schema, which service it offers there and who provides it: the one business,
+    // the site-wide LocalBusiness in app/layout.tsx (name, Nedlands address, phone), not a separate business per suburb.
+    const serviceSchema = {
         "@context": "https://schema.org",
         "@type": "Service",
         "serviceType": "Window cleaning",
         "name": `Window cleaning in ${suburb.name}`,
         "url": `https://aspectwindowcleaning.com.au/locations/${suburbSlug}`,
-        "description": area.metaDescription,
+        "description": area ? area.metaDescription : `Professional window cleaning, solar panel washing, gutter cleaning, and pressure washing in ${suburb.name}, Perth. Same-week service. Fully insured.`,
         // The business itself: the site-wide LocalBusiness in app/layout.tsx, which has this @id.
         "provider": { "@id": "https://aspectwindowcleaning.com.au/" },
         "areaServed": {
             "@type": "Place",
             "name": `${suburb.name}, Western Australia`
         }
-    } : null;
+    };
 
     return (
         <div className="min-h-screen bg-brand-snow">
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
             />
-            {serviceSchema && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
-                />
-            )}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
