@@ -10,7 +10,7 @@ export default function ServicesGrid() {
     const services = [
         {
             id: "residential",
-            title: "Residential Glass",
+            title: "Residential Window Cleaning",
             subtext: "Inside & out residential window cleaning. Flyscreens & tracks included for a complete finish.",
             link: "/services/residential-window-cleaning",
             image: "/assets/images/services/house-windows-cleaning.webp",
@@ -21,7 +21,7 @@ export default function ServicesGrid() {
         },
         {
             id: "commercial",
-            title: "Commercial & Strata Glass",
+            title: "Commercial & Strata Window Cleaning",
             subtext: "Offices, retail & multi-storey scissor lift commercial window cleaning up to 4 storeys.",
             link: "/services/commercial-window-cleaning",
             image: "/assets/images/services/commercial-sign-cleaning.webp",

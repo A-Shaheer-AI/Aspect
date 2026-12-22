@@ -34,7 +34,7 @@ export default function ClientHomeContent() {
                 </div>
             </section>
 
-            {/* 1. Services Bento Grid (Residential Glass front-and-centre) */}
+            {/* 1. Services Bento Grid (Residential Window Cleaning front-and-centre) */}
             <ServicesGrid />
 
             {/* 2. Modern 1-Line Prominent Stats & Trust Bar */}
