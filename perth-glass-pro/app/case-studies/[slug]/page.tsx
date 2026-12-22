@@ -100,7 +100,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 "name": "Aspect Window Cleaning",
                 "address": {
                     "@type": "PostalAddress",
-                    "addressLocality": "Perth",
+                    "streetAddress": "183 Stirling Hwy",
+                    "addressLocality": "Nedlands",
+                    "postalCode": "6009",
                     "addressRegion": "WA",
                     "addressCountry": "AU",
                 }

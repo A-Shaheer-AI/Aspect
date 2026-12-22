@@ -16,6 +16,8 @@ export const BUSINESS = {
     phoneRaw: "+61426996192",
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@aspectwindowcleaning.com.au",
     location: "183 Stirling Hwy, Nedlands WA 6009",
+    // Australian Business Number, as on the Business Register (abr.business.gov.au)
+    abn: "44 847 810 035",
     insurance: "$20M Public Liability",
     google: process.env.NEXT_PUBLIC_GMB_URL || "https://maps.app.goo.gl/Ebz6bpfT7M4YguZs6",
     trustpilot: "https://www.trustpilot.com/review/aspectwindowcleaning.com.au",
