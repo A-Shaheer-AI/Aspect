@@ -2,15 +2,26 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Phone, Home, Building2 } from "lucide-react";
 import QuoteModal from "@/components/QuoteModal";
-import { BUSINESS } from "@/lib/config";
+import { BUSINESS, COMMERCIAL_QUOTE_SERVICE } from "@/lib/config";
 
 export default function StickyInterface() {
+    // On the commercial page, Quote opens the commercial form instead of the residential one.
+    const pathname = usePathname();
+    const isCommercialPage = pathname === "/services/commercial-window-cleaning";
     const [showMobileCTA, setShowMobileCTA] = useState(false);
     const [showDesktopScroll, setShowDesktopScroll] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    // Leaving the page (browser Back, for example) closes the form, so its service never follows to another page.
+    const [lastPathname, setLastPathname] = useState(pathname);
+    if (pathname !== lastPathname) {
+        setLastPathname(pathname);
+        setIsModalOpen(false);
+    }
 
     useEffect(() => {
         const checkMobile = () => {
@@ -98,11 +109,12 @@ export default function StickyInterface() {
                 </button>
             )}
 
-            <QuoteModal
-                isOpen={isModalOpen}
+            {isModalOpen && <QuoteModal
+                isOpen
                 onClose={() => setIsModalOpen(false)}
-                quoteType="residential"
-            />
+                quoteType={isCommercialPage ? "commercial" : "residential"}
+                initialService={isCommercialPage ? COMMERCIAL_QUOTE_SERVICE : ""}
+            />}
 
             {/* CSS Animations */}
             <style jsx>{`

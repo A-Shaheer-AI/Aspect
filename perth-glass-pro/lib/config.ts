@@ -23,6 +23,9 @@ export const BUSINESS = {
     trustpilot: "https://www.trustpilot.com/review/aspectwindowcleaning.com.au",
 } as const;
 
+// The service sent with a quote request from the commercial page. Same words as the suburb pages' commercial card.
+export const COMMERCIAL_QUOTE_SERVICE = "Commercial & Strata";
+
 // Social Links (add when ready)
 export const SOCIAL = {
     google: "https://maps.app.goo.gl/Ebz6bpfT7M4YguZs6",

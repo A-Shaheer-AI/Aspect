@@ -26,6 +26,7 @@ import {
 
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
+import CommercialQuoteButton from "@/components/CommercialQuoteButton";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import CaseStudiesSection from "@/components/CaseStudiesSection";
 import { BUSINESS } from "@/lib/config";
@@ -285,9 +286,9 @@ const CommercialWindowCleaning = () => {
                         Looking for trusted <strong>commercial window cleaning Perth</strong>? Aspect delivers specialist exterior facade and interior glass detailing for corporate offices, retail showrooms, and <strong>strata window cleaning Perth</strong> complexes up to 4 storeys. As leading <strong>commercial window cleaners Perth</strong> businesses rely on, our crew combines certified scissor lift operators, 0ppm pure-water reach poles, and $20M public liability insurance.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                        <Link href="/contact" className="w-full sm:w-auto bg-action-gold text-brand-navy hover:bg-action-gold/90 px-8 py-4 rounded-full font-bold text-base shadow-lg transition-all text-center min-h-[48px] inline-flex items-center justify-center">
+                        <CommercialQuoteButton className="w-full sm:w-auto bg-action-gold text-brand-navy hover:bg-action-gold/90 px-8 py-4 rounded-full font-bold text-base shadow-lg transition-all text-center min-h-[48px] inline-flex items-center justify-center">
                             Get Commercial Glass Quote
-                        </Link>
+                        </CommercialQuoteButton>
                         <a href="tel:0426996192" className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-full font-semibold text-base transition-all text-center min-h-[48px] inline-flex items-center justify-center">
                             Call 0426 996 192
                         </a>
