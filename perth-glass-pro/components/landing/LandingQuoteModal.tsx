@@ -109,7 +109,7 @@ export function QuoteModal({
                         Free Quote - No Obligation
                     </div>
                     <h2 className="text-white font-bold text-lg mb-1">Get a Fast Text Quote</h2>
-                    <p className="text-sm mb-5" style={{ color: "rgba(255,255,255,0.5)" }}>
+                    <p className="text-sm mb-5" style={{ color: "rgba(255,255,255,0.7)" }}>
                         We reply within 60 minutes.
                     </p>
                     <LeadForm

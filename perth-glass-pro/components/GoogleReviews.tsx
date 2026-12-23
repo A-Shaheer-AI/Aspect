@@ -33,14 +33,14 @@ const getInitials = (name: string) =>
 
 const getAvatarColor = (name: string) => {
     const colors = [
-        "bg-red-500",
-        "bg-blue-500",
-        "bg-green-500",
-        "bg-yellow-500",
-        "bg-purple-500",
-        "bg-pink-500",
-        "bg-indigo-500",
-        "bg-teal-500",
+        "bg-red-700",
+        "bg-blue-700",
+        "bg-green-700",
+        "bg-yellow-700",
+        "bg-purple-700",
+        "bg-pink-700",
+        "bg-indigo-700",
+        "bg-teal-700",
     ];
     return colors[name.charCodeAt(0) % colors.length];
 };
@@ -82,7 +82,7 @@ export default function GoogleReviews({ reviews }: Props) {
                                     {review.name}
                                 </h4>
                                 <p className="text-sm text-gray-500">{review.reviews}</p>
-                                <p className="text-xs text-gray-400">{review.date}</p>
+                                <p className="text-xs text-brand-slate">{review.date}</p>
                             </div>
                         </div>
 
@@ -109,7 +109,7 @@ export default function GoogleReviews({ reviews }: Props) {
                                         <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
                                         <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
                                     </svg>
-                                    <span className="text-xs text-gray-400">Posted on Google</span>
+                                    <span className="text-xs text-brand-slate">Posted on Google</span>
                                 </div>
                         </div>
                     </div>
@@ -167,7 +167,7 @@ export default function GoogleReviews({ reviews }: Props) {
                                 {review.content}
                             </p>
 
-                            <div className="mt-3 pt-3 border-t text-xs text-gray-400 mt-auto">
+                            <div className="mt-3 pt-3 border-t border-gray-400 text-xs text-brand-slate mt-auto">
                                 Google review
                             </div>
                             </div>
