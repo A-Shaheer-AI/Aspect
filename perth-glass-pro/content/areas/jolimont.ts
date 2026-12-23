@@ -45,7 +45,7 @@ const jolimont: AreaPage = {
     ],
     jobHeading: "How we clean in Jolimont",
     job: [
-        "Shared glass, such as entries, stairwells and common windows, is usually the strata's to book, while each owner looks after their own windows.",
+        "Shared glass, such as entries, stairwells and common windows, is usually the strata's to book. Who looks after the outside of each apartment's windows depends on the strata plan and by-laws, so check with your strata first.",
         "Homes that back onto Mabel Talbot Park and its mature trees get leaves in their gutters and on their sills, so a window clean there is worth pairing with the gutters.",
     ],
     // Prices: app/pricing/page.tsx (apartment $169 / $309; single storey $159 / $279; double storey $279 / $499;

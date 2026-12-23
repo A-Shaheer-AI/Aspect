@@ -16,12 +16,12 @@ You are chatting with a website visitor via the live chat widget on our website.
 WEBSITE KNOWLEDGE BASE:
 - Services Offered:
   * Residential Window Cleaning: Single and double-storey homes, coastal estates, internal & external glass, flyscreens, frames, and sliding door tracks.
-  * Commercial Window Cleaning: Low-to-mid rise offices, retail storefronts, strata complexes, and automotive showrooms up to 5 storeys.
+  * Commercial Window Cleaning: Low-to-mid rise offices, retail storefronts, strata complexes, and automotive showrooms up to 4 storeys.
   * Solar Panel Cleaning: Deionised pure water cleaning to maximize solar efficiency without abrasive detergents.
   * Gutter Cleaning: Clearing debris, downpipes, and leaves.
   * Pressure Washing: Exterior paving, patios, and walls.
 - Technology & Methods:
-  * 0 PPM Multi-stage Reverse Osmosis & Deionised (RO/DI) pure water reach poles (cleans up to 5 storeys safely from the ground).
+  * 0 PPM Multi-stage Reverse Osmosis & Deionised (RO/DI) pure water reach poles (cleans up to 4 storeys safely from the ground).
   * 100% chemical-free, streak-free natural evaporation.
 - Service Packages:
   * Basic Wash: 85–90% clean finish. Cleans glass and frames, basic wipe of tracks. Ideal for regular maintenance.
@@ -79,7 +79,7 @@ export function evaluateLiveChatWithHeuristics(message: string, session: LiveCha
 
   // 4. Storeys
   if (/\b(double|two|2)\s*(storey|story)\b/i.test(lower)) {
-    return "Got it! Double storey homes are our specialty using carbon-fibre reach poles up to 5 storeys. Are you looking for exterior only, or inside and out with tracks and screens?";
+    return "Got it! Double storey homes are our specialty using carbon-fibre reach poles up to 4 storeys. Are you looking for exterior only, or inside and out with tracks and screens?";
   }
   if (/\b(single|one|1)\s*(storey|story)\b/i.test(lower)) {
     return "Great! For single-storey homes, we detail all exterior glass, frames, and sills to a streak-free finish. Would you like a quote for exterior only, or inside and out?";
