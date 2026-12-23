@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Droplets, Home, Building2, Zap, Sparkles, Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
+import ServiceCardClip from "@/components/ServiceCardClip";
 
 export default function ServicesGrid() {
 
@@ -46,7 +47,8 @@ export default function ServicesGrid() {
             title: "Pressure Cleaning",
             subtext: "Driveways, pavers & exterior pressure cleaning. Soft washing available.",
             link: "/services/pressure-washing",
-            image: "https://res.cloudinary.com/dr8tjrszy/image/upload/f_auto,q_auto,w_600/v1774450638/pressure-cleaning-giff_ulc4tk.gif",
+            image: "/assets/images/services/pressure-cleaning.webp",
+            clip: "/assets/images/services/pressure-cleaning.mp4",
             icon: Zap,
             className: "md:col-span-1 md:row-span-1", // Standard - 1x1
             accent: "from-orange-500/20 to-red-500/20",
@@ -115,11 +117,11 @@ export default function ServicesGrid() {
                                 >
                                     {/* Background Image */}
                                     <div className="absolute inset-0 w-full h-full">
-                                        {service.id === "pressure" ? (
-                                            <img
-                                                src={service.image}
+                                        {service.clip ? (
+                                            <ServiceCardClip
+                                                src={service.clip}
+                                                poster={service.image}
                                                 alt={service.title}
-                                                className="absolute inset-0 w-full h-full object-cover"
                                             />
                                         ) : (
                                             <Image
@@ -186,11 +188,12 @@ export default function ServicesGrid() {
                                 >
                                     {/* Background Image with Zoom Effect */}
                                     <div className="absolute inset-0 w-full h-full overflow-hidden">
-                                        {service.id === "pressure" ? (
-                                            <img
-                                                src={service.image}
+                                        {service.clip ? (
+                                            <ServiceCardClip
+                                                src={service.clip}
+                                                poster={service.image}
                                                 alt={service.title}
-                                                className="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                                                className="transform group-hover:scale-110 transition-transform duration-700"
                                             />
                                         ) : (
                                             <Image
