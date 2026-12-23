@@ -212,7 +212,7 @@ export const blogs: BlogPost[] = [
           },
           {
             "label": "High-Rise and Difficult Access Solutions",
-            "body": "Utilizing abseiling (rope access), boom lifts, and telescopic water-fed poles to reach windows up to 4 storeys high safely from the ground."
+            "body": "Using telescopic water-fed poles from the ground, or a lift with a qualified operator, to reach windows up to 4 storeys high."
           },
           {
             "label": "Post-Construction and Builder's Cleans",

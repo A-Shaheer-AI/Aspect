@@ -61,7 +61,7 @@ const jolimont: AreaPage = {
         },
         {
             question: "Can our strata book the common glass in Jolimont?",
-            answer: "Yes. We quote the shared glass for the strata, and owners can book their own windows for the same visit, so the building is done in one go.",
+            answer: "Yes. We quote the shared glass for the strata, and owners can book any windows that are theirs to look after for the same visit, so the building is done in one go.",
         },
         {
             question: "Do you clean gutters in Jolimont?",
