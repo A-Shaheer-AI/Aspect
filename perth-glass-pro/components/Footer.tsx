@@ -183,14 +183,14 @@ export default async function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="border-t border-white/10 mt-8 sm:mt-12 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-300">
                         © {currentYear} Aspect Window Cleaning. All rights reserved.
                     </p>
-                    <div className="flex gap-4 sm:gap-6 text-xs text-gray-500">
-                        <Link href="/privacy" className="hover:text-gray-300">
+                    <div className="flex gap-4 sm:gap-6 text-xs text-gray-300">
+                        <Link href="/privacy" className="hover:text-action-gold transition-colors">
                             Privacy Policy
                         </Link>
-                        <Link href="/terms" className="hover:text-gray-300">
+                        <Link href="/terms" className="hover:text-action-gold transition-colors">
                             Terms of Service
                         </Link>
                     </div>
