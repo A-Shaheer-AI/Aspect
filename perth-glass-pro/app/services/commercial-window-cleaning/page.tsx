@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getGmbData } from "@/app/actions/gmb";
 import Image from "next/image";
 import Link from "next/link";
 import ClickableBadge from "@/components/ClickableBadge";
@@ -147,7 +148,8 @@ const commercialWindowFAQs: FaqsType[] = [
     },
 ];
 
-const CommercialWindowCleaning = () => {
+const CommercialWindowCleaning = async () => {
+    const gmb = await getGmbData();
     return (
         <div className="bg-white text-brand-slate">
             {/* Structured Data Schemas */}
@@ -167,8 +169,8 @@ const CommercialWindowCleaning = () => {
                             "openingHours": "Mo-Su 00:00-23:59",
                             "aggregateRating": {
                                 "@type": "AggregateRating",
-                                "ratingValue": "5.0",
-        "reviewCount": "63",
+                                "ratingValue": gmb.rating.toFixed(1),
+        "reviewCount": String(gmb.reviewCount),
                                 "bestRating": "5",
                                 "worstRating": "1"
                             }
@@ -342,7 +344,7 @@ const CommercialWindowCleaning = () => {
                             </div>
                             <div className="min-w-0">
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
-                                    5.0 Google Reviews
+                                    {gmb.rating.toFixed(1)} Google Reviews
                                 </div>
                                 <div className="text-xs text-brand-slate">Trusted by Perth Businesses</div>
                             </div>

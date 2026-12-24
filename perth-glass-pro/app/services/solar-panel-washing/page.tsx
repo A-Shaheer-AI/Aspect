@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getGmbData } from "@/app/actions/gmb";
 import Image from "next/image";
 import Link from "next/link";
 import ClickableBadge from "@/components/ClickableBadge";
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
     alternates: { canonical: "https://aspectwindowcleaning.com.au/services/solar-panel-washing" }
 };
 
-const stats = [
+// The rating comes from Google once a day (app/actions/gmb.ts).
+const stats = (rating: string) => [
     {
         icon: TrendingDown,
         value: "30%",
@@ -42,7 +44,7 @@ const stats = [
     },
     {
         icon: Star,
-        value: "5.0 ★",
+        value: `${rating} ★`,
         label: "Google rating from Perth homeowners",
     },
 ];
@@ -235,7 +237,8 @@ const solarFAQs: FaqsType[] = [
     },
 ];
 
-const SolarPanelCleaningPage = () => {
+const SolarPanelCleaningPage = async () => {
+    const gmb = await getGmbData();
     return (
         <div className="bg-white text-brand-slate">
       <script
@@ -253,8 +256,8 @@ const SolarPanelCleaningPage = () => {
               "url": "https://aspectwindowcleaning.com.au",
               "aggregateRating": {
                 "@type": "AggregateRating",
-                "ratingValue": "5.0",
-        "reviewCount": "63",
+                "ratingValue": gmb.rating.toFixed(1),
+        "reviewCount": String(gmb.reviewCount),
                 "bestRating": "5",
                 "worstRating": "1"
               }
@@ -368,7 +371,7 @@ const SolarPanelCleaningPage = () => {
                             <div className="w-9 h-9 flex items-center justify-center bg-action-gold/10 rounded-xl flex-shrink-0"><Star className="w-5 h-5 text-action-gold fill-action-gold" /></div>
                             <div className="min-w-0">
                                 <div className="font-semibold text-brand-navy text-sm md:text-base leading-tight">
-                                    5.0 Google Reviews
+                                    {gmb.rating.toFixed(1)} Google Reviews
                                 </div>
                                 <div className="text-xs text-brand-slate">200+ Happy Customers</div>
                             </div>
@@ -410,7 +413,7 @@ const SolarPanelCleaningPage = () => {
                 <div className="max-w-5xl mx-auto px-4">
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        {stats.map((stat, index) => {
+                        {stats(gmb.rating.toFixed(1)).map((stat, index) => {
                             const Icon = stat.icon;
 
                             return (
