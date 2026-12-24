@@ -3,10 +3,17 @@
 @import "tailwindcss";
 
 /* CSS Variables */
-:root {
+/* Backup font stacks. next/font (app/layout.tsx) sets these two variables on <html>,
+   pointing at fallback fonts sized to match Montserrat and Inter, so text barely moves
+   when the web fonts arrive. :where() gives this rule zero specificity, so next/font's
+   values win whatever order the stylesheets are linked in. These only take effect if
+   next/font's stylesheet doesn't load. */
+:where(:root) {
   --font-montserrat: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-inter: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
 
+:root {
   /* Brand Colors */
   --brand-navy: #000080;
   --brand-slate: #57687a;
