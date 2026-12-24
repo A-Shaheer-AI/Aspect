@@ -134,7 +134,8 @@ export const windowCleaningReviews = [
 
 export const galleryImages = [
     {
-        thumb: "https://res.cloudinary.com/dr8tjrszy/image/upload/f_auto,q_auto,w_400/v1789141016/aspect_landing/expert-window-cleaning-perth.jpg",
+        // The first photo is the biggest thing on a phone screen, so it comes from this site: no second connection before it shows.
+        thumb: "/assets/landing-gallery-first-400.webp",
         full: "https://res.cloudinary.com/dr8tjrszy/image/upload/f_auto,q_auto,w_800/v1789141016/aspect_landing/expert-window-cleaning-perth.jpg"
     },
     {
