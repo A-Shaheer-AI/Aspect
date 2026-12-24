@@ -116,7 +116,7 @@ export function LandingPackageModal({
                                 }}
                                 className={
                                     "flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " +
-                                    (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-gray-500 hover:text-gray-700")
+                                    (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-gray-600 hover:text-gray-800")
                                 }
                             >
                                 Single Storey
@@ -135,7 +135,7 @@ export function LandingPackageModal({
                                 }}
                                 className={
                                     "flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " +
-                                    (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-gray-500 hover:text-gray-700")
+                                    (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-gray-600 hover:text-gray-800")
                                 }
                             >
                                 Double Storey
@@ -144,11 +144,11 @@ export function LandingPackageModal({
 
                         <div className="p-3 bg-brand-navy/5 rounded-xl border border-brand-navy/10 mb-4 flex items-center justify-between">
                             <div>
-                                <span className="text-[11px] font-semibold text-gray-500 block uppercase tracking-wider">Package</span>
+                                <span className="text-[11px] font-semibold text-gray-600 block uppercase tracking-wider">Package</span>
                                 <span className="text-base font-bold text-brand-navy">{selectedPkg.name}</span>
                             </div>
                             <div className="text-right">
-                                <span className="text-[11px] font-semibold text-gray-500 block uppercase tracking-wider">
+                                <span className="text-[11px] font-semibold text-gray-600 block uppercase tracking-wider">
                                     {isDoubleStorey ? "Double Storey" : "Single Storey"}
                                 </span>
                                 <span className="text-base font-black text-brand-navy">{selectedPkg.price}</span>
@@ -187,7 +187,7 @@ export function LandingPackageModal({
                                     type="text"
                                     value={pkgForm.name}
                                     onChange={(e) => setPkgForm({ ...pkgForm, name: e.target.value })}
-                                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-action-gold focus:border-transparent text-base"
+                                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-action-gold focus:border-transparent text-base placeholder:text-brand-slate"
                                     placeholder="John Doe"
                                 />
                             </div>
@@ -207,7 +207,7 @@ export function LandingPackageModal({
                                     onBlur={(e) => setPkgForm({ ...pkgForm, phone: sanitizePhoneInput(e.target.value) })}
                                     aria-invalid={phoneInvalid}
                                     aria-describedby={phoneInvalid ? "pkg-phone-error" : undefined}
-                                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-action-gold focus:border-transparent text-base"
+                                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-action-gold focus:border-transparent text-base placeholder:text-brand-slate"
                                     placeholder="0400 000 000"
                                 />
                                 {phoneInvalid && (
@@ -228,7 +228,7 @@ export function LandingPackageModal({
                                     type="text"
                                     value={pkgForm.suburb}
                                     onChange={(e) => setPkgForm({ ...pkgForm, suburb: e.target.value })}
-                                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-action-gold focus:border-transparent text-base"
+                                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-action-gold focus:border-transparent text-base placeholder:text-brand-slate"
                                     placeholder="e.g. Subiaco"
                                 />
                             </div>
@@ -249,7 +249,7 @@ export function LandingPackageModal({
                                     </div>
                                 </label>
                             )}
-                            {pkgError && <p className="text-red-500 text-sm font-semibold">{pkgError}</p>}
+                            {pkgError && <p className="text-red-600 text-sm font-semibold">{pkgError}</p>}
                             <button
                                 disabled={isPkgSubmitting}
                                 type="submit"

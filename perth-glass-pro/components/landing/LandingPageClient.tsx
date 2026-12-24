@@ -257,7 +257,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                             <h2 className="mb-2 font-black text-xl leading-tight text-center" style={{ color: NAVY }}>
                                 Ready for Spotless Windows?
                             </h2>
-                            <p className="mb-5 text-xs text-center" style={{ color: "#888" }}>
+                            <p className="mb-5 text-xs text-center" style={{ color: "var(--brand-slate)" }}>
                                 We&apos;ll reply with a fast quote within 60 minutes.
                             </p>
                             <LeadForm
@@ -290,7 +290,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                             <span className="leading-none font-black" style={{ fontSize: "clamp(18px,4vw,34px)", color: NAVY }}>
                                 {s.num}
                             </span>
-                            <span className="mt-1 text-xs font-semibold uppercase tracking-wider" style={{ color: "rgba(7,7,126,0.55)" }}>
+                            <span className="mt-1 text-xs font-semibold uppercase tracking-wider" style={{ color: "rgba(7,7,126,0.75)" }}>
                                 {s.label}
                             </span>
                         </div>
@@ -309,13 +309,13 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                         <div className="bg-gray-100 p-1 rounded-full flex gap-1">
                             <button 
                                 onClick={() => setIsDoubleStorey(false)} 
-                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-gray-500 hover:text-gray-700 cursor-pointer")}
+                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-gray-600 hover:text-gray-800 cursor-pointer")}
                             >
                                 Single Storey
                             </button>
                             <button 
                                 onClick={() => setIsDoubleStorey(true)} 
-                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-gray-500 hover:text-gray-700 cursor-pointer")}
+                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-gray-600 hover:text-gray-800 cursor-pointer")}
                             >
                                 Double Storey
                             </button>
@@ -598,7 +598,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                     <span className="text-[11px] font-extrabold uppercase tracking-widest text-brand-navy/70 bg-brand-navy/5 px-3 py-1 rounded-full">
                                         Visual Proof
                                     </span>
-                                    <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-gray-400 font-medium">
+                                    <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-brand-slate font-medium">
                                         <span className="w-2 h-2 rounded-full bg-emerald-500"></span> 100% Real Jobs
                                     </span>
                                 </div>
@@ -661,7 +661,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                                 Commercial
                                             </button>
                                         </div>
-                                        <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">↔ Drag handle left/right</span>
+                                        <span className="text-[11px] text-brand-slate font-medium hidden sm:inline">↔ Drag handle left/right</span>
                                     </div>
 
                                     <LazyVisible className="rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 aspect-[4/3]">
@@ -984,7 +984,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                     <h2 className="mb-3 leading-none" style={{ fontSize: "clamp(36px,5vw,52px)", color: NAVY }}>
                         Booked & Done in 4 Steps
                     </h2>
-                    <p className="mx-auto max-w-md text-base font-light" style={{ color: "#888" }}>
+                    <p className="mx-auto max-w-md text-base font-light" style={{ color: "var(--brand-slate)" }}>
                         Simple, fast, and completely hassle-free from first contact to sparkling windows.
                     </p>
                 </div>
@@ -1034,7 +1034,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                     >
                                         {step.title}
                                     </p>
-                                    <p className="text-xs font-light leading-relaxed" style={{ color: "#888" }}>{step.body}</p>
+                                    <p className="text-xs font-light leading-relaxed" style={{ color: "var(--brand-slate)" }}>{step.body}</p>
                                 </div>
                             ))}
                         </div>
@@ -1057,7 +1057,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                     <h2 className="mb-3 leading-none text-white" style={{ fontSize: "clamp(40px,6vw,60px)" }}>
                         Book Your Clean Today
                     </h2>
-                    <p className="mb-8 text-base font-light" style={{ color: "rgba(255,255,255,0.5)" }}>
+                    <p className="mb-8 text-base font-light" style={{ color: "rgba(255,255,255,0.7)" }}>
                         Same-week slots available. Free, no-obligation quote in 60 minutes.
                     </p>
                     <div className="flex flex-wrap justify-center gap-3">

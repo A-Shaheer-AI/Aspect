@@ -43,7 +43,7 @@ export function LeadForm({
                 <p className="font-bold text-center" style={{ color: dark ? "#fff" : "#07077E" }}>
                     We&apos;ll text you shortly!
                 </p>
-                <p className="text-sm text-center" style={{ color: dark ? "rgba(255,255,255,0.6)" : "#888" }}>
+                <p className="text-sm text-center" style={{ color: dark ? "rgba(255,255,255,0.7)" : "var(--brand-slate)" }}>
                     Usually within 60 minutes.
                 </p>
             </div>
@@ -87,7 +87,7 @@ export function LeadForm({
                         value={formData[f.key as keyof typeof formData] || ""}
                         onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}
                         required={f.key !== "promo"}
-                        className="w-full rounded-xl px-4 py-3 text-base outline-none transition-all"
+                        className="w-full rounded-xl px-4 py-3 text-base outline-none transition-all placeholder:text-brand-slate"
                         style={{
                             background: dark ? "rgba(255,255,255,0.92)" : "#f4f6ff",
                             border: "1.5px solid",
@@ -142,7 +142,7 @@ export function LeadForm({
                     {error}
                 </p>
             )}
-            <p className="text-center text-xs mt-1" style={{ color: dark ? "rgba(255,255,255,0.45)" : "#aaa" }}>
+            <p className="text-center text-xs mt-1" style={{ color: dark ? "rgba(255,255,255,0.7)" : "var(--brand-slate)" }}>
                 🔒 We never share your details
             </p>
         </form>

@@ -28,7 +28,7 @@ export async function LandingReviews() {
                         href="https://www.google.com/maps/place/Aspect+Window+Cleaning/@-31.9806823,115.7929967,17z"
                         target="_blank"
                         className="text-sm font-medium hover:underline"
-                        style={{ color: "#888" }}
+                        style={{ color: "var(--brand-slate)" }}
                     >
                         {gmb.rating} across {gmb.reviewCount}+ Google Reviews
                     </Link>
@@ -118,19 +118,19 @@ export function LandingPromoBlock() {
                             <Tag className="w-10 h-10 text-blue-500 mx-auto mb-4" />
                             <h3 className="font-bold text-xl text-brand-navy mb-2">Bundle & Save 10%</h3>
                             <p className="text-gray-600 mb-4 text-sm leading-relaxed">Group multiple services togetherlike window cleaning, gutter cleaning, solar panel washing, or pressure washingand get a flat 10% off your entire package.</p>
-                            <p className="text-xs text-gray-400 font-bold uppercase">No minimum value</p>
+                            <p className="text-xs text-brand-slate font-bold uppercase">No minimum value</p>
                         </div>
                         <div className="bg-yellow-50 border border-yellow-100 p-8 rounded-2xl shadow-sm text-center transform md:-translate-y-4 mt-4 md:mt-0">
                             <div className="bg-action-gold text-brand-navy font-bold text-xs px-3 py-1 rounded-full w-max mx-auto mb-4 tracking-wider uppercase">Most Popular</div>
                             <h3 className="font-bold text-xl text-brand-navy mb-2">Refer a Friend: $50 Off</h3>
                             <p className="text-gray-600 mb-4 text-sm leading-relaxed">Love our service? Refer a neighbour or friend and get $30-$50 off your next clean when they book with us.</p>
-                            <p className="text-xs text-gray-400 font-bold uppercase">Min. order value $250</p>
+                            <p className="text-xs text-brand-slate font-bold uppercase">Min. order value $250</p>
                         </div>
                         <div className="bg-gray-50 border border-gray-200 p-8 rounded-2xl shadow-sm text-center">
                             <Droplets className="w-10 h-10 text-gray-400 mx-auto mb-4" />
                             <h3 className="font-bold text-xl text-brand-navy mb-2">$50 Off Flyscreen Detail</h3>
                             <p className="text-gray-600 mb-4 text-sm leading-relaxed">Add comprehensive flyscreen deep cleaning to any standard or supreme window cleaning package and save $50 instantly.</p>
-                            <p className="text-xs text-gray-400 font-bold uppercase">Min. order value $300</p>
+                            <p className="text-xs text-brand-slate font-bold uppercase">Min. order value $300</p>
                         </div>
                     </div>
                 </div>
@@ -169,7 +169,7 @@ export function LandingStickyBar() {
             >
                 <div className="hidden sm:block">
                     <p className="text-xs font-semibold text-white">Aspect Window Cleaning</p>
-                    <p className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>Perth&apos;s #1 Rated</p>
+                    <p className="text-xs" style={{ color: "rgba(255,255,255,0.7)" }}>Perth&apos;s #1 Rated</p>
                 </div>
                 <a
                     href={`tel:${BUSINESS.phoneRaw}`}
