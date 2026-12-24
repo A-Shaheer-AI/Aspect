@@ -41,7 +41,7 @@ export const blogs: BlogPost[] = [
           },
           {
             "heading": "2. Unparalleled Safety for Technicians and Your Property",
-            "body": "Traditional window cleaning of multi-story homes or awkward architectural features often involves ladders, scaffolding, and precarious balancing acts. This poses a significant safety risk to the cleaner and a liability risk for the homeowner. Furthermore, heavy ladders resting against your walls or gutters can cause dents, scratches, and damage to your landscaping.\n\nPure water window cleaning utilizes lightweight, carbon-fiber telescopic water-fed poles. These incredible tools allow our technicians to reach windows up to 4 or 5 stories high while standing safely on the ground with two feet firmly planted. There is zero risk of falling from heights, and absolutely no heavy equipment leaning against your pristine property. It is the safest window cleaning method available today, providing peace of mind for both you and the operators."
+            "body": "Traditional window cleaning of multi-story homes or awkward architectural features often involves ladders, scaffolding, and precarious balancing acts. This poses a significant safety risk to the cleaner and a liability risk for the homeowner. Furthermore, heavy ladders resting against your walls or gutters can cause dents, scratches, and damage to your landscaping.\n\nPure water window cleaning utilizes lightweight, carbon-fiber telescopic water-fed poles. These incredible tools allow our technicians to reach windows up to 4 storeys high while standing safely on the ground with two feet firmly planted. There is zero risk of falling from heights, and absolutely no heavy equipment leaning against your pristine property. It is the safest window cleaning method available today, providing peace of mind for both you and the operators."
           },
           {
             "heading": "3. Comprehensive Cleaning: Frames, Sills, and Tracks Included",
@@ -212,7 +212,7 @@ export const blogs: BlogPost[] = [
           },
           {
             "label": "High-Rise and Difficult Access Solutions",
-            "body": "Utilizing abseiling (rope access), boom lifts, and telescopic water-fed poles to reach windows up to 5 stories high safely from the ground."
+            "body": "Using telescopic water-fed poles from the ground, or a lift with a qualified operator, to reach windows up to 4 storeys high."
           },
           {
             "label": "Post-Construction and Builder's Cleans",
@@ -722,7 +722,7 @@ export const blogs: BlogPost[] = [
   "sections": [
     {
       "heading": "The Real Access Challenges: Sloped Courtyards & Narrow Walkways",
-      "body": "Modern Perth multi-residential developments—from boutique apartment complexes in Subiaco and West Perth to sprawling townhouse strata communities in Mount Lawley and Como—are rarely built on perfectly flat, wide-open ground. Common architectural access hurdles include steeply sloped internal courtyards, landscaped garden verges, narrow side walkways between boundary fences, and private gated entryways.\n\nIn these environments, traditional ladder work is often physically impossible and legally hazardous. Setting up a ladder on an unlevel gradient or unstable paving creates extreme fall risks and violates modern height safety protocols. Aspect solves this challenge through advanced, vehicle-mounted water-fed telescopic pole technology. Utilizing ultra-lightweight carbon-fiber poles fed with 0ppm deionised pure water, our certified technicians can reach and scrub glass up to 4 and 5 storeys high directly from secure, level ground footholds. This completely eliminates ladder fall hazards, prevents structural impact on delicate facade renders, and allows full exterior access to windows previously deemed unreachable."
+      "body": "Modern Perth multi-residential developments—from boutique apartment complexes in Subiaco and West Perth to sprawling townhouse strata communities in Mount Lawley and Como—are rarely built on perfectly flat, wide-open ground. Common architectural access hurdles include steeply sloped internal courtyards, landscaped garden verges, narrow side walkways between boundary fences, and private gated entryways.\n\nIn these environments, traditional ladder work is often physically impossible and legally hazardous. Setting up a ladder on an unlevel gradient or unstable paving creates extreme fall risks and violates modern height safety protocols. Aspect solves this challenge through advanced, vehicle-mounted water-fed telescopic pole technology. Utilizing ultra-lightweight carbon-fiber poles fed with 0ppm deionised pure water, our certified technicians can reach and scrub glass up to 4 storeys high directly from secure, level ground footholds. This completely eliminates ladder fall hazards, prevents structural impact on delicate facade renders, and allows full exterior access to windows previously deemed unreachable."
     },
     {
       "heading": "Navigating the Strata Tender: Transparent & Itemized Quoting",
@@ -733,7 +733,7 @@ export const blogs: BlogPost[] = [
       "subsections": [
         {
           "heading": "1. $20 Million Public Liability Insurance",
-          "body": "Under WA strata law, any contractor entering common property must carry comprehensive liability protection. Aspect holds full $20M Public Liability Insurance, protecting the strata company, individual lot owners, and property managers against any unforeseen incident."
+          "body": "Ask every contractor for a current public liability certificate before they start work on common property. Aspect holds full $20M Public Liability Insurance, protecting the strata company, individual lot owners, and property managers against any unforeseen incident."
         },
         {
           "heading": "2. Certified Working at Heights & EWP Licensing",
@@ -923,7 +923,7 @@ export const blogs: BlogPost[] = [
   "sections": [
     {
       "heading": "Statutory Duties: Why Strata Glazing Requires Specialist Contractors",
-      "body": "Under WA strata legislation, the strata company is legally responsible for the control, management, and administration of common property—which universally includes exterior building facades, boundary windows, balustrades, and multi-storey glass canopies. Engaging an uninsured or unqualified window cleaner exposes the strata council and strata manager to personal liability under the Work Health and Safety (WHS) Act 2020 (WA). Professional strata window cleaners must operate under strict risk assessment protocols, carry comprehensive workers' compensation, and provide site-specific SWMS before a single squeegee or reach pole touches the site."
+      "body": "Under WA strata legislation, the strata company is legally responsible for the control, management, and administration of common property. In many buildings that includes the external walls, windows and most balcony doors, but it varies, so check the strata plan and by-laws for yours. Engaging an uninsured or unqualified window cleaner exposes the strata council and strata manager to personal liability under the Work Health and Safety (WHS) Act 2020 (WA). Professional strata window cleaners must operate under strict risk assessment protocols, carry comprehensive workers' compensation, and provide site-specific SWMS before a single squeegee or reach pole touches the site."
     },
     {
       "heading": "WorkSafe WA Compliance & Safe Work Method Statements (SWMS)",
