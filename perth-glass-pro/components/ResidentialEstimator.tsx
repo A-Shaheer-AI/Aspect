@@ -722,7 +722,7 @@ export default function ResidentialEstimator() {
                             </div>
                             <a
                                 href={`tel:${BUSINESS.phoneRaw}`}
-                                className="text-action-gold font-medium hover:underline"
+                                className="text-action-gold font-medium underline"
                             >
                                 Need it faster? Call us now
                             </a>

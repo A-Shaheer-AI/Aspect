@@ -330,9 +330,9 @@ const PressureWashing = async () => {
                     simply cannot remove. At Aspect Window Cleaning, we use professional-grade pressure washing equipment to
                     strip away even the toughest buildup - restoring driveways, patios, walls, and exterior surfaces to their original
                     condition quickly and efficiently. Our technicians adjust pressure settings and cleaning solutions to suit each
-                    surface type, ensuring a thorough clean every time without causing any damage. Whether it's a <Link href="/services/residential-window-cleaning" className="text-action-gold hover:underline">residential</Link>
-                    driveway or a large <Link href="/services/commercial-window-cleaning" className="text-action-gold hover:underline">commercial</Link> car park, we deliver results that make an immediate difference to the look and
-                    safety of your property. Add <Link href="/services/gutter-cleaning" className="text-action-gold hover:underline">gutter cleaning</Link> to ensure your whole property is protected, and check our <Link href="/locations" className="text-action-gold hover:underline">service areas</Link>.
+                    surface type, ensuring a thorough clean every time without causing any damage. Whether it's a <Link href="/services/residential-window-cleaning" className="text-action-gold underline">residential</Link>
+                    driveway or a large <Link href="/services/commercial-window-cleaning" className="text-action-gold underline">commercial</Link> car park, we deliver results that make an immediate difference to the look and
+                    safety of your property. Add <Link href="/services/gutter-cleaning" className="text-action-gold underline">gutter cleaning</Link> to ensure your whole property is protected, and check our <Link href="/locations" className="text-action-gold underline">service areas</Link>.
                 </p>
             </section>
 

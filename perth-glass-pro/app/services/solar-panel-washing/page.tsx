@@ -229,7 +229,7 @@ const solarFAQs: FaqsType[] = [
                     Solar panel cleaning costs in Perth typically range from <strong>$150 to $250</strong> for a standard residential rooftop system (16 to 24 panels), which averages roughly <strong>$6.00 to $10.00 per panel</strong> depending on roof pitch, height (single vs. double storey), and accessibility.
                 </p>
                 <p>
-                    For commercial rooftop arrays or large installations (50 to 500+ panels), commercial volume rates start from <strong>$1.80 to $3.50 per panel</strong>. Furthermore, you can unlock <strong>15% to 20% multi-service bundle savings</strong> when adding solar panel washing to a residential window cleaning or gutter clearing booking. Check our full rates on our <Link href="/pricing" className="text-action-gold font-semibold hover:underline">window cleaning prices Perth</Link> page.
+                    For commercial rooftop arrays or large installations (50 to 500+ panels), commercial volume rates start from <strong>$1.80 to $3.50 per panel</strong>. Furthermore, you can unlock <strong>15% to 20% multi-service bundle savings</strong> when adding solar panel washing to a residential window cleaning or gutter clearing booking. Check our full rates on our <Link href="/pricing" className="text-action-gold font-semibold underline">window cleaning prices Perth</Link> page.
                 </p>
             </div>
         ),
@@ -387,10 +387,10 @@ const SolarPanelCleaningPage = async () => {
                     Clean Solar Panels Perth: Maximise Your System's Efficiency
                 </h2>
                 <p className="mb-4 text-base md:text-lg leading-relaxed text-slate-700">
-                    Solar panels are one of the highest-yielding investments a <Link href="/locations" className="text-action-gold hover:underline">Perth</Link> homeowner or commercial facility can make — but only when they are operating at full peak capacity. When you clean solar panels in Perth on a regular schedule, you prevent baked-on mineral deposits, coastal salt film, and acidic bird droppings from permanently etching into the glass and silently reducing your daily power generation by up to 30%.
+                    Solar panels are one of the highest-yielding investments a <Link href="/locations" className="text-action-gold underline">Perth</Link> homeowner or commercial facility can make — but only when they are operating at full peak capacity. When you clean solar panels in Perth on a regular schedule, you prevent baked-on mineral deposits, coastal salt film, and acidic bird droppings from permanently etching into the glass and silently reducing your daily power generation by up to 30%.
                 </p>
                 <p className="mb-4 text-base md:text-lg leading-relaxed text-slate-700">
-                    At Aspect Window Cleaning, we specialise in professional pure-water solar washing using 100% deionised water and scratch-free, soft-bristle brushes — the exact manufacturer-approved methodology recommended by SunPower, LG, REC, and Jinko. Combine your solar clean with our <Link href="/services/gutter-cleaning" className="text-action-gold hover:underline">gutter cleaning</Link> or <Link href="/services/residential-window-cleaning" className="text-action-gold hover:underline">residential window cleaning</Link> packages for a comprehensive exterior refresh.
+                    At Aspect Window Cleaning, we specialise in professional pure-water solar washing using 100% deionised water and scratch-free, soft-bristle brushes — the exact manufacturer-approved methodology recommended by SunPower, LG, REC, and Jinko. Combine your solar clean with our <Link href="/services/gutter-cleaning" className="text-action-gold underline">gutter cleaning</Link> or <Link href="/services/residential-window-cleaning" className="text-action-gold underline">residential window cleaning</Link> packages for a comprehensive exterior refresh.
                 </p>
             </section>
 
