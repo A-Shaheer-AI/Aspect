@@ -35,7 +35,7 @@ export default function NotFound() {
                     </Link>
                     <a
                         href={`tel:${BUSINESS.phoneRaw}`}
-                        className="flex items-center gap-2 bg-green-500 text-white font-bold px-6 py-3 rounded-full hover:bg-green-600 transition-colors"
+                        className="flex items-center gap-2 bg-green-700 text-white font-bold px-6 py-3 rounded-full hover:bg-green-800 transition-colors"
                     >
                         <Phone className="w-5 h-5" />
                         Call Us
@@ -43,7 +43,7 @@ export default function NotFound() {
                 </div>
 
                 {/* Subtle branding */}
-                <p className="text-brand-water/40 text-sm mt-12">
+                <p className="text-brand-water/80 text-sm mt-12">
                     Aspect Window Cleaning - Perth&apos;s Window Cleaning Experts
                 </p>
             </div>

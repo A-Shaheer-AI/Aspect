@@ -74,7 +74,7 @@ const ContactPage = () => {
             Why Choose Aspect Window Cleaning in Perth
           </h2>
           <div className="w-10 h-1 bg-[#ffea68] mt-2 mb-5" />
-          <p className="text-gray-500 text-sm leading-relaxed mb-10">
+          <p className="text-brand-slate text-sm leading-relaxed mb-10">
             Get in touch with <strong>Aspect Window Cleaning Perth</strong> for fast, streak-free residential and commercial window cleaning. Our trained local team uses professional-grade pure water equipment to bring clarity and shine to every pane across Greater Perth.
           </p>
 
@@ -127,16 +127,16 @@ const ContactPage = () => {
                   {item.icon}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-semibold tracking-[2px] uppercase text-gray-400 mb-0.5 group-hover:text-[#000080] transition-colors">{item.label}</p>
+                  <p className="text-[10px] font-semibold tracking-[2px] uppercase text-brand-slate mb-0.5 group-hover:text-[#000080] transition-colors">{item.label}</p>
                   <p className="text-[#000080] font-semibold text-sm group-hover:text-action-gold transition-colors break-words">{item.value}</p>
-                  <p className="text-[11px] text-gray-400 group-hover:text-gray-600 transition-colors mt-0.5">{item.subtext}</p>
+                  <p className="text-[11px] text-brand-slate group-hover:text-brand-slate transition-colors mt-0.5">{item.subtext}</p>
                 </div>
               </a>
             ))}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-col gap-2.5 text-xs text-gray-500">
-            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Helpful Resources</h3>
+          <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-col gap-2.5 text-xs text-brand-slate">
+            <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Helpful Resources</h3>
             <p>
               Looking for upfront rates? Check our <Link href="/pricing" className="text-brand-navy font-semibold hover:underline">Pricing & Packages</Link> or calculate your quote online.
             </p>
@@ -154,7 +154,7 @@ const ContactPage = () => {
         <div>
           <div className="bg-white rounded-xl shadow-md border-t-4 border-[#000080] p-6 sm:p-8 md:p-10">
             <h2 className="text-[#000080] text-2xl font-black uppercase mb-1">Request a Quote</h2>
-            <p className="text-gray-400 text-sm mb-7">Fill in your details and we'll be in touch shortly.</p>
+            <p className="text-brand-slate text-sm mb-7">Fill in your details and we'll be in touch shortly.</p>
 
             <div className="flex flex-col gap-5">
               {[
@@ -208,7 +208,7 @@ const ContactPage = () => {
               </p>
             )}
 
-            <p className="mt-4 text-center text-xs text-gray-400 leading-relaxed">
+            <p className="mt-4 text-center text-xs text-brand-slate leading-relaxed">
               Your details are kept private and used only to respond to your enquiry.
             </p>
           </div>

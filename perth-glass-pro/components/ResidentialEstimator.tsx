@@ -295,7 +295,7 @@ export default function ResidentialEstimator() {
     };
 
     return (
-        <div className="w-full min-h-[60vh] bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl overflow-hidden border border-white/20 mt-8 md:mt-12">
+        <div className="text-brand-navy w-full min-h-[60vh] bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl overflow-hidden border border-white/20 mt-8 md:mt-12">
             {/* Header with Back Button - z-50 for clickability */}
             <div className="bg-brand-navy p-4 flex items-center justify-between text-white relative z-50">
                 {step > 1 ? (
@@ -308,7 +308,7 @@ export default function ResidentialEstimator() {
                 ) : (
                     <span className="text-white/80 text-sm font-medium">Get your instant estimate</span>
                 )}
-                <span className="text-white/40 text-xs">Aspect Window Cleaning</span>
+                <span className="text-white/80 text-xs">Aspect Window Cleaning</span>
             </div>
 
             <div className="p-6 sm:p-8 md:p-10 flex flex-col relative">
@@ -551,7 +551,7 @@ export default function ResidentialEstimator() {
                                     Glass & Sills Only. Basic external wash.
                                 </p>
                                 {isUrgent && (
-                                    <div className="mt-2 text-xs text-orange-600 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded">
+                                    <div className="mt-2 text-xs text-orange-800 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded">
                                         <AlertCircle className="w-3 h-3" />
                                         Includes Priority Fee
                                     </div>
@@ -580,7 +580,7 @@ export default function ResidentialEstimator() {
                                 </div>
                                 <p className="text-sm text-brand-slate">Glass, Frames, Flyscreens & Sills. Most Popular.</p>
                                 {isUrgent && (
-                                    <div className="mt-2 text-xs text-orange-600 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded">
+                                    <div className="mt-2 text-xs text-orange-800 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded">
                                         <AlertCircle className="w-3 h-3" /> Includes Priority Fee
                                     </div>
                                 )}
@@ -608,7 +608,7 @@ export default function ResidentialEstimator() {
                                 </div>
                                 <p className="text-sm text-brand-slate relative z-10">Deep Track Clean + Paint/Residue Removal.</p>
                                 {isUrgent && (
-                                    <div className="mt-2 text-xs text-orange-600 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded relative z-10">
+                                    <div className="mt-2 text-xs text-orange-800 font-medium flex items-center gap-1 bg-orange-50 w-fit px-2 py-1 rounded relative z-10">
                                         <AlertCircle className="w-3 h-3" /> Includes Priority Fee
                                     </div>
                                 )}
@@ -634,7 +634,7 @@ export default function ResidentialEstimator() {
                                     ${calculateTotal(formData.selectedTier || "standard")}
                                     <span className="text-sm font-normal text-brand-slate ml-1">+ GST</span>
                                 </p>
-                                {isUrgent && <p className="text-xs text-orange-600 mt-1 font-medium">*Includes $50 Priority Fee for same-week booking</p>}
+                                {isUrgent && <p className="text-xs text-orange-800 mt-1 font-medium">*Includes $50 Priority Fee for same-week booking</p>}
                             </div>
 
                             {/* Error Message */}
@@ -736,25 +736,25 @@ export default function ResidentialEstimator() {
                 /* Running Light Border for Tier 2 */
                 .running-light-border {
                     position: relative;
-                    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #d4af37, #f0d68c, #d4af37, #f0d68c) border-box;
+                    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #FFD700, #f0d68c, #FFD700, #f0d68c) border-box;
                     border: 3px solid transparent;
                     animation: borderRotate 3s linear infinite;
                 }
                 @keyframes borderRotate {
                     0% {
-                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(0deg, #d4af37, #f0d68c, #d4af37, #f0d68c) border-box;
+                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(0deg, #FFD700, #f0d68c, #FFD700, #f0d68c) border-box;
                     }
                     25% {
-                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #d4af37, #f0d68c, #d4af37, #f0d68c) border-box;
+                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #FFD700, #f0d68c, #FFD700, #f0d68c) border-box;
                     }
                     50% {
-                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #d4af37, #f0d68c, #d4af37, #f0d68c) border-box;
+                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(180deg, #FFD700, #f0d68c, #FFD700, #f0d68c) border-box;
                     }
                     75% {
-                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(270deg, #d4af37, #f0d68c, #d4af37, #f0d68c) border-box;
+                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(270deg, #FFD700, #f0d68c, #FFD700, #f0d68c) border-box;
                     }
                     100% {
-                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(360deg, #d4af37, #f0d68c, #d4af37, #f0d68c) border-box;
+                        background: linear-gradient(#fff, #fff) padding-box, linear-gradient(360deg, #FFD700, #f0d68c, #FFD700, #f0d68c) border-box;
                     }
                 }
 

@@ -52,7 +52,7 @@ export function FreeTrialForm() {
             <div className="text-center py-6">
                 <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto mb-4" />
                 <p className="font-bold text-brand-navy">Request Received!</p>
-                <p className="text-sm text-gray-500 mt-2">We&apos;ll text you shortly to arrange your free trial.</p>
+                <p className="text-sm text-brand-slate mt-2">We&apos;ll text you shortly to arrange your free trial.</p>
             </div>
         );
     }
@@ -84,7 +84,7 @@ export function FreeTrialForm() {
                 placeholder="Your Name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-gray-900 focus:border-brand-navy placeholder:text-brand-slate"
+                className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-slate-900 focus:border-brand-navy placeholder:text-brand-slate"
             />
             <label htmlFor="trial-phone" className="sr-only">Phone Number</label>
             <input
@@ -100,7 +100,7 @@ export function FreeTrialForm() {
                 onBlur={(e) => setFormData({ ...formData, phone: sanitizePhoneInput(e.target.value) })}
                 aria-invalid={!!formData.phone && !isValidPhoneInput(formData.phone)}
                 aria-describedby={!!formData.phone && !isValidPhoneInput(formData.phone) ? "trial-phone-error" : undefined}
-                className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-gray-900 focus:border-brand-navy placeholder:text-brand-slate"
+                className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-slate-900 focus:border-brand-navy placeholder:text-brand-slate"
             />
             {!!formData.phone && !isValidPhoneInput(formData.phone) && (
                 <p id="trial-phone-error" role="alert" className="text-xs font-medium text-red-600">
@@ -117,7 +117,7 @@ export function FreeTrialForm() {
                 placeholder="Full Property Address"
                 value={formData.address}
                 onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-gray-900 focus:border-brand-navy placeholder:text-brand-slate"
+                className="w-full rounded-xl px-4 py-3 text-base outline-none bg-white border border-gray-200 text-slate-900 focus:border-brand-navy placeholder:text-brand-slate"
             />
             <button
                 type="submit"

@@ -78,7 +78,7 @@ export default function HomeQuoteForm() {
                     <h3 className="text-2xl font-heading font-bold text-[#000080] mb-2">
                         Quote Request Sent!
                     </h3>
-                    <p className="text-slate-500 mb-6">
+                    <p className="text-brand-slate mb-6">
                         We&apos;ll get back to you within 60 minutes.
                     </p>
                     <button
@@ -145,7 +145,7 @@ export default function HomeQuoteForm() {
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="w-full md:w-auto h-full flex items-center justify-center gap-2 bg-[#FFE75B] text-[#000080] font-bold text-lg px-8 py-4 rounded-xl hover:bg-[#FFE75B]/90 transition-all shadow-md hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed"
+                            className="w-full md:w-auto h-full flex items-center justify-center gap-2 bg-[#FFD700] text-[#000080] font-bold text-lg px-8 py-4 rounded-xl hover:bg-[#FFD700]/90 transition-all shadow-md hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                             {isLoading ? (
                                 <>

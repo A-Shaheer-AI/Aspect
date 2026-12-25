@@ -59,7 +59,7 @@ export function InclusionCard({
                 className="md:hidden absolute inset-x-0 bottom-0 z-10 p-3.5 sm:p-4 flex flex-col justify-end"
             >
                 <div
-                    className="absolute inset-0 bg-gradient-to-t from-[#07077E] via-[#07077E]/85 via-50% to-transparent -z-10 pointer-events-none"
+                    className="absolute inset-0 bg-gradient-to-t from-[#000080] via-[#000080]/85 via-50% to-transparent -z-10 pointer-events-none"
                 />
                 <h3 className="font-bold text-base sm:text-lg text-white group-hover:text-action-gold transition-colors mb-1 leading-tight drop-shadow-sm">
                     {item.title}
@@ -75,7 +75,7 @@ export function InclusionCard({
                     <h3 className="font-bold text-lg text-brand-navy group-hover:text-action-gold transition-colors mb-1">
                         {item.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-gray-600 font-normal">
+                    <p className="text-sm leading-relaxed text-brand-slate font-normal">
                         {item.description}
                     </p>
                 </div>
@@ -144,7 +144,7 @@ export function InclusionDetailModal({
                         <h3 className="text-2xl sm:text-3xl font-heading font-bold text-brand-navy mb-2">
                             {item.title}
                         </h3>
-                        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p className="text-brand-slate text-sm sm:text-base leading-relaxed">
                             {item.description}
                         </p>
                     </div>

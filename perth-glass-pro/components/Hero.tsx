@@ -149,7 +149,7 @@ export default function HeroWithScroll() {
                   {[...items, ...items].filter(i => i.type === "image").filter((_, i) => i % 2 === 0).map((item, i) => (
                     <div
                       key={`mobile-col1-${i}`}
-                      className={`rounded-xl overflow-hidden shadow-lg shadow-[#FFE75B]/10 ${item.className}`}
+                      className={`rounded-xl overflow-hidden shadow-lg shadow-[#FFD700]/10 ${item.className}`}
                     >
                       <Image
                         src={item.src.includes("/upload/f_auto") ? item.src : item.src.replace("/upload/", "/upload/f_auto,q_auto,w_600/")}
@@ -169,7 +169,7 @@ export default function HeroWithScroll() {
                   {[...items, ...items].filter(i => i.type === "image").filter((_, i) => i % 2 === 1).map((item, i) => (
                     <div
                       key={`mobile-col2-${i}`}
-                      className={`rounded-xl overflow-hidden shadow-lg shadow-[#FFE75B]/10 ${item.className}`}
+                      className={`rounded-xl overflow-hidden shadow-lg shadow-[#FFD700]/10 ${item.className}`}
                     >
                       <Image
                         src={item.src.includes("/upload/f_auto") ? item.src : item.src.replace("/upload/", "/upload/f_auto,q_auto,w_600/")}
@@ -187,7 +187,7 @@ export default function HeroWithScroll() {
               </div>
             </div>
 
-            <p className="text-gray-200 text-center md:text-left text-base sm:text-lg mb-4 max-w-xl leading-relaxed mt-6 md:mt-0">
+            <p className="text-slate-200 text-center md:text-left text-base sm:text-lg mb-4 max-w-xl leading-relaxed mt-6 md:mt-0">
               Looking for professional <strong>window cleaning Perth</strong>? Aspect delivers Perth&apos;s premier <strong>window cleaning service</strong> with 100% streak-free pure water cleaning for residential homes, commercial offices, and multi-storey properties up to 4 storeys across Perth, WA.
             </p>
 
@@ -284,7 +284,7 @@ export default function HeroWithScroll() {
                   .map((item, i) => (
                     <div
                       key={`col1-${i}`}
-                      className={`rounded-2xl overflow-hidden border-4 border-[#FFE75B] shadow-lg ${item.className}`}
+                      className={`rounded-2xl overflow-hidden border-4 border-[#FFD700] shadow-lg ${item.className}`}
                     >
                       {item.type === "video" ? (
                         <video
@@ -316,7 +316,7 @@ export default function HeroWithScroll() {
                   .map((item, i) => (
                     <div
                       key={`col1-${i}`}
-                      className={`rounded-2xl overflow-hidden border-4 border-[#FFE75B] shadow-lg ${item.className}`}
+                      className={`rounded-2xl overflow-hidden border-4 border-[#FFD700] shadow-lg ${item.className}`}
                     >
                       {item.type === "video" ? (
                         <video

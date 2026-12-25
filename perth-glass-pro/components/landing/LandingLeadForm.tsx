@@ -40,7 +40,7 @@ export function LeadForm({
         return (
             <div className="flex flex-col items-center gap-3 py-6">
                 <CheckCircle2 className="w-10 h-10 text-green-400" />
-                <p className="font-bold text-center" style={{ color: dark ? "#fff" : "#07077E" }}>
+                <p className="font-bold text-center" style={{ color: dark ? "#fff" : "#000080" }}>
                     We&apos;ll text you shortly!
                 </p>
                 <p className="text-sm text-center" style={{ color: dark ? "rgba(255,255,255,0.7)" : "var(--brand-slate)" }}>
@@ -107,8 +107,8 @@ export function LeadForm({
                     className="flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer select-none transition-all"
                     style={{
                         background: dark ? "rgba(255,255,255,0.08)" : "#f8faff",
-                        borderColor: dark ? "rgba(255,229,77,0.3)" : "#e0e6f5",
-                        color: dark ? "#fff" : "#07077E",
+                        borderColor: dark ? "rgba(255,215,0,0.3)" : "#e0e6f5",
+                        color: dark ? "#fff" : "#000080",
                     }}
                 >
                     <input
@@ -130,9 +130,9 @@ export function LeadForm({
                 disabled={isSubmitting}
                 className="w-full rounded-xl py-3.5 text-sm font-bold mt-1 transition-all hover:-translate-y-0.5 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                 style={{
-                    background: "#FFE54D",
-                    color: "#07077E",
-                    boxShadow: "0 4px 20px rgba(255,229,77,0.4)",
+                    background: "#FFD700",
+                    color: "#000080",
+                    boxShadow: "0 4px 20px rgba(255,215,0,0.4)",
                 }}
             >
                 {isSubmitting ? "Sending..." : "Send Me a Quote ➔"}

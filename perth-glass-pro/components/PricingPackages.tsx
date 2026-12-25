@@ -37,8 +37,8 @@ export default function PricingPackages() {
                                 isPopular
                                     ? "bg-brand-navy text-white shadow-2xl lg:-translate-y-4 border-2 border-action-gold/70"
                                     : isPremium
-                                    ? "bg-white text-gray-900 border-2 border-action-gold shadow-[0_0_25px_rgba(251,191,36,0.25)] hover:shadow-[0_0_40px_rgba(251,191,36,0.4)]"
-                                    : "bg-white text-gray-900 border border-slate-200 shadow-sm hover:shadow-xl"
+                                    ? "bg-white text-slate-900 border-2 border-action-gold shadow-[0_0_25px_rgba(251,191,36,0.25)] hover:shadow-[0_0_40px_rgba(251,191,36,0.4)]"
+                                    : "bg-white text-slate-900 border border-slate-200 shadow-sm hover:shadow-xl"
                             }`}
                         >
                             {/* Badges */}
@@ -69,7 +69,7 @@ export default function PricingPackages() {
                                     </span>
                                     <span
                                         className={`text-xs font-semibold ${
-                                            isPopular ? "text-slate-300" : "text-slate-500"
+                                            isPopular ? "text-slate-300" : "text-brand-slate"
                                         }`}
                                     >
                                         {pkg.badge}
@@ -84,7 +84,7 @@ export default function PricingPackages() {
                                 </h3>
                                 <p
                                     className={`text-sm leading-relaxed ${
-                                        isPopular ? "text-slate-200" : "text-slate-600"
+                                        isPopular ? "text-slate-200" : "text-brand-slate"
                                     }`}
                                 >
                                     {pkg.subtitle}
@@ -102,11 +102,11 @@ export default function PricingPackages() {
                                 }`}
                             >
                                 <div className="flex items-center justify-between text-sm font-semibold mb-1">
-                                    <span className={isPopular ? "text-slate-300" : "text-slate-500"}>Single Storey:</span>
+                                    <span className={isPopular ? "text-slate-300" : "text-brand-slate"}>Single Storey:</span>
                                     <span className="text-base font-bold text-action-gold">{pkg.priceSingle}</span>
                                 </div>
                                 <div className="flex items-center justify-between text-sm font-semibold">
-                                    <span className={isPopular ? "text-slate-300" : "text-slate-500"}>Double Storey:</span>
+                                    <span className={isPopular ? "text-slate-300" : "text-brand-slate"}>Double Storey:</span>
                                     <span className="text-base font-bold text-action-gold">{pkg.priceDouble}</span>
                                 </div>
                             </div>
@@ -146,7 +146,7 @@ export default function PricingPackages() {
                                             className={`text-xs font-bold uppercase tracking-wider mb-3 pt-4 border-t ${
                                                 isPopular
                                                     ? "border-white/10 text-slate-400"
-                                                    : "border-slate-200 text-slate-500"
+                                                    : "border-slate-200 text-brand-slate"
                                             }`}
                                         >
                                             Not Included (Requires Higher Tier):
@@ -156,14 +156,14 @@ export default function PricingPackages() {
                                                 <li
                                                     key={i}
                                                     className={`flex items-start gap-3 text-xs sm:text-sm leading-snug ${
-                                                        isPopular ? "text-slate-400" : "text-slate-500"
+                                                        isPopular ? "text-slate-400" : "text-brand-slate"
                                                     }`}
                                                 >
                                                     <div
                                                         className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
                                                             isPopular
                                                                 ? "bg-rose-500/20 text-rose-300"
-                                                                : "bg-rose-50 text-rose-500"
+                                                                : "bg-rose-50 text-rose-700"
                                                         }`}
                                                     >
                                                         <X className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -204,7 +204,7 @@ export default function PricingPackages() {
                     <h3 className="text-2xl sm:text-3xl font-heading font-bold text-brand-navy mb-2">
                         Package Inclusions Comparison Matrix
                     </h3>
-                    <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+                    <p className="text-brand-slate text-sm sm:text-base max-w-3xl leading-relaxed">
                         See exactly how each tier differs. Essential and Standard operate on our <strong>Basic Wash</strong> protocol for routine dirt, while Supreme delivers <strong>Full Restorative Detailing</strong> for hard water bore stains, paint, and caked grime.
                     </p>
                 </div>
@@ -220,7 +220,7 @@ export default function PricingPackages() {
                             className={`flex-1 py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                                 mobileViewMode === "package"
                                     ? "bg-white shadow-sm text-brand-navy"
-                                    : "text-slate-600 hover:text-brand-navy"
+                                    : "text-brand-slate hover:text-brand-navy"
                             }`}
                         >
                             <Layers className="w-3.5 h-3.5 text-action-gold" />
@@ -231,7 +231,7 @@ export default function PricingPackages() {
                             className={`flex-1 py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                                 mobileViewMode === "compare"
                                     ? "bg-white shadow-sm text-brand-navy"
-                                    : "text-slate-600 hover:text-brand-navy"
+                                    : "text-brand-slate hover:text-brand-navy"
                             }`}
                         >
                             <SlidersHorizontal className="w-3.5 h-3.5 text-action-gold" />
@@ -268,7 +268,7 @@ export default function PricingPackages() {
                                                 className={`text-[11px] font-semibold block mt-0.5 ${
                                                     isActive
                                                         ? "text-action-gold"
-                                                        : "text-slate-500"
+                                                        : "text-brand-slate"
                                                 }`}
                                             >
                                                 {pkg.priceSingle}
@@ -302,7 +302,7 @@ export default function PricingPackages() {
                                     </span>
                                     <span
                                         className={`text-xs font-semibold ${
-                                            mobileActiveTier === "standard" ? "text-slate-300" : "text-slate-500"
+                                            mobileActiveTier === "standard" ? "text-slate-300" : "text-brand-slate"
                                         }`}
                                     >
                                         {activePackageData.badge}
@@ -317,7 +317,7 @@ export default function PricingPackages() {
                                 </h4>
                                 <p
                                     className={`text-xs leading-relaxed mb-3 ${
-                                        mobileActiveTier === "standard" ? "text-slate-200" : "text-slate-600"
+                                        mobileActiveTier === "standard" ? "text-slate-200" : "text-brand-slate"
                                     }`}
                                 >
                                     {activePackageData.subtitle}
@@ -338,7 +338,7 @@ export default function PricingPackages() {
                                         <div
                                             key={idx}
                                             className={`p-3.5 flex items-start gap-3 ${
-                                                !isIncluded ? "bg-slate-50/50 opacity-75" : "bg-white"
+                                                !isIncluded ? "bg-slate-50/50" : "bg-white"
                                             }`}
                                         >
                                             <div className="mt-0.5 shrink-0">
@@ -362,7 +362,7 @@ export default function PricingPackages() {
                                                 <div className="flex items-center justify-between gap-2">
                                                     <span
                                                         className={`text-xs font-bold ${
-                                                            isIncluded ? "text-brand-navy" : "text-slate-500 line-through"
+                                                            isIncluded ? "text-brand-navy" : "text-brand-slate line-through"
                                                         }`}
                                                     >
                                                         {row.feature}
@@ -373,7 +373,7 @@ export default function PricingPackages() {
                                                                 ? "bg-slate-100 text-slate-700"
                                                                 : value
                                                                 ? "bg-emerald-50 text-emerald-700"
-                                                                : "bg-rose-50 text-rose-600"
+                                                                : "bg-rose-50 text-rose-700"
                                                         }`}
                                                     >
                                                         {typeof value !== "boolean"
@@ -383,7 +383,7 @@ export default function PricingPackages() {
                                                             : "Not included"}
                                                     </span>
                                                 </div>
-                                                <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                                                <p className="text-[11px] text-brand-slate mt-0.5 leading-snug">
                                                     {row.description}
                                                 </p>
                                             </div>
@@ -413,7 +413,7 @@ export default function PricingPackages() {
                     {/* Mode 2: Side-by-Side Comparison Cards (All 3 Tiers Side by Side per Feature) */}
                     {mobileViewMode === "compare" && (
                         <div className="space-y-3">
-                            <div className="text-xs text-slate-500 text-center mb-2">
+                            <div className="text-xs text-brand-slate text-center mb-2">
                                 Comparing all 3 packages side-by-side for each service feature:
                             </div>
 
@@ -429,7 +429,7 @@ export default function PricingPackages() {
                                         <h5 className="text-sm font-bold text-brand-navy leading-snug">
                                             {row.feature}
                                         </h5>
-                                        <p className="text-[11px] text-slate-500 mt-0.5 leading-tight">
+                                        <p className="text-[11px] text-brand-slate mt-0.5 leading-tight">
                                             {row.description}
                                         </p>
                                     </div>
@@ -442,17 +442,17 @@ export default function PricingPackages() {
                                                 row.essential === true
                                                     ? "bg-emerald-50/80 border-emerald-200 text-emerald-800"
                                                     : row.essential === false
-                                                    ? "bg-slate-50 border-slate-200 text-slate-400"
+                                                    ? "bg-slate-50 border-slate-200 text-brand-slate"
                                                     : "bg-slate-100 border-slate-200 text-slate-800"
                                             }`}
                                         >
-                                            <span className="text-[10px] font-semibold text-slate-500 block">Essential</span>
+                                            <span className="text-[10px] font-semibold text-brand-slate block">Essential</span>
                                             <div className="mt-1 flex items-center justify-center">
                                                 {typeof row.essential === "boolean" ? (
                                                     row.essential ? (
                                                         <Check className="w-4 h-4 text-emerald-600 stroke-[2.5]" />
                                                     ) : (
-                                                        <X className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                                        <X className="w-4 h-4 text-brand-slate stroke-[2.5]" />
                                                     )
                                                 ) : (
                                                     <span className="text-[10px] font-bold">{row.essential}</span>
@@ -466,7 +466,7 @@ export default function PricingPackages() {
                                                 row.standard === true
                                                     ? "bg-amber-50/70 border-action-gold ring-action-gold/40 text-amber-950"
                                                     : row.standard === false
-                                                    ? "bg-slate-50 border-slate-200 ring-transparent text-slate-400"
+                                                    ? "bg-slate-50 border-slate-200 ring-transparent text-brand-slate"
                                                     : "bg-brand-navy text-action-gold border-brand-navy ring-transparent"
                                             }`}
                                         >
@@ -478,7 +478,7 @@ export default function PricingPackages() {
                                                     row.standard ? (
                                                         <Check className="w-4 h-4 text-emerald-700 stroke-[2.5]" />
                                                     ) : (
-                                                        <X className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                                        <X className="w-4 h-4 text-brand-slate stroke-[2.5]" />
                                                     )
                                                 ) : (
                                                     <span className="text-[10px] font-bold">{row.standard}</span>
@@ -492,17 +492,17 @@ export default function PricingPackages() {
                                                 row.supreme === true
                                                     ? "bg-emerald-50/80 border-emerald-200 text-emerald-800"
                                                     : row.supreme === false
-                                                    ? "bg-slate-50 border-slate-200 text-slate-400"
+                                                    ? "bg-slate-50 border-slate-200 text-brand-slate"
                                                     : "bg-amber-100 border-amber-300 text-amber-900"
                                             }`}
                                         >
-                                            <span className="text-[10px] font-semibold text-slate-500 block">Supreme 💎</span>
+                                            <span className="text-[10px] font-semibold text-brand-slate block">Supreme 💎</span>
                                             <div className="mt-1 flex items-center justify-center">
                                                 {typeof row.supreme === "boolean" ? (
                                                     row.supreme ? (
                                                         <Check className="w-4 h-4 text-emerald-600 stroke-[2.5]" />
                                                     ) : (
-                                                        <X className="w-4 h-4 text-slate-400 stroke-[2.5]" />
+                                                        <X className="w-4 h-4 text-brand-slate stroke-[2.5]" />
                                                     )
                                                 ) : (
                                                     <span className="text-[10px] font-bold">{row.supreme}</span>
@@ -539,7 +539,7 @@ export default function PricingPackages() {
                                 >
                                     <td className="p-4 sm:p-5">
                                         <div className="font-bold text-brand-navy">{row.feature}</div>
-                                        <div className="text-slate-500 text-[11px] sm:text-xs mt-0.5">{row.description}</div>
+                                        <div className="text-brand-slate text-[11px] sm:text-xs mt-0.5">{row.description}</div>
                                     </td>
 
                                     {/* Essential */}
@@ -550,7 +550,7 @@ export default function PricingPackages() {
                                                     <Check className="w-4 h-4 stroke-[2.5]" />
                                                 </div>
                                             ) : (
-                                                <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-50 text-rose-500">
+                                                <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-50 text-rose-700">
                                                     <X className="w-4 h-4 stroke-[2.5]" />
                                                 </div>
                                             )
@@ -569,7 +569,7 @@ export default function PricingPackages() {
                                                     <Check className="w-4 h-4 stroke-[2.5]" />
                                                 </div>
                                             ) : (
-                                                <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-50 text-rose-500">
+                                                <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-50 text-rose-700">
                                                     <X className="w-4 h-4 stroke-[2.5]" />
                                                 </div>
                                             )
@@ -588,7 +588,7 @@ export default function PricingPackages() {
                                                     <Check className="w-4 h-4 stroke-[2.5]" />
                                                 </div>
                                             ) : (
-                                                <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-50 text-rose-500">
+                                                <div className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-50 text-rose-700">
                                                     <X className="w-4 h-4 stroke-[2.5]" />
                                                 </div>
                                             )

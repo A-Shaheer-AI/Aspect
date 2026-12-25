@@ -52,7 +52,7 @@ export default function ServicesClient({ SERVICES, suburbName }: ServicesClientP
                                         {service.title} in {suburbName}
                                     </h3>
 
-                                    <p className="text-gray-600 mb-4">
+                                    <p className="text-brand-slate mb-4">
                                         {service.description}
                                     </p>
 

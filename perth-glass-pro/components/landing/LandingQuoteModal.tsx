@@ -32,14 +32,14 @@ export function QuoteModal({
 }: QuoteModalProps) {
     if (!open) return null;
 
-    const NAVY = "#07077E";
-    const YELLOW = "#FFE54D";
+    const NAVY = "#000080";
+    const YELLOW = "#FFD700";
 
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center px-4"
             style={{
-                backgroundColor: "rgba(7,7,126,0.88)",
+                backgroundColor: "rgba(0,0,128,0.88)",
                 backdropFilter: "blur(8px)",
                 WebkitBackdropFilter: "blur(8px)",
             }}
@@ -51,7 +51,7 @@ export function QuoteModal({
                 className="relative w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden"
                 style={{
                     background: NAVY,
-                    border: "1px solid rgba(255,229,77,0.2)",
+                    border: "1px solid rgba(255,215,0,0.2)",
                     animation: "modalPop 0.3s cubic-bezier(0.34,1.56,0.64,1) both",
                 }}
             >
@@ -60,7 +60,7 @@ export function QuoteModal({
                     <div
                         className="relative flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold"
                         style={{
-                            background: "linear-gradient(90deg, #FFE54D 0%, #FFD93B 100%)",
+                            background: "linear-gradient(90deg, #FFD700 0%, #FFD93B 100%)",
                             color: NAVY,
                         }}
                     >
@@ -83,7 +83,7 @@ export function QuoteModal({
                         <span
                             className="rounded-md px-2 py-0.5 text-xs font-black tracking-wider"
                             style={{
-                                background: "rgba(7,7,126,0.15)",
+                                background: "rgba(0,0,128,0.15)",
                                 letterSpacing: "0.12em",
                             }}
                         >
@@ -104,7 +104,7 @@ export function QuoteModal({
 
                     <div
                         className="inline-block text-xs font-bold uppercase tracking-widest rounded-full px-3 py-1 mb-4"
-                        style={{ background: "rgba(255,229,77,0.12)", color: YELLOW }}
+                        style={{ background: "rgba(255,215,0,0.12)", color: YELLOW }}
                     >
                         Free Quote - No Obligation
                     </div>

@@ -81,7 +81,7 @@ export default function GoogleReviews({ reviews }: Props) {
                                 <h4 className="font-semibold text-brand-navy">
                                     {review.name}
                                 </h4>
-                                <p className="text-sm text-gray-500">{review.reviews}</p>
+                                <p className="text-sm text-brand-slate">{review.reviews}</p>
                                 <p className="text-xs text-brand-slate">{review.date}</p>
                             </div>
                         </div>
@@ -97,7 +97,7 @@ export default function GoogleReviews({ reviews }: Props) {
                         </div>
 
                         {/* Content */}
-                        <p className="text-gray-700 text-sm leading-relaxed ">
+                        <p className="text-slate-700 text-sm leading-relaxed ">
                             {review.content}
                         </p>
 
@@ -148,7 +148,7 @@ export default function GoogleReviews({ reviews }: Props) {
 
                                 <div>
                                     <h4 className="font-semibold text-sm">{review.name}</h4>
-                                    <p className="text-xs text-gray-500">{review.date}</p>
+                                    <p className="text-xs text-brand-slate">{review.date}</p>
                                 </div>
                             </div>
 
@@ -163,7 +163,7 @@ export default function GoogleReviews({ reviews }: Props) {
                             </div>
 
                             {/* Content */}
-                            <p className="text-sm text-gray-700 ">
+                            <p className="text-sm text-slate-700 ">
                                 {review.content}
                             </p>
 

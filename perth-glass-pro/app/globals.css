@@ -20,6 +20,7 @@
   --brand-water: #add8e6;
   --brand-snow: #fffafa;
   --action-gold: #ffd700;
+  --gold-on-light: #976500;
 }
 
 /* Theme Variables for Tailwind 4 */
@@ -30,8 +31,57 @@
   --color-brand-snow: var(--brand-snow);
   --color-action-gold: var(--action-gold);
 
+  /* text-action-gold is bronze on light surfaces and bright gold on dark ones.
+     --gold-text is set by the surface rules below. Backgrounds and borders stay bright. */
+  --text-color-action-gold: var(--gold-text);
+
   --font-heading: var(--font-montserrat);
   --font-body: var(--font-inter);
+}
+
+/* Gold text by surface. Each surface sets the gold for the text inside it, so the nearest one wins:
+   #976500 is 5.0:1 on white, #ffd700 is 11.4:1 on navy. For a photo or an inline-style background,
+   add on-dark or on-light to the wrapper. */
+:root,
+.on-light,
+.bg-white,
+.bg-white\/95,
+.bg-white\/80,
+.bg-brand-snow,
+.bg-slate-50,
+.bg-slate-100,
+.bg-slate-200,
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200,
+.bg-amber-50 {
+  --gold-text: var(--gold-on-light);
+}
+
+.on-dark,
+.bg-brand-navy,
+.bg-brand-navy\/90,
+.bg-\[\#000080\],
+.bg-hero-gradient,
+.bg-hero-overlay,
+.from-brand-navy,
+.from-brand-navy\/90,
+.bg-pattern-cleaning,
+.from-\[\#000066\],
+.bg-slate-800,
+.bg-slate-800\/80,
+.bg-slate-800\/90,
+.bg-slate-900,
+.bg-slate-900\/80,
+.bg-slate-950,
+.bg-black,
+.bg-black\/50,
+.bg-black\/60,
+.bg-black\/70,
+.bg-black\/80,
+.bg-black\/85,
+.bg-black\/95 {
+  --gold-text: var(--action-gold);
 }
 
 /* Base Styles */

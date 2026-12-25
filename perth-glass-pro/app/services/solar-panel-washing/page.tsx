@@ -485,7 +485,7 @@ const SolarPanelCleaningPage = async () => {
 
                         {/* Optional subtle footer highlight */}
                         <div className="mt-10 pt-8 border-t border-amber-100 text-center">
-                            <p className="text-sm text-amber-600 font-medium flex items-center justify-center gap-2">
+                            <p className="text-sm text-amber-800 font-medium flex items-center justify-center gap-2">
                                 <Sun className="w-4 h-4 text-amber-500" />
                                 Clean panels = Maximum savings
                                 <Sun className="w-4 h-4 text-amber-500" />

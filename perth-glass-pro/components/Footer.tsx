@@ -53,11 +53,11 @@ export default async function Footer() {
                                 {BUSINESS.name}
                             </h3>
                         </div>
-                        <p className="text-gray-300 text-xs leading-relaxed">
+                        <p className="text-slate-300 text-xs leading-relaxed">
                             Perth&apos;s professional precision window cleaning specialists. Safe, streak-free residential &amp;
                             commercial cleaning across the entire metropolitan area.
                         </p>
-                        <div className="flex items-start gap-2 text-gray-300 text-xs mt-1">
+                        <div className="flex items-start gap-2 text-slate-300 text-xs mt-1">
                             <MapPin className="w-4 h-4 text-action-gold shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{gmbData.address}</span>
                         </div>
@@ -71,7 +71,7 @@ export default async function Footer() {
                                 <li key={service.name}>
                                     <Link
                                         href={service.href}
-                                        className="text-gray-300 hover:text-action-gold transition-colors text-xs sm:text-sm"
+                                        className="text-slate-300 hover:text-action-gold transition-colors text-xs sm:text-sm"
                                     >
                                         {service.name}
                                     </Link>
@@ -97,7 +97,7 @@ export default async function Footer() {
                                 <li key={link.name}>
                                     <Link
                                         href={link.href}
-                                        className="text-gray-300 hover:text-action-gold transition-colors text-xs sm:text-sm"
+                                        className="text-slate-300 hover:text-action-gold transition-colors text-xs sm:text-sm"
                                     >
                                         {link.name}
                                     </Link>
@@ -114,7 +114,7 @@ export default async function Footer() {
                                 <li key={area.name}>
                                     <Link
                                         href={area.href}
-                                        className="text-gray-300 hover:text-action-gold transition-colors text-xs sm:text-sm"
+                                        className="text-slate-300 hover:text-action-gold transition-colors text-xs sm:text-sm"
                                     >
                                         {area.name}
                                     </Link>
@@ -137,13 +137,13 @@ export default async function Footer() {
                         <h4 className="font-bold text-sm sm:text-base mb-3 sm:mb-4 text-white">Contact Us</h4>
                         <ul className="space-y-2.5 sm:space-y-3">
                             <li>
-                                <a href={`tel:${BUSINESS.phoneRaw}`} className="flex items-center gap-2.5 text-gray-300 hover:text-action-gold transition-colors text-xs sm:text-sm">
+                                <a href={`tel:${BUSINESS.phoneRaw}`} className="flex items-center gap-2.5 text-slate-300 hover:text-action-gold transition-colors text-xs sm:text-sm">
                                     <Phone className="w-4 h-4 text-action-gold shrink-0" aria-hidden="true" />
                                     <span>{BUSINESS.phone}</span>
                                 </a>
                             </li>
                             <li>
-                                <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-2.5 text-gray-300 hover:text-action-gold transition-colors text-xs sm:text-sm">
+                                <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-2.5 text-slate-300 hover:text-action-gold transition-colors text-xs sm:text-sm">
                                     <Mail className="w-4 h-4 text-action-gold shrink-0" aria-hidden="true" />
                                     <span className="min-w-0 break-all">{BUSINESS.email}</span>
                                 </a>
@@ -183,10 +183,10 @@ export default async function Footer() {
 
                 {/* Bottom Bar */}
                 <div className="border-t border-white/10 mt-8 sm:mt-12 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
-                    <p className="text-xs text-gray-300">
+                    <p className="text-xs text-slate-300">
                         © {currentYear} Aspect Window Cleaning. All rights reserved.
                     </p>
-                    <div className="flex gap-4 sm:gap-6 text-xs text-gray-300">
+                    <div className="flex gap-4 sm:gap-6 text-xs text-slate-300">
                         <Link href="/privacy" className="hover:text-action-gold transition-colors">
                             Privacy Policy
                         </Link>

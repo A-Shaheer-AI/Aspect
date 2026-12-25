@@ -42,7 +42,7 @@ const summerOffers: OfferCard[] = [
     badge: "MOST POPULAR RECURRING",
     title: "The Summer Biannual Agreement",
     tag: "15% OFF + HALF-PRICE TRACKS ON RETURN",
-    tagColor: "bg-amber-500/10 text-amber-600 border-amber-300",
+    tagColor: "bg-amber-500/10 text-amber-800 border-amber-300",
     discountText: "Flat 15% Off Total Clean + Half-Price Deep Track Clean on Follow-Up",
     requirement: "Book a flexible recurring clean every 6 months ($500+ min spend)",
     description: "Lock in streak-free clarity year-round. Get 15% off your initial complete clean—covering all glass, frames, tracks, sills, and flyscreens. Maintain your 6-month follow-up visit to keep the 15% discount PLUS get a deep clean of your window and sliding door tracks at half price.",
@@ -78,7 +78,7 @@ const summerOffers: OfferCard[] = [
     badge: "BATHROOM RESTORATION",
     title: "The Luxury Interior Detailing Bonus",
     tag: "FREE 2x SHOWER SCREENS",
-    tagColor: "bg-emerald-500/10 text-emerald-600 border-emerald-300",
+    tagColor: "bg-emerald-500/10 text-emerald-800 border-emerald-300",
     discountText: "Free Shower Screen Detailing (Up to 2 Screens)",
     requirement: "Book a Supreme Detailed Home Clean ($500+ min spend)",
     description: "Perth tap and bore water contains heavy dissolved calcium that turns glass shower screens into milky white eyesores. We detail and descale up to 2 shower screens completely free.",
@@ -112,7 +112,7 @@ const summerOffers: OfferCard[] = [
     badge: "SUMMER ENTERTAINER",
     title: "The Perth Summer Alfresco & Pool Entertainer",
     tag: "50% OFF POOL FENCE",
-    tagColor: "bg-cyan-500/10 text-cyan-600 border-cyan-300",
+    tagColor: "bg-cyan-500/10 text-cyan-800 border-cyan-300",
     discountText: "50% Off Pool Fencing + Free Stacker Track Detailing",
     requirement: "Book a Full Residential Clean (Inside & Out, $500+ min spend)",
     description: "Get your outdoor entertainment areas market-ready and holiday-proof. Clean your glass pool fencing at half price and receive complimentary HEPA track extraction for alfresco stacking doors.",
@@ -129,7 +129,7 @@ const summerOffers: OfferCard[] = [
     badge: "HIGH-EFFICIENCY BUNDLE",
     title: "The Summer Solar & Glass Power Combo",
     tag: "20% OFF COMPLETE SOLAR",
-    tagColor: "bg-orange-500/10 text-orange-600 border-orange-300",
+    tagColor: "bg-orange-500/10 text-orange-800 border-orange-300",
     discountText: "Save 20% on Solar Panel Washing on the Same Visit",
     requirement: "Bundle Window Cleaning + Rooftop Solar on Same Visit ($500+ min spend)",
     description: "Combine your whole-home window clean with complete rooftop solar washing. Our crew is already on site with 0ppm pure water equipment, passing substantial labor savings directly to you.",
@@ -169,7 +169,7 @@ export default function SummerPromotions() {
         
         {/* Promotion Header Banner */}
         <div className="text-center max-w-4xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-300 text-amber-700 text-xs sm:text-sm font-bold tracking-wider uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-300 text-amber-800 text-xs sm:text-sm font-bold tracking-wider uppercase mb-4">
             <Sun className="w-4 h-4 text-amber-500 animate-spin-slow" />
             Perth Summer Promotional Specials 2026 / 2027
           </div>
@@ -178,7 +178,7 @@ export default function SummerPromotions() {
             High-Value Summer Packages &amp; Seasonal Incentives
           </h2>
           
-          <p className="text-slate-600 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-6">
+          <p className="text-brand-slate text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-6">
             Lock in guaranteed streak-free clarity across your home, pool fencing, and rooftop solar before the December rush. Backed by our complimentary re-clean guarantee (touch-ups scheduled on our next run in your area) and zero callout fees across all 370+ Perth suburbs.
           </p>
 
@@ -245,22 +245,22 @@ export default function SummerPromotions() {
                   <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${offer.tagColor}`}>
                     {offer.tag}
                   </span>
-                  <span className="text-xs text-slate-400 font-semibold">{offer.badge}</span>
+                  <span className="text-xs text-brand-slate font-semibold">{offer.badge}</span>
                 </div>
 
                 <h3 className="text-xl font-heading font-bold text-brand-navy mb-2 leading-snug">
                   {offer.title}
                 </h3>
 
-                <div className="text-amber-600 font-bold text-sm mb-3">
+                <div className="text-amber-800 font-bold text-sm mb-3">
                   {offer.discountText}
                 </div>
 
-                <p className="text-xs text-slate-500 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                <p className="text-xs text-brand-slate mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                   <strong>Requirement:</strong> {offer.requirement}
                 </p>
 
-                <p className="text-slate-600 text-sm leading-relaxed mb-5">
+                <p className="text-brand-slate text-sm leading-relaxed mb-5">
                   {offer.description}
                 </p>
 
@@ -303,7 +303,7 @@ export default function SummerPromotions() {
           </button>
 
           {showTerms && (
-            <div className="mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
+            <div className="mt-4 pt-4 border-t border-slate-200 text-xs sm:text-sm text-brand-slate space-y-2 leading-relaxed">
               <p><strong>1. Minimum Spend:</strong> All promotional offers require a minimum job value of $500 (before discounts).</p>
               <p><strong>2. Complimentary Re-Clean Guarantee:</strong> If any pane cleaned under our service does not meet our spotless standard, simply notify our team. Our crew will return to provide a complimentary touch-up on unsatisfactory panes as soon as possible, whenever our team is next scheduled in your area.</p>
               <p><strong>3. Biannual Agreement &amp; 15% Discount:</strong> The 15% discount applies to your initial complete window clean (covering glass, tracks, frames, flyscreens, and sills at base price). Maintain your 6-month maintenance schedule to lock in the 15% discount PLUS receive a half-price deep track clean on your 6-month follow-up clean. If you choose not to proceed with recurring visits after the initial clean, you retain your initial 15% discount with zero cancellation fees.</p>
@@ -324,7 +324,7 @@ export default function SummerPromotions() {
           <h3 className="text-xl sm:text-2xl font-heading font-bold text-brand-navy mb-4">
             Aspect Window Cleaning Perth: Summer Guarantee &amp; Promotional Schedule
           </h3>
-          <p className="text-slate-600 text-sm leading-relaxed mb-6">
+          <p className="text-brand-slate text-sm leading-relaxed mb-6">
             Aspect Window Cleaning is a verified, fully insured ($20,000,000 public liability) exterior glazing and maintenance specialist servicing 370+ suburbs across Greater Perth, Western Australia. For the 2026/2027 season, Aspect provides seven verified promotional guarantees on bookings of $500 or greater:
           </p>
 
@@ -385,7 +385,7 @@ export default function SummerPromotions() {
             </table>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600">
+          <div className="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-brand-slate">
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
               <strong className="text-brand-navy block mb-1">Corporate Entity &amp; Licensing Profile:</strong>
               Aspect Window Cleaning operates with full Western Australia WorkSafe compliance, verified national police clearances for all field technicians, and active registrations across Master Builders WA and HIA standards.

@@ -23,7 +23,7 @@ export default function ClientHomeContent() {
                             <h2 className="text-2xl lg:text-3xl xl:text-4xl font-heading font-bold text-[#000080] mb-3 leading-tight">
                                 Fast Quote: Perth Window Cleaning Service
                             </h2>
-                            <p className="text-gray-600 text-lg">
+                            <p className="text-brand-slate text-lg">
                                 Fill out the form and our team will get back to you with a competitive quote in no time.
                             </p>
                         </div>
@@ -54,7 +54,7 @@ export default function ClientHomeContent() {
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-brand-navy tracking-tight leading-tight mb-4">
                             Perth Window Cleaning Prices: Clear, Fixed Rates
                         </h2>
-                        <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <p className="text-brand-slate text-base sm:text-lg leading-relaxed">
                             No hidden fees, no surprise callout surcharges. Choose your package below or contact us for a free written quote.
                         </p>
                     </div>

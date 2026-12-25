@@ -533,7 +533,7 @@ function OpinlyPostView({ post }: { post: FullPost }) {
           <h3 className="text-lg font-heading font-bold text-brand-navy mb-2">
             Looking for Professional Window Cleaning in Perth?
           </h3>
-          <p className="text-slate-600 text-sm mb-5 leading-relaxed">
+          <p className="text-brand-slate text-sm mb-5 leading-relaxed">
             Whether you are preparing a property for sale, dealing with stubborn bore water mineral
             etching, or scheduling regular maintenance, our team delivers guaranteed streak-free
             results across all 370+ Perth suburbs.
@@ -725,7 +725,7 @@ function LocalPostView({ post }: { post: LocalBlogPost }) {
             )}
 
             {'note' in section && section.note && (
-              <p className="text-sm text-slate-500 italic mt-2">{section.note}</p>
+              <p className="text-sm text-brand-slate italic mt-2">{section.note}</p>
             )}
           </div>
         ))}
@@ -743,7 +743,7 @@ function LocalPostView({ post }: { post: LocalBlogPost }) {
           <h3 className="text-lg font-heading font-bold text-brand-navy mb-2">
             Looking for Professional Window Cleaning in Perth?
           </h3>
-          <p className="text-slate-600 text-sm mb-5 leading-relaxed">
+          <p className="text-brand-slate text-sm mb-5 leading-relaxed">
             Whether you are preparing a property for sale, dealing with stubborn bore water mineral
             etching, or scheduling regular maintenance, our team delivers guaranteed streak-free
             results across all 370+ Perth suburbs.

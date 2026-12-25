@@ -94,7 +94,7 @@ export default function ServicesGrid() {
                     <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 mb-6 tracking-tight">
                         Perth <span className="text-[#000080]">Window Cleaning Services</span> &amp; Exterior Care
                     </h2>
-                    <p className="text-slate-600 text-lg max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-brand-slate text-lg max-w-2xl mx-auto leading-relaxed">
                         Looking for trusted <strong>window cleaners in Perth</strong>? Aspect provides premier <Link href="/services/residential-window-cleaning" className="text-action-gold hover:underline font-semibold">residential window cleaning</Link>, <Link href="/services/commercial-window-cleaning" className="text-action-gold hover:underline font-semibold">commercial window cleaning</Link>, and office janitorial care tailored to homes and businesses across <Link href="/locations" className="text-action-gold hover:underline font-semibold">Perth, WA</Link>. Read our <Link href="/blog" className="text-action-gold hover:underline font-semibold">cleaning guides</Link> or explore our services below.
                     </p>
                 </motion.div>
@@ -148,12 +148,12 @@ export default function ServicesGrid() {
                                         <h3 className="text-2xl font-bold text-white mb-2">
                                             {service.title}
                                         </h3>
-                                        <p className="text-white/80 text-sm leading-relaxed line-clamp-2">
+                                        <p className="text-white text-sm leading-relaxed line-clamp-2">
                                             {service.subtext}
                                         </p>
 
                                         {/* Arrow indicator */}
-                                        <div className="mt-4 flex items-center gap-2 text-white/60 group-hover:text-white transition-colors">
+                                        <div className="mt-4 flex items-center gap-2 text-white/90 group-hover:text-white transition-colors">
                                             <span className="text-sm font-medium">Learn more</span>
                                             <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                                         </div>
@@ -165,7 +165,7 @@ export default function ServicesGrid() {
                 </div>
 
                 {/* Mobile Carousel Swipe Indicator */}
-                <div className="flex md:hidden items-center justify-center gap-2 pb-6 text-xs text-slate-500 font-medium">
+                <div className="flex md:hidden items-center justify-center gap-2 pb-6 text-xs text-brand-slate font-medium">
                     <span>Swipe to explore all 6 services &rarr;</span>
                 </div>
 

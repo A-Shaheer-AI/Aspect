@@ -275,7 +275,7 @@ export default function PricingPage() {
                         <h2 className="text-3xl sm:text-4xl font-heading font-bold text-brand-navy mb-4">
                             Perth Window Cleaning Prices &amp; Service Cost Breakdown (2026 Guide)
                         </h2>
-                        <p className="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg">
+                        <p className="text-brand-slate max-w-2xl mx-auto text-base sm:text-lg">
                             Looking for a clear <strong>window cleaner price</strong> or calculating your residential or commercial <strong>window washing cost</strong>? Review our transparent, fixed-package <strong>window cleaning rates</strong> below. Essential and Standard deliver our streak-free <strong>Basic Wash</strong> for routine maintenance, while Supreme delivers <strong>Full Detailing</strong> for hard water, paint overspray, and mineral scale restoration.
                         </p>
                     </div>
@@ -303,30 +303,30 @@ export default function PricingPage() {
                     
                     <div className="grid md:grid-cols-3 gap-6 mb-8">
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                            <h4 className="text-xl font-bold text-gray-900 mb-1">Single Storey Home</h4>
-                            <p className="text-sm text-gray-500 mb-4">Includes wiping all frames, sills, and flyscreens</p>
+                            <h4 className="text-xl font-bold text-slate-900 mb-1">Single Storey Home</h4>
+                            <p className="text-sm text-brand-slate mb-4">Includes wiping all frames, sills, and flyscreens</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Essential (External only)</span><span className="font-bold text-brand-navy">From $159</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $279</span></li>
-                                <li className="flex justify-between pb-2"><span className="text-gray-600">Supreme (Full Detailing)</span><span className="font-bold text-brand-navy">From $479</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $159</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $279</span></li>
+                                <li className="flex justify-between pb-2"><span className="text-brand-slate">Supreme (Full Detailing)</span><span className="font-bold text-brand-navy">From $479</span></li>
                             </ul>
                         </div>
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                            <h4 className="text-xl font-bold text-gray-900 mb-1">Double Storey Home</h4>
-                            <p className="text-sm text-gray-500 mb-4">Includes wiping all frames, sills, and flyscreens</p>
+                            <h4 className="text-xl font-bold text-slate-900 mb-1">Double Storey Home</h4>
+                            <p className="text-sm text-brand-slate mb-4">Includes wiping all frames, sills, and flyscreens</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Essential (External only)</span><span className="font-bold text-brand-navy">From $279</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $499</span></li>
-                                <li className="flex justify-between pb-2"><span className="text-gray-600">Supreme (Full Detailing)</span><span className="font-bold text-brand-navy">From $859</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $279</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $499</span></li>
+                                <li className="flex justify-between pb-2"><span className="text-brand-slate">Supreme (Full Detailing)</span><span className="font-bold text-brand-navy">From $859</span></li>
                             </ul>
                         </div>
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                            <h4 className="text-xl font-bold text-gray-900 mb-1">Apartment</h4>
-                            <p className="text-sm text-gray-500 mb-4">Includes wiping all frames, sills, and flyscreens</p>
+                            <h4 className="text-xl font-bold text-slate-900 mb-1">Apartment</h4>
+                            <p className="text-sm text-brand-slate mb-4">Includes wiping all frames, sills, and flyscreens</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Essential (External only)</span><span className="font-bold text-brand-navy">From $169</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $309</span></li>
-                                <li className="flex justify-between pb-2"><span className="text-gray-600">Supreme (Full Detailing)</span><span className="font-bold text-brand-navy">From $539</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $169</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $309</span></li>
+                                <li className="flex justify-between pb-2"><span className="text-brand-slate">Supreme (Full Detailing)</span><span className="font-bold text-brand-navy">From $539</span></li>
                             </ul>
                         </div>
                     </div>
@@ -334,7 +334,7 @@ export default function PricingPage() {
                         <Info className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
                         <div>
                             <h4 className="font-bold text-brand-navy mb-1">Residential Add-Ons (From $40)</h4>
-                            <p className="text-sm text-gray-600 leading-relaxed">
+                            <p className="text-sm text-brand-slate leading-relaxed">
                                 We offer highly specialized deep cleaning add-ons that can be integrated into any package. These include sliding door track deep scrubbing, interior mirrors, glass pool fencing, balustrades, and skylights.
                             </p>
                         </div>
@@ -357,30 +357,30 @@ export default function PricingPage() {
                     
                     <div className="grid md:grid-cols-3 gap-6 mb-8">
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                            <h4 className="text-xl font-bold text-gray-900 mb-1">Shopfronts (Ground)</h4>
-                            <p className="text-sm text-gray-500 mb-4">Includes wiping all frames, sills, and glass</p>
+                            <h4 className="text-xl font-bold text-slate-900 mb-1">Shopfronts (Ground)</h4>
+                            <p className="text-sm text-brand-slate mb-4">Includes wiping all frames, sills, and glass</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Essential (External only)</span><span className="font-bold text-brand-navy">From $90</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $99</span></li>
-                                <li className="flex justify-between pb-2"><span className="text-gray-600">Supreme (Detailing)</span><span className="font-bold text-brand-navy">From $179</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $90</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $99</span></li>
+                                <li className="flex justify-between pb-2"><span className="text-brand-slate">Supreme (Detailing)</span><span className="font-bold text-brand-navy">From $179</span></li>
                             </ul>
                         </div>
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                            <h4 className="text-xl font-bold text-gray-900 mb-1">Offices & Buildings</h4>
-                            <p className="text-sm text-gray-500 mb-4">High-reach pure water pole up to 4 storeys</p>
+                            <h4 className="text-xl font-bold text-slate-900 mb-1">Offices & Buildings</h4>
+                            <p className="text-sm text-brand-slate mb-4">High-reach pure water pole up to 4 storeys</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Essential (External only)</span><span className="font-bold text-brand-navy">From $219</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $389</span></li>
-                                <li className="flex justify-between pb-2"><span className="text-gray-600">Supreme (Detailing)</span><span className="font-bold text-brand-navy">From $669</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $219</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $389</span></li>
+                                <li className="flex justify-between pb-2"><span className="text-brand-slate">Supreme (Detailing)</span><span className="font-bold text-brand-navy">From $669</span></li>
                             </ul>
                         </div>
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-                            <h4 className="text-xl font-bold text-gray-900 mb-1">Office Partitions</h4>
-                            <p className="text-sm text-gray-500 mb-4">Internal glass partitions & boardrooms</p>
+                            <h4 className="text-xl font-bold text-slate-900 mb-1">Office Partitions</h4>
+                            <p className="text-sm text-brand-slate mb-4">Internal glass partitions & boardrooms</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Essential (One side)</span><span className="font-bold text-brand-navy">From $79</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Standard (Both sides)</span><span className="font-bold text-brand-navy">From $139</span></li>
-                                <li className="flex justify-between pb-2"><span className="text-gray-600 text-sm">Supreme (Detailed)</span><span className="font-bold text-brand-navy">From $229</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Essential (One side)</span><span className="font-bold text-brand-navy">From $79</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Standard (Both sides)</span><span className="font-bold text-brand-navy">From $139</span></li>
+                                <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Supreme (Detailed)</span><span className="font-bold text-brand-navy">From $229</span></li>
                             </ul>
                         </div>
                     </div>
@@ -388,7 +388,7 @@ export default function PricingPage() {
                         <Info className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
                         <div>
                             <h4 className="font-bold text-brand-navy mb-1">Commercial Add-Ons & Janitorial Bundles (From $80)</h4>
-                            <p className="text-sm text-gray-600 leading-relaxed">
+                            <p className="text-sm text-brand-slate leading-relaxed">
                                 Bundle high-reach exterior glass with regular office janitorial cleaning, signage washing, architectural skylights, or high balustrades for substantial multi-service contract discounts.
                             </p>
                         </div>
@@ -410,14 +410,14 @@ export default function PricingPage() {
                                 <p className="text-xs text-brand-water mt-1">Boost energy output by up to 30%</p>
                             </div>
                             <div className="p-6">
-                                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+                                <p className="text-sm text-brand-slate mb-6 leading-relaxed">
                                     Maximize your energy output with professional solar panel washing. We use advanced pure water systems with soft brushes to deliver a 100% streak-free finish without scratching anti-reflective coatings. <Link href="/services/solar-panel-washing" className="text-blue-600 hover:underline font-semibold">Read more about solar panel cleaning</Link>
                                 </p>
                                 <ul className="space-y-3">
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Single Storey Home</span><span className="font-bold text-brand-navy">From $290</span></li>
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Double Storey Home</span><span className="font-bold text-brand-navy">From $380</span></li>
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Commercial Rooftops</span><span className="font-bold text-brand-navy">POA</span></li>
-                                    <li className="flex justify-between pb-2"><span className="text-gray-600 text-sm">Solar Farms</span><span className="font-bold text-brand-navy">From $1.80/panel</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Single Storey Home</span><span className="font-bold text-brand-navy">From $290</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Double Storey Home</span><span className="font-bold text-brand-navy">From $380</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Commercial Rooftops</span><span className="font-bold text-brand-navy">POA</span></li>
+                                    <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Solar Farms</span><span className="font-bold text-brand-navy">From $1.80/panel</span></li>
                                 </ul>
                             </div>
                         </div>
@@ -429,13 +429,13 @@ export default function PricingPage() {
                                 <p className="text-xs text-brand-water mt-1">Prevent roof leaks & downpipe blockages</p>
                             </div>
                             <div className="p-6">
-                                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+                                <p className="text-sm text-brand-slate mb-6 leading-relaxed">
                                     Protect your property from winter overflows and bushfire hazards. Our service includes manual removal of eucalyptus debris, full downpipe flushing, and complete ground cleanup. <Link href="/services/gutter-cleaning" className="text-blue-600 hover:underline font-semibold">Read more about gutter cleaning</Link>
                                 </p>
                                 <ul className="space-y-3">
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Single Storey Home</span><span className="font-bold text-brand-navy">From $290</span></li>
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Double Storey Home</span><span className="font-bold text-brand-navy">From $450</span></li>
-                                    <li className="flex justify-between pb-2"><span className="text-gray-600 text-sm">Commercial Buildings</span><span className="font-bold text-brand-navy">POA</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Single Storey Home</span><span className="font-bold text-brand-navy">From $290</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Double Storey Home</span><span className="font-bold text-brand-navy">From $450</span></li>
+                                    <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Commercial Buildings</span><span className="font-bold text-brand-navy">POA</span></li>
                                 </ul>
                             </div>
                         </div>
@@ -447,14 +447,14 @@ export default function PricingPage() {
                                 <p className="text-xs text-brand-water mt-1">Deep restoration for driveways, brick & render</p>
                             </div>
                             <div className="p-6">
-                                <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+                                <p className="text-sm text-brand-slate mb-6 leading-relaxed">
                                     Restore the pristine curb appeal of paved surfaces, driveways, and concrete areas. We utilize rotary flat-surface cleaners and eco-friendly solutions to strip away oil, mould, and grime. <Link href="/services/pressure-washing" className="text-blue-600 hover:underline font-semibold">Read more about pressure washing</Link>
                                 </p>
                                 <ul className="space-y-3">
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Floors (Driveways/Bricks)</span><span className="font-bold text-brand-navy">From $190</span></li>
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Walls (Concrete/Render)</span><span className="font-bold text-brand-navy">From $270</span></li>
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-gray-600 text-sm">Commercial Shopfronts</span><span className="font-bold text-brand-navy">From $290</span></li>
-                                    <li className="flex justify-between pb-2"><span className="text-gray-600 text-sm">Full Facility Washdown</span><span className="font-bold text-brand-navy">POA</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Floors (Driveways/Bricks)</span><span className="font-bold text-brand-navy">From $190</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Walls (Concrete/Render)</span><span className="font-bold text-brand-navy">From $270</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Commercial Shopfronts</span><span className="font-bold text-brand-navy">From $290</span></li>
+                                    <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Full Facility Washdown</span><span className="font-bold text-brand-navy">POA</span></li>
                                 </ul>
                             </div>
                         </div>
