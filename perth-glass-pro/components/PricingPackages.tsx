@@ -470,7 +470,7 @@ export default function PricingPackages() {
                                                     : "bg-brand-navy text-action-gold border-brand-navy ring-transparent"
                                             }`}
                                         >
-                                            <span className="text-[10px] font-bold text-brand-navy block">
+                                            <span className={`text-[10px] font-bold block ${typeof row.standard === "string" ? "text-white" : "text-brand-navy"}`}>
                                                 Standard ★
                                             </span>
                                             <div className="mt-1 flex items-center justify-center">

@@ -56,7 +56,7 @@ export function InclusionCard({
 
             {/* Mobile View: Text sits over the lower half of the image and smoothly rises as you scroll */}
             <div
-                className="md:hidden absolute inset-x-0 bottom-0 z-10 p-3.5 sm:p-4 flex flex-col justify-end"
+                className="on-dark md:hidden absolute inset-x-0 bottom-0 z-10 p-3.5 sm:p-4 flex flex-col justify-end"
             >
                 <div
                     className="absolute inset-0 bg-gradient-to-t from-[#000080] via-[#000080]/85 via-50% to-transparent -z-10 pointer-events-none"
