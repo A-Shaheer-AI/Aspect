@@ -82,7 +82,7 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
     return (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
             <div className="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-md w-full relative max-h-[92vh] overflow-y-auto my-auto">
-                <button onClick={() => { onClose(); setPkgSubmitted(false); }} className="absolute top-4 right-4 text-gray-400 hover:text-gray-900 cursor-pointer">
+                <button onClick={() => { onClose(); setPkgSubmitted(false); }} className="absolute top-4 right-4 text-brand-slate hover:text-slate-900 cursor-pointer">
                     <X className="w-6 h-6" />
                 </button>
                 
@@ -91,14 +91,14 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-500 mb-4">
                             <CheckCircle2 className="w-8 h-8" />
                         </div>
-                        <h3 className="text-2xl font-bold text-[#00173C] mb-2">Thank you!</h3>
-                        <p className="text-gray-600 mb-2">We will reach out soon to confirm your {packageName} package.</p>
-                        <p className="text-[#D4AF37] font-bold">We will get back to you within 60 mins.</p>
+                        <h3 className="text-2xl font-bold text-[#000080] mb-2">Thank you!</h3>
+                        <p className="text-brand-slate mb-2">We will reach out soon to confirm your {packageName} package.</p>
+                        <p className="text-action-gold font-bold">We will get back to you within 60 mins.</p>
                     </div>
                 ) : (
                     <>
-                        <h3 className="text-xl md:text-2xl font-bold text-[#00173C] mb-1">Book Your Package</h3>
-                        <p className="text-gray-500 text-xs sm:text-sm mb-4 leading-relaxed">
+                        <h3 className="text-xl md:text-2xl font-bold text-[#000080] mb-1">Book Your Package</h3>
+                        <p className="text-brand-slate text-xs sm:text-sm mb-4 leading-relaxed">
                             Confirm your property storey type below for exact starting rates.
                         </p>
 
@@ -107,14 +107,14 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                             <button
                                 type="button"
                                 onClick={() => setIsDoubleStorey(false)}
-                                className={"flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " + (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-gray-500 hover:text-gray-700")}
+                                className={"flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " + (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-brand-slate hover:text-slate-700")}
                             >
                                 Single Storey
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setIsDoubleStorey(true)}
-                                className={"flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " + (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-gray-500 hover:text-gray-700")}
+                                className={"flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " + (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-brand-slate hover:text-slate-700")}
                             >
                                 Double Storey
                             </button>
@@ -122,11 +122,11 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
 
                         <div className="p-3 bg-brand-navy/5 rounded-xl border border-brand-navy/10 mb-4 flex items-center justify-between">
                             <div>
-                                <span className="text-[11px] font-semibold text-gray-500 block uppercase tracking-wider">Package</span>
+                                <span className="text-[11px] font-semibold text-brand-slate block uppercase tracking-wider">Package</span>
                                 <span className="text-base font-bold text-brand-navy">{packageName}</span>
                             </div>
                             <div className="text-right">
-                                <span className="text-[11px] font-semibold text-gray-500 block uppercase tracking-wider">{activeStoreys}</span>
+                                <span className="text-[11px] font-semibold text-brand-slate block uppercase tracking-wider">{activeStoreys}</span>
                                 <span className="text-base font-black text-brand-navy">{activePrice}</span>
                             </div>
                         </div>
@@ -143,18 +143,18 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                                 className="absolute -left-[9999px] h-px w-px opacity-0"
                             />
                             <div>
-                                <label className="block text-xs font-bold text-[#00173C] uppercase tracking-wider mb-1">Name</label>
+                                <label className="block text-xs font-bold text-[#000080] uppercase tracking-wider mb-1">Name</label>
                                 <input
                                     type="text"
                                     required
                                     value={pkgForm.name}
                                     onChange={(e) => setPkgForm({...pkgForm, name: e.target.value})}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37] text-base transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FFD700] text-base transition-all"
                                     placeholder="Your Name"
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-[#00173C] uppercase tracking-wider mb-1">Phone Number</label>
+                                <label className="block text-xs font-bold text-[#000080] uppercase tracking-wider mb-1">Phone Number</label>
                                 <input
                                     name="phone"
                                     type="tel"
@@ -164,18 +164,18 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                                     value={pkgForm.phone}
                                     onChange={(e) => setPkgForm({...pkgForm, phone: e.target.value})}
                                     onBlur={(e) => setPkgForm({...pkgForm, phone: sanitizePhoneInput(e.target.value)})}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37] text-base transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FFD700] text-base transition-all"
                                     placeholder="0400 000 000"
                                 />
                             </div>
                             <div>
-                                <label className="block text-xs font-bold text-[#00173C] uppercase tracking-wider mb-1">Suburb</label>
+                                <label className="block text-xs font-bold text-[#000080] uppercase tracking-wider mb-1">Suburb</label>
                                 <input
                                     type="text"
                                     required
                                     value={pkgForm.suburb}
                                     onChange={(e) => setPkgForm({...pkgForm, suburb: e.target.value})}
-                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#D4AF37] text-base transition-all"
+                                    className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#FFD700] text-base transition-all"
                                     placeholder="Your Suburb"
                                 />
                             </div>
@@ -185,11 +185,11 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                                         type="checkbox"
                                         checked={includeTracks}
                                         onChange={(e) => setIncludeTracks(e.target.checked)}
-                                        className="mt-0.5 rounded text-[#00173C] focus:ring-[#D4AF37] w-4 h-4 cursor-pointer"
+                                        className="mt-0.5 rounded text-[#000080] focus:ring-[#FFD700] w-4 h-4 cursor-pointer"
                                     />
-                                    <div className="text-xs leading-tight text-[#00173C]">
+                                    <div className="text-xs leading-tight text-[#000080]">
                                         <span className="font-bold">Add Deep Track & Sliding Channel Scrubbing</span>
-                                        <span className="block text-[11px] text-gray-600 mt-0.5">
+                                        <span className="block text-[11px] text-brand-slate mt-0.5">
                                             (Optional Add-On: basic wipe included for maintained tracks. Check this if tracks have heavy insects, dirt or sand).
                                         </span>
                                     </div>
@@ -198,7 +198,7 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
                             <button
                                 type="submit"
                                 disabled={isPkgSubmitting}
-                                className="w-full py-4 bg-[#D4AF37] text-[#00173C] font-bold text-lg rounded-xl hover:bg-[#ffe54d] transition-colors disabled:opacity-70 mt-2 cursor-pointer"
+                                className="w-full py-4 bg-[#FFD700] text-[#000080] font-bold text-lg rounded-xl hover:bg-action-gold/90 transition-colors disabled:opacity-70 mt-2 cursor-pointer"
                             >
                                 {isPkgSubmitting ? "Submitting..." : "Lock In Package \u2192"}
                             </button>

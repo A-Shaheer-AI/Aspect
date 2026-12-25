@@ -73,8 +73,8 @@ const ContactPage = () => {
           <h2 className="text-[#000080] text-2xl font-black uppercase tracking-wider">
             Why Choose Aspect Window Cleaning in Perth
           </h2>
-          <div className="w-10 h-1 bg-[#ffea68] mt-2 mb-5" />
-          <p className="text-gray-500 text-sm leading-relaxed mb-10">
+          <div className="w-10 h-1 bg-[#FFD700] mt-2 mb-5" />
+          <p className="text-brand-slate text-sm leading-relaxed mb-10">
             Get in touch with <strong>Aspect Window Cleaning Perth</strong> for fast, streak-free residential and commercial window cleaning. Our trained local team uses professional-grade pure water equipment to bring clarity and shine to every pane across Greater Perth.
           </p>
 
@@ -87,7 +87,7 @@ const ContactPage = () => {
                 href: `tel:${BUSINESS.phoneRaw}`,
                 isExternal: false,
                 icon: (
-                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#ffea68]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#FFD700]" aria-hidden="true">
                     <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
                   </svg>
                 ),
@@ -99,7 +99,7 @@ const ContactPage = () => {
                 href: `mailto:${BUSINESS.email}`,
                 isExternal: false,
                 icon: (
-                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#ffea68]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#FFD700]" aria-hidden="true">
                     <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
                 ),
@@ -111,7 +111,7 @@ const ContactPage = () => {
                 href: BUSINESS.google,
                 isExternal: true,
                 icon: (
-                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#ffea68]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#FFD700]" aria-hidden="true">
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" />
                   </svg>
                 ),
@@ -127,16 +127,16 @@ const ContactPage = () => {
                   {item.icon}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-semibold tracking-[2px] uppercase text-gray-400 mb-0.5 group-hover:text-[#000080] transition-colors">{item.label}</p>
+                  <p className="text-[10px] font-semibold tracking-[2px] uppercase text-brand-slate mb-0.5 group-hover:text-[#000080] transition-colors">{item.label}</p>
                   <p className="text-[#000080] font-semibold text-sm group-hover:text-action-gold transition-colors break-words">{item.value}</p>
-                  <p className="text-[11px] text-gray-400 group-hover:text-gray-600 transition-colors mt-0.5">{item.subtext}</p>
+                  <p className="text-[11px] text-brand-slate group-hover:text-brand-slate transition-colors mt-0.5">{item.subtext}</p>
                 </div>
               </a>
             ))}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-col gap-2.5 text-xs text-gray-500">
-            <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Helpful Resources</h3>
+          <div className="mt-8 pt-6 border-t border-gray-200/80 flex flex-col gap-2.5 text-xs text-brand-slate">
+            <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Helpful Resources</h3>
             <p>
               Looking for upfront rates? Check our <Link href="/pricing" className="text-brand-navy font-semibold hover:underline">Pricing & Packages</Link> or calculate your quote online.
             </p>
@@ -154,7 +154,7 @@ const ContactPage = () => {
         <div>
           <div className="bg-white rounded-xl shadow-md border-t-4 border-[#000080] p-6 sm:p-8 md:p-10">
             <h2 className="text-[#000080] text-2xl font-black uppercase mb-1">Request a Quote</h2>
-            <p className="text-gray-400 text-sm mb-7">Fill in your details and we'll be in touch shortly.</p>
+            <p className="text-brand-slate text-sm mb-7">Fill in your details and we'll be in touch shortly.</p>
 
             <div className="flex flex-col gap-5">
               {[
@@ -193,7 +193,7 @@ const ContactPage = () => {
               className="w-full mt-6 py-4 bg-[#000080] hover:bg-[#0000a8] text-white font-black uppercase tracking-widest text-sm rounded-lg transition-all hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
             >
               {status === 'loading' ? 'Sending...' : (
-                <span>Send My Request <span className="text-[#ffea68]">→</span></span>
+                <span>Send My Request <span className="text-[#FFD700]">→</span></span>
               )}
             </button>
 
@@ -208,7 +208,7 @@ const ContactPage = () => {
               </p>
             )}
 
-            <p className="mt-4 text-center text-xs text-gray-400 leading-relaxed">
+            <p className="mt-4 text-center text-xs text-brand-slate leading-relaxed">
               Your details are kept private and used only to respond to your enquiry.
             </p>
           </div>

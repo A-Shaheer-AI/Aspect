@@ -617,9 +617,9 @@ export default async function ResidentialWindowCleaning() {
                                 <Star className="w-5 h-5" />
                                 <Star className="w-5 h-5" />
                             </div>
-                            <p className="text-gray-700 text-sm italic mb-4 flex-grow">&ldquo;The owner sent out some COMPLETELY INEXPERIENCED guy who SMASHED A WINDOW. He refused to do any more cleaning... they DO NOT HAVE INSURANCE.&rdquo;</p>
+                            <p className="text-slate-700 text-sm italic mb-4 flex-grow">&ldquo;The owner sent out some COMPLETELY INEXPERIENCED guy who SMASHED A WINDOW. He refused to do any more cleaning... they DO NOT HAVE INSURANCE.&rdquo;</p>
                             <div className="mt-auto pt-4 border-t border-gray-100">
-                                <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">- Verified review for a competitor</p>
+                                <p className="text-xs text-brand-slate font-bold uppercase tracking-wider">- Verified review for a competitor</p>
                             </div>
                         </div>
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100 flex flex-col h-full">
@@ -630,9 +630,9 @@ export default async function ResidentialWindowCleaning() {
                                 <Star className="w-5 h-5" />
                                 <Star className="w-5 h-5" />
                             </div>
-                            <p className="text-gray-700 text-sm italic mb-4 flex-grow">&ldquo;Very unhappy... Skirtings missed... Watermarks left on sliding doors... Lime scale left on shower door... Left a bottle of &apos;Coles brand&apos; bleach behind.&rdquo;</p>
+                            <p className="text-slate-700 text-sm italic mb-4 flex-grow">&ldquo;Very unhappy... Skirtings missed... Watermarks left on sliding doors... Lime scale left on shower door... Left a bottle of &apos;Coles brand&apos; bleach behind.&rdquo;</p>
                             <div className="mt-auto pt-4 border-t border-gray-100">
-                                <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">- Verified review for a competitor</p>
+                                <p className="text-xs text-brand-slate font-bold uppercase tracking-wider">- Verified review for a competitor</p>
                             </div>
                         </div>
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-red-100 flex flex-col h-full">
@@ -643,9 +643,9 @@ export default async function ResidentialWindowCleaning() {
                                 <Star className="w-5 h-5" />
                                 <Star className="w-5 h-5" />
                             </div>
-                            <p className="text-gray-700 text-sm italic mb-4 flex-grow">&ldquo;Yeh, nah. ONE BLOKE and a bucket or two is not ideal. Didn&apos;t clean tracks, didn&apos;t remove screens... what a waste of my money, expected a lot better.&rdquo;</p>
+                            <p className="text-slate-700 text-sm italic mb-4 flex-grow">&ldquo;Yeh, nah. ONE BLOKE and a bucket or two is not ideal. Didn&apos;t clean tracks, didn&apos;t remove screens... what a waste of my money, expected a lot better.&rdquo;</p>
                             <div className="mt-auto pt-4 border-t border-gray-100">
-                                <p className="text-xs text-gray-400 font-bold uppercase tracking-wider">- Verified review for a competitor</p>
+                                <p className="text-xs text-brand-slate font-bold uppercase tracking-wider">- Verified review for a competitor</p>
                             </div>
                         </div>
                     </div>

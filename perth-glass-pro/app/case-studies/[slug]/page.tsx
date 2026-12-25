@@ -223,15 +223,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                         <div className="grid md:grid-cols-3 gap-4 mb-10">
                             <div className="bg-red-50 border border-red-100 rounded-xl p-5">
                                 <h2 className="font-bold text-red-700 text-sm uppercase tracking-wider mb-2">The Challenge</h2>
-                                <p className="text-gray-700 text-sm leading-relaxed">{cs.challenge}</p>
+                                <p className="text-slate-700 text-sm leading-relaxed">{cs.challenge}</p>
                             </div>
                             <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
                                 <h2 className="font-bold text-blue-700 text-sm uppercase tracking-wider mb-2">Our Approach</h2>
-                                <p className="text-gray-700 text-sm leading-relaxed">{cs.solution}</p>
+                                <p className="text-slate-700 text-sm leading-relaxed">{cs.solution}</p>
                             </div>
                             <div className="bg-green-50 border border-green-100 rounded-xl p-5">
                                 <h2 className="font-bold text-green-700 text-sm uppercase tracking-wider mb-2">The Result</h2>
-                                <p className="text-gray-700 text-sm leading-relaxed">{cs.result}</p>
+                                <p className="text-slate-700 text-sm leading-relaxed">{cs.result}</p>
                             </div>
                         </div>
 
@@ -240,7 +240,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                             {cs.sections.map((section, i) => (
                                 <section key={i} className="mb-10">
                                     <h2 className="text-2xl font-heading font-bold text-brand-navy mb-4">{section.heading}</h2>
-                                    <p className="text-gray-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: section.body }} />
+                                    <p className="text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: section.body }} />
                                 </section>
                             ))}
                         </div>
@@ -283,7 +283,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                         {cs.googlePosts && cs.googlePosts.length > 0 && (
                             <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-10">
                                 <h3 className="text-lg font-bold text-brand-navy mb-3">View More on Google Updates</h3>
-                                <p className="text-sm text-gray-600 mb-4">Check out our official Google Business Profile updates for more photos and behind-the-scenes details of this job.</p>
+                                <p className="text-sm text-brand-slate mb-4">Check out our official Google Business Profile updates for more photos and behind-the-scenes details of this job.</p>
                                 <div className="flex flex-col sm:flex-row gap-3">
                                     {cs.googlePosts.map((link, index) => (
                                         <a key={index} href={link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-white border border-gray-300 text-brand-navy font-semibold px-4 py-2.5 rounded-lg hover:border-action-gold hover:text-action-gold transition-colors text-sm shadow-sm">
@@ -296,7 +296,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
                         {/* Tags / backlink section */}
                         <div className="border-t border-gray-200 pt-8 mt-8">
-                            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Related Services</h3>
+                            <h3 className="text-sm font-bold text-brand-slate uppercase tracking-wider mb-3">Related Services</h3>
                             <div className="flex flex-wrap gap-3">
                                 {cs.serviceType.includes("Residential Window Cleaning") && (
                                     <Link href="/services/residential-window-cleaning" className="inline-flex items-center gap-1 px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-brand-navy hover:border-action-gold hover:text-action-gold transition-colors">
@@ -355,7 +355,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                                 <dl className="space-y-3 text-sm">
                                     {cs.clientName && (
                                         <div className="pb-3 border-b border-gray-100">
-                                            <dt className="text-gray-500 font-medium mb-1.5">Client</dt>
+                                            <dt className="text-brand-slate font-medium mb-1.5">Client</dt>
                                             <dd className="flex flex-col gap-2">
                                                 {cs.clientLogo && (
                                                     <div className="relative w-36 h-9 bg-slate-50 p-1 rounded-lg border border-slate-200">
@@ -373,25 +373,25 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                                     )}
                                     {cs.jobDetails.property && (
                                         <div>
-                                            <dt className="text-gray-500 font-medium">Property</dt>
+                                            <dt className="text-brand-slate font-medium">Property</dt>
                                             <dd className="text-brand-navy font-semibold">{cs.jobDetails.property}</dd>
                                         </div>
                                     )}
                                     {cs.jobDetails.crew && (
                                         <div>
-                                            <dt className="text-gray-500 font-medium">Crew</dt>
+                                            <dt className="text-brand-slate font-medium">Crew</dt>
                                             <dd className="text-brand-navy font-semibold">{cs.jobDetails.crew}</dd>
                                         </div>
                                     )}
                                     {cs.jobDetails.duration && (
                                         <div>
-                                            <dt className="text-gray-500 font-medium">Duration</dt>
+                                            <dt className="text-brand-slate font-medium">Duration</dt>
                                             <dd className="text-brand-navy font-semibold">{cs.jobDetails.duration}</dd>
                                         </div>
                                     )}
                                     {cs.jobDetails.services && cs.jobDetails.services.length > 0 && (
                                         <div>
-                                            <dt className="text-gray-500 font-medium mb-2">Services Performed</dt>
+                                            <dt className="text-brand-slate font-medium mb-2">Services Performed</dt>
                                             <dd>
                                                 <ul className="space-y-1">
                                                     {cs.jobDetails.services.map((svc) => (

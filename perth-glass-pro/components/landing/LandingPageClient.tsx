@@ -120,8 +120,8 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
         }
     };
 
-    const NAVY = "#07077E";
-    const YELLOW = "#FFE54D";
+    const NAVY = "#000080";
+    const YELLOW = "#FFD700";
 
     return (
         <>
@@ -145,7 +145,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
             
             {/* ZERO-JS EMERGENCY CLICK-TO-CALL BANNER */}
             <noscript>
-                <div className="bg-amber-400 text-[#07077E] px-4 py-3.5 text-center font-bold text-sm sm:text-base border-b-2 border-[#07077E] sticky top-0 z-[60] shadow-lg">
+                <div className="bg-amber-400 text-[#000080] px-4 py-3.5 text-center font-bold text-sm sm:text-base border-b-2 border-[#000080] sticky top-0 z-[60] shadow-lg">
                     <span>⚡ Need fast window cleaning in Perth? Call us directly: </span>
                     <a href={`tel:${BUSINESS.phoneRaw}`} className="underline font-black hover:text-black">
                         {BUSINESS.phone}
@@ -157,7 +157,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
             {/* 🔹🔹🔹 SECTION 1: HERO  🔹🔹🔹 */}
             <section
                 id="hero"
-                className="relative min-h-screen flex flex-col items-center justify-center md:px-5 pb-10 text-white bg-cover bg-center scroll-mt-20
+                className="on-dark relative min-h-screen flex flex-col items-center justify-center md:px-5 pb-10 text-white bg-cover bg-center scroll-mt-20
   bg-[linear-gradient(160deg,rgba(10,22,40,0.85)_0%,rgba(15,37,69,0.88)_60%,rgba(19,48,96,0.92)_100%),url('/assets/landing-hero-bg-mobile.webp')]
   md:bg-[linear-gradient(160deg,rgba(10,22,40,0.82)_0%,rgba(15,37,69,0.85)_60%,rgba(19,48,96,0.90)_100%),url('/assets/landing-hero-bg.webp')]"
                 style={{ backgroundColor: "#0A1628" }}
@@ -285,12 +285,12 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                         <div
                             key={s.label}
                             className="flex flex-col items-center justify-center py-5 text-center"
-                            style={{ borderRight: i < 3 ? `1px solid rgba(7,7,126,0.15)` : "none" }}
+                            style={{ borderRight: i < 3 ? `1px solid rgba(0,0,128,0.15)` : "none" }}
                         >
                             <span className="leading-none font-black" style={{ fontSize: "clamp(18px,4vw,34px)", color: NAVY }}>
                                 {s.num}
                             </span>
-                            <span className="mt-1 text-xs font-semibold uppercase tracking-wider" style={{ color: "rgba(7,7,126,0.75)" }}>
+                            <span className="mt-1 text-xs font-semibold uppercase tracking-wider" style={{ color: "rgba(0,0,128,0.75)" }}>
                                 {s.label}
                             </span>
                         </div>
@@ -303,19 +303,19 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                 <span id="packages" className="absolute -top-20 invisible pointer-events-none" />
                 <div className="max-w-5xl mx-auto text-center">
                     <h2 className="text-3xl md:text-4xl font-bold mb-4 text-brand-navy">Clear, Transparent Pricing</h2>
-                    <p className="text-gray-600 max-w-2xl mx-auto mb-8 text-lg">We don't hide our rates. Select your home type below for our starting residential packages. Click a package to book now.</p>
+                    <p className="text-brand-slate max-w-2xl mx-auto mb-8 text-lg">We don't hide our rates. Select your home type below for our starting residential packages. Click a package to book now.</p>
                     
                     <div className="flex justify-center mb-10">
                         <div className="bg-gray-100 p-1 rounded-full flex gap-1">
                             <button 
                                 onClick={() => setIsDoubleStorey(false)} 
-                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-gray-600 hover:text-gray-800 cursor-pointer")}
+                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-brand-slate hover:text-slate-800 cursor-pointer")}
                             >
                                 Single Storey
                             </button>
                             <button 
                                 onClick={() => setIsDoubleStorey(true)} 
-                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-gray-600 hover:text-gray-800 cursor-pointer")}
+                                className={"px-6 py-2 rounded-full font-bold text-sm transition-all " + (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-brand-slate hover:text-slate-800 cursor-pointer")}
                             >
                                 Double Storey
                             </button>
@@ -341,19 +341,19 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                     <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-200/80 text-slate-700">
                                         Basic Wash Tier
                                     </span>
-                                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                                    <span className="text-xs font-semibold text-brand-slate uppercase tracking-wider">
                                         Exterior Only
                                     </span>
                                 </div>
                                 <h3 className="font-bold text-2xl text-brand-navy mb-1.5 group-hover:text-action-gold transition-colors">
                                     Essential
                                 </h3>
-                                <p className="text-gray-500 text-sm mb-4 leading-relaxed">
+                                <p className="text-brand-slate text-sm mb-4 leading-relaxed">
                                     Quick exterior refresh to lift surface grime and restore street appeal.
                                 </p>
 
                                 <div className="p-3.5 rounded-2xl bg-white border border-slate-200/80 mb-5">
-                                    <span className="text-xs font-semibold text-slate-500 block mb-0.5">Starting From</span>
+                                    <span className="text-xs font-semibold text-brand-slate block mb-0.5">Starting From</span>
                                     <p className="text-3xl font-black text-brand-navy transition-all duration-300">
                                         {isDoubleStorey ? "From $279" : "From $159"}
                                     </p>
@@ -486,7 +486,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                     <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900">
                                         Full Detailing
                                     </span>
-                                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                                    <span className="text-xs font-semibold text-brand-slate uppercase tracking-wider">
                                         Premium Restoration
                                     </span>
                                 </div>
@@ -494,12 +494,12 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                 <h3 className="font-bold text-2xl text-brand-navy mb-1.5 group-hover:text-action-gold transition-colors">
                                     Supreme
                                 </h3>
-                                <p className="text-gray-500 text-sm mb-4 leading-relaxed">
+                                <p className="text-brand-slate text-sm mb-4 leading-relaxed">
                                     Intensive restorative detailing for bore water stains, paint, and neglected glass.
                                 </p>
 
                                 <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/80 mb-5">
-                                    <span className="text-xs font-semibold text-slate-500 block mb-0.5">Starting From</span>
+                                    <span className="text-xs font-semibold text-brand-slate block mb-0.5">Starting From</span>
                                     <p className="text-3xl font-black text-brand-navy transition-all duration-300">
                                         {isDoubleStorey ? "From $859" : "From $479"}
                                     </p>
@@ -547,13 +547,13 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                 <div className="max-w-7xl mx-auto">
                     {/* Main Section Header */}
                     <div className="mx-auto mb-10 max-w-3xl text-center">
-                        <div className="mb-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(7,7,126,0.07)", color: NAVY }}>
+                        <div className="mb-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(0,0,128,0.07)", color: NAVY }}>
                             The Aspect Difference
                         </div>
                         <h2 className="mb-3 leading-tight font-heading font-black" style={{ fontSize: "clamp(28px,4.5vw,48px)", color: NAVY }}>
                             See the Results. Feel the Difference.
                         </h2>
-                        <p className="text-sm sm:text-base font-light max-w-2xl mx-auto text-gray-500">
+                        <p className="text-sm sm:text-base font-light max-w-2xl mx-auto text-brand-slate">
                             From high-reach pure water purification to police-cleared master technicians, here is how we deliver streak-free glass that stays clean twice as long.
                         </p>
 
@@ -566,7 +566,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                     className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                                         activeDiffTab === "see"
                                             ? "bg-brand-navy text-white shadow-sm"
-                                            : "text-slate-600 hover:text-brand-navy"
+                                            : "text-brand-slate hover:text-brand-navy"
                                     }`}
                                 >
                                     <Eye className="w-4 h-4 text-action-gold" />
@@ -578,7 +578,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                     className={`flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                                         activeDiffTab === "feel"
                                             ? "bg-brand-navy text-white shadow-sm"
-                                            : "text-slate-600 hover:text-brand-navy"
+                                            : "text-brand-slate hover:text-brand-navy"
                                     }`}
                                 >
                                     <Sparkles className="w-4 h-4 text-action-gold" />
@@ -605,7 +605,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                 <h3 className="text-2xl sm:text-3xl font-heading font-black text-brand-navy mb-1.5">
                                     See the Difference
                                 </h3>
-                                <p className="text-xs sm:text-sm text-gray-500 font-light mb-5">
+                                <p className="text-xs sm:text-sm text-brand-slate font-light mb-5">
                                     Watch on-site footage and slide across real transformations on Perth properties.
                                 </p>
 
@@ -633,7 +633,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                                                     activeSliderJob === "residential"
                                                         ? "bg-white text-brand-navy shadow-sm"
-                                                        : "text-slate-600 hover:text-brand-navy"
+                                                        : "text-brand-slate hover:text-brand-navy"
                                                 }`}
                                             >
                                                 Patio Glass
@@ -644,7 +644,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                                                     activeSliderJob === "tracks"
                                                         ? "bg-white text-brand-navy shadow-sm"
-                                                        : "text-slate-600 hover:text-brand-navy"
+                                                        : "text-brand-slate hover:text-brand-navy"
                                                 }`}
                                             >
                                                 Door Tracks 🧽
@@ -655,7 +655,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                                                     activeSliderJob === "commercial"
                                                         ? "bg-white text-brand-navy shadow-sm"
-                                                        : "text-slate-600 hover:text-brand-navy"
+                                                        : "text-brand-slate hover:text-brand-navy"
                                                 }`}
                                             >
                                                 Commercial
@@ -735,10 +735,10 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                         <Droplets className="w-4 h-4 text-action-gold shrink-0" />
                                         <span>Commercial RO/DI Pure Water & Carbon Fibre Poles</span>
                                     </div>
-                                    <p className="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
                                         We don&apos;t just use a squeegee and soapy water. We use advanced <strong className="text-white font-bold">Carbon Fibre Poles</strong> and a <strong className="text-white font-bold">Commercial RO/DI Pure Water System</strong>.
                                     </p>
-                                    <div className="mt-3 pt-3 border-t border-white/10 text-xs text-gray-300 leading-relaxed">
+                                    <div className="mt-3 pt-3 border-t border-white/10 text-xs text-slate-300 leading-relaxed">
                                         <strong className="text-action-gold font-bold">Why does this matter?</strong> Because filtering out all minerals and chemicals means the water evaporates perfectly clear, leaving your windows streak-free and cleaner for much longer. It&apos;s safer, faster, and delivers a superior result.
                                     </div>
                                 </div>
@@ -763,7 +763,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                                         <ArrowRight className="w-3 h-3" />
                                                     </button>
                                                 </div>
-                                                <p className="text-xs text-gray-300 leading-relaxed mt-1">
+                                                <p className="text-xs text-slate-300 leading-relaxed mt-1">
                                                     Our entire team is police-cleared and backed by $20,000,000 Public Liability Insurance for your complete peace of mind.
                                                 </p>
                                             </div>
@@ -793,7 +793,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                             </div>
                                             <div className="flex-1 min-w-0">
                                                 <h4 className="font-bold text-sm sm:text-base text-white">Urgent & Flexible</h4>
-                                                <p className="text-xs text-gray-300 leading-relaxed mt-1">
+                                                <p className="text-xs text-slate-300 leading-relaxed mt-1">
                                                     Next-day emergency cleans are available. Whether it&apos;s an end-of-lease or a rental inspection, we&apos;ve got you covered.
                                                 </p>
                                             </div>
@@ -948,13 +948,13 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
             <section id="included" className="py-10 md:py-16 bg-gray-50 px-4 sm:px-5 scroll-mt-20 relative">
                 <span id="services" className="absolute -top-20 invisible pointer-events-none" />
                 <div className="max-w-5xl mx-auto">
-                    <p className="text-xs sm:text-sm font-semibold uppercase mb-1.5 text-center" style={{ color: YELLOW }}>
+                    <p className="text-xs sm:text-sm font-semibold uppercase mb-1.5 text-center text-action-gold">
                         WHAT'S INCLUDED
                     </p>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-center mb-2.5 md:mb-4" style={{ color: NAVY }}>
                         Everything Covered in Our Window Clean
                     </h2>
-                    <p className="mb-4 md:mb-8 text-center max-w-2xl mx-auto text-xs sm:text-base font-light text-gray-500">
+                    <p className="mb-4 md:mb-8 text-center max-w-2xl mx-auto text-xs sm:text-base font-light text-brand-slate">
                         We don't cut corners. Every booking includes a full, thorough clean of all accessible window components - not just the glass.
                     </p>
 
@@ -978,7 +978,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
             <section id="how-it-works" className="px-5 py-16 scroll-mt-20 relative" style={{ background: "#f4f6ff" }}>
                 <span id="process" className="absolute -top-20 invisible pointer-events-none" />
                 <div className="mx-auto mb-10 max-w-4xl text-center">
-                    <div className="mb-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(7,7,126,0.07)", color: NAVY }}>
+                    <div className="mb-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(0,0,128,0.07)", color: NAVY }}>
                         How it works
                     </div>
                     <h2 className="mb-3 leading-none" style={{ fontSize: "clamp(36px,5vw,52px)", color: NAVY }}>
@@ -1015,8 +1015,8 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                             color: step.clickable ? NAVY : YELLOW,
                                             fontSize: 22,
                                             boxShadow: step.clickable
-                                                ? `0 4px 20px rgba(255,229,77,0.5)`
-                                                : `0 4px 20px rgba(7,7,126,0.25)`,
+                                                ? `0 4px 20px rgba(255,215,0,0.5)`
+                                                : `0 4px 20px rgba(0,0,128,0.25)`,
                                             position: "relative",
                                             zIndex: 1,
                                         }}
@@ -1028,7 +1028,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                         style={{
                                             color: NAVY,
                                             textDecoration: step.clickable ? "underline" : "none",
-                                            textDecorationColor: "rgba(7,7,126,0.3)",
+                                            textDecorationColor: "rgba(0,0,128,0.3)",
                                             textUnderlineOffset: "3px",
                                         }}
                                     >
@@ -1048,10 +1048,10 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
             {promoBlock}
 
 {/* 🔹🔹🔹 SECTION 9: FOOTER CTA  🔹🔹🔹 */}
-            <section id="contact" className="relative overflow-hidden px-5 py-16 text-center scroll-mt-20" style={{ background: NAVY }}>
-                <div className="pointer-events-none absolute" style={{ top: "-150px", left: "50%", transform: "translateX(-50%)", width: 600, height: 600, border: "1px solid rgba(255,229,77,0.05)", borderRadius: "50%" }} />
+            <section id="contact" className="on-dark relative overflow-hidden px-5 py-16 text-center scroll-mt-20" style={{ background: NAVY }}>
+                <div className="pointer-events-none absolute" style={{ top: "-150px", left: "50%", transform: "translateX(-50%)", width: 600, height: 600, border: "1px solid rgba(255,215,0,0.05)", borderRadius: "50%" }} />
                 <div className="relative z-10">
-                    <div className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(255,229,77,0.1)", color: YELLOW }}>
+                    <div className="mb-4 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-widest" style={{ background: "rgba(255,215,0,0.1)", color: YELLOW }}>
                         Still thinking about it?
                     </div>
                     <h2 className="mb-3 leading-none text-white" style={{ fontSize: "clamp(40px,6vw,60px)" }}>
@@ -1064,7 +1064,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                         <a
                             href={`tel:${BUSINESS.phoneRaw}`}
                             className="flex items-center gap-2 rounded-2xl px-7 py-4 font-bold text-base transition-all hover:-translate-y-0.5"
-                            style={{ background: YELLOW, color: NAVY, boxShadow: "0 6px 28px rgba(255,229,77,0.35)" }}
+                            style={{ background: YELLOW, color: NAVY, boxShadow: "0 6px 28px rgba(255,215,0,0.35)" }}
                         >
                             <Phone className="w-5 h-5" />
                             Call {BUSINESS.phone}

@@ -72,7 +72,7 @@ export default function TermsPage() {
                     </p>
 
                     <div className="mt-12 pt-8 border-t border-slate-200">
-                        <Link href="/" className="text-action-gold font-medium hover:underline">
+                        <Link href="/" className="text-action-gold font-medium underline">
                             ← Back to Home
                         </Link>
                     </div>

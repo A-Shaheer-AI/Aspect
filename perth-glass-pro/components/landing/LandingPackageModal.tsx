@@ -78,7 +78,7 @@ export function LandingPackageModal({
                         setPkgSubmitted(false);
                     }}
                     aria-label="Close package booking"
-                    className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-gray-400 hover:text-gray-900 hover:bg-gray-100 transition-colors cursor-pointer"
+                    className="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-brand-slate hover:text-slate-900 hover:bg-gray-100 transition-colors cursor-pointer"
                 >
                     <X className="w-6 h-6" />
                 </button>
@@ -89,14 +89,14 @@ export function LandingPackageModal({
                             <CheckCircle2 className="w-8 h-8" />
                         </div>
                         <h3 className="text-2xl font-bold text-brand-navy mb-2">Thank you!</h3>
-                        <p className="text-gray-600">
+                        <p className="text-brand-slate">
                             We will reach out soon to confirm your {selectedPkg.name} package.
                         </p>
                     </div>
                 ) : (
                     <>
                         <h3 className="text-xl md:text-2xl font-bold text-brand-navy mb-1">Book Your Package</h3>
-                        <p className="text-gray-500 text-xs sm:text-sm mb-4 leading-relaxed">
+                        <p className="text-brand-slate text-xs sm:text-sm mb-4 leading-relaxed">
                             Confirm your property storey type below for exact starting rates.
                         </p>
 
@@ -116,7 +116,7 @@ export function LandingPackageModal({
                                 }}
                                 className={
                                     "flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " +
-                                    (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-gray-600 hover:text-gray-800")
+                                    (!isDoubleStorey ? "bg-white text-brand-navy shadow-sm" : "text-brand-slate hover:text-slate-800")
                                 }
                             >
                                 Single Storey
@@ -135,7 +135,7 @@ export function LandingPackageModal({
                                 }}
                                 className={
                                     "flex-1 py-2 text-xs sm:text-sm font-bold rounded-lg transition-all cursor-pointer " +
-                                    (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-gray-600 hover:text-gray-800")
+                                    (isDoubleStorey ? "bg-brand-navy text-white shadow-sm" : "text-brand-slate hover:text-slate-800")
                                 }
                             >
                                 Double Storey
@@ -144,11 +144,11 @@ export function LandingPackageModal({
 
                         <div className="p-3 bg-brand-navy/5 rounded-xl border border-brand-navy/10 mb-4 flex items-center justify-between">
                             <div>
-                                <span className="text-[11px] font-semibold text-gray-600 block uppercase tracking-wider">Package</span>
+                                <span className="text-[11px] font-semibold text-brand-slate block uppercase tracking-wider">Package</span>
                                 <span className="text-base font-bold text-brand-navy">{selectedPkg.name}</span>
                             </div>
                             <div className="text-right">
-                                <span className="text-[11px] font-semibold text-gray-600 block uppercase tracking-wider">
+                                <span className="text-[11px] font-semibold text-brand-slate block uppercase tracking-wider">
                                     {isDoubleStorey ? "Double Storey" : "Single Storey"}
                                 </span>
                                 <span className="text-base font-black text-brand-navy">{selectedPkg.price}</span>
@@ -176,7 +176,7 @@ export function LandingPackageModal({
                             <input type="hidden" name="packagePrice" value={selectedPkg.price} />
                             <input type="hidden" name="message" value={`Selected Price: ${selectedPkg.price}`} />
                             <div>
-                                <label htmlFor="pkg-name" className="block text-sm font-bold text-gray-700 mb-1">
+                                <label htmlFor="pkg-name" className="block text-sm font-bold text-slate-700 mb-1">
                                     Your Name
                                 </label>
                                 <input
@@ -192,7 +192,7 @@ export function LandingPackageModal({
                                 />
                             </div>
                             <div>
-                                <label htmlFor="pkg-phone" className="block text-sm font-bold text-gray-700 mb-1">
+                                <label htmlFor="pkg-phone" className="block text-sm font-bold text-slate-700 mb-1">
                                     Phone Number
                                 </label>
                                 <input
@@ -217,7 +217,7 @@ export function LandingPackageModal({
                                 )}
                             </div>
                             <div>
-                                <label htmlFor="pkg-suburb" className="block text-sm font-bold text-gray-700 mb-1">
+                                <label htmlFor="pkg-suburb" className="block text-sm font-bold text-slate-700 mb-1">
                                     Suburb
                                 </label>
                                 <input
@@ -242,7 +242,7 @@ export function LandingPackageModal({
                                     />
                                     <div className="text-xs leading-tight text-brand-navy">
                                         <span className="font-bold">Add Deep Track &amp; Sliding Channel Scrubbing</span>
-                                        <span className="block text-[11px] text-gray-600 mt-0.5">
+                                        <span className="block text-[11px] text-brand-slate mt-0.5">
                                             (Optional Add-On: basic wipe included for maintained tracks. Check this if tracks have
                                             heavy insects, dirt or sand).
                                         </span>

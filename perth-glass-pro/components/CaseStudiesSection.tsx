@@ -91,7 +91,7 @@ export default function CaseStudiesSection({
                                 <h3 className="font-bold text-brand-navy text-sm leading-snug mb-3 group-hover:text-action-gold transition-colors line-clamp-2">
                                     {cs.title}
                                 </h3>
-                                <div className="flex gap-3 text-xs text-gray-400 mb-3">
+                                <div className="flex gap-3 text-xs text-brand-slate mb-3">
                                     <span className="flex items-center gap-1">
                                         <MapPin className="w-3 h-3 text-action-gold" aria-hidden="true" />
                                         {cs.suburb}
@@ -103,7 +103,7 @@ export default function CaseStudiesSection({
                                         </span>
                                     )}
                                 </div>
-                                <p className="text-gray-500 text-xs leading-relaxed line-clamp-2 flex-1">{cs.excerpt}</p>
+                                <p className="text-brand-slate text-xs leading-relaxed line-clamp-2 flex-1">{cs.excerpt}</p>
                                 <div className="flex items-center gap-1 text-action-gold font-bold text-xs mt-3 group-hover:gap-2 transition-all">
                                     Read Full Case Study <ArrowRight className="w-3 h-3" aria-hidden="true" />
                                 </div>

@@ -16,7 +16,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-4">
                     {area.guideHeading}
                 </h2>
-                <p className="text-slate-600 text-base sm:text-lg leading-relaxed">{area.answer}</p>
+                <p className="text-brand-slate text-base sm:text-lg leading-relaxed">{area.answer}</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-6 mb-8">
@@ -27,7 +27,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                         </span>
                         {area.seeHeading}
                     </h3>
-                    <ul className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    <ul className="space-y-3 text-sm sm:text-base text-brand-slate leading-relaxed">
                         {area.see.map((fact) => (
                             <li key={fact.title}>
                                 <strong className="text-brand-navy">{fact.title}</strong> {fact.text}
@@ -43,7 +43,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                         </span>
                         {area.jobHeading}
                     </h3>
-                    <div className="space-y-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                    <div className="space-y-3 text-sm sm:text-base text-brand-slate leading-relaxed">
                         {area.job.map((para, i) => (
                             <p key={i}>{para}</p>
                         ))}
@@ -57,7 +57,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                         <Tag className="w-4 h-4 text-action-gold shrink-0" />
                         Prices in {area.name}
                     </h3>
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-3">{area.prices}</p>
+                    <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-3">{area.prices}</p>
                     <Link href="/pricing" className="text-sm font-semibold text-brand-navy hover:text-action-gold underline underline-offset-4 decoration-action-gold">
                         See all prices
                     </Link>
@@ -65,7 +65,7 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
             </div>
 
             <nav aria-label={`Suburbs near ${area.name}`} className="mt-8">
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Nearby suburbs we clean</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-brand-slate mb-3">Nearby suburbs we clean</h3>
                 <ul className="flex flex-wrap gap-2">
                     {area.nearby.map((n) => (
                         <li key={n.slug}>

@@ -77,7 +77,7 @@ export default function PrivacyPage() {
                     </ul>
 
                     <div className="mt-12 pt-8 border-t border-slate-200">
-                        <Link href="/" className="text-action-gold font-medium hover:underline">
+                        <Link href="/" className="text-action-gold font-medium underline">
                             &larr; Back to Home
                         </Link>
                     </div>

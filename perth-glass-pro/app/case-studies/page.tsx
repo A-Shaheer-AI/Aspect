@@ -73,7 +73,7 @@ export default function CaseStudiesIndexPage() {
                 {/* Case Studies Grid */}
                 <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
                     {caseStudies.length === 0 ? (
-                        <p className="text-center text-gray-500 py-20">Case studies coming soon.</p>
+                        <p className="text-center text-brand-slate py-20">Case studies coming soon.</p>
                     ) : (
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                             {caseStudies.map((cs) => {
@@ -114,7 +114,7 @@ export default function CaseStudiesIndexPage() {
                                             </h2>
 
                                             {/* Meta */}
-                                            <div className="flex flex-wrap gap-3 sm:gap-4 text-xs text-gray-500 mb-4">
+                                            <div className="flex flex-wrap gap-3 sm:gap-4 text-xs text-brand-slate mb-4">
                                                 <span className="flex items-center gap-1">
                                                     <MapPin className="w-3 h-3 text-action-gold" aria-hidden="true" />
                                                     {cs.suburb}, Perth
@@ -131,7 +131,7 @@ export default function CaseStudiesIndexPage() {
                                                 )}
                                             </div>
 
-                                            <p className="text-gray-600 text-sm leading-relaxed mb-5 line-clamp-3 flex-1">
+                                            <p className="text-brand-slate text-sm leading-relaxed mb-5 line-clamp-3 flex-1">
                                                 {cs.excerpt}
                                             </p>
 

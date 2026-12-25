@@ -59,7 +59,7 @@ export default function CommercialHomeSection() {
                         Commercial Glazing &amp; Multi-Storey Facade Solutions Across Perth
                     </h2>
 
-                    <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+                    <p className="text-base sm:text-lg text-brand-slate leading-relaxed max-w-3xl mx-auto">
                         Specialist exterior facade washing and interior glass detailing for Perth businesses, corporate headquarters, automotive showrooms, and multi-storey strata communities up to 4 storeys. Explore our dedicated <Link href="/services/commercial-window-cleaning" className="text-action-gold hover:underline font-semibold">commercial window cleaning Perth</Link> division for site audits, SWMS compliance, and recurring maintenance contracts.
                     </p>
                 </div>
@@ -150,7 +150,7 @@ export default function CommercialHomeSection() {
                                                     {method.badge}
                                                 </span>
                                             </div>
-                                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                            <p className="text-xs sm:text-sm text-brand-slate leading-relaxed">
                                                 {method.description}
                                             </p>
                                         </div>
@@ -169,7 +169,7 @@ export default function CommercialHomeSection() {
                                 {complianceSignals.map((sig, i) => (
                                     <div key={i} className="border-l-2 border-action-gold pl-3">
                                         <p className="text-xs sm:text-sm font-bold text-brand-navy leading-tight">{sig.label}</p>
-                                        <p className="text-[11px] text-slate-500 leading-snug mt-0.5">{sig.detail}</p>
+                                        <p className="text-[11px] text-brand-slate leading-snug mt-0.5">{sig.detail}</p>
                                     </div>
                                 ))}
                             </div>

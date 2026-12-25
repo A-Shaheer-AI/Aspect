@@ -112,7 +112,7 @@ export const reviews: Review[] = [
         service: "Interior and exterior window cleaning",
         content: "Very efficient and prompt great communication on what needed to be done. Great work Thankyou again",
         source: "google",
-        avatarColor: "bg-[#00897B]",
+        avatarColor: "bg-[#00695C]",
     },
     {
         id: 6,
@@ -134,7 +134,7 @@ export const reviews: Review[] = [
         service: "Exterior & interior window cleaning",
         content: "Guys done a beautiful job. My windows are sparkling. 2 very nice gentleman. Highly recommend.",
         source: "google",
-        avatarColor: "bg-[#E53935]",
+        avatarColor: "bg-[#B71C1C]",
     },
     {
         id: 8,
@@ -145,7 +145,7 @@ export const reviews: Review[] = [
         service: "Multi-panel glass washing",
         content: "The Aspect team did an amazing job cleaning our many windows. Enthusiastic and thorough. Great job thankyou",
         source: "google",
-        avatarColor: "bg-[#FB8C00]",
+        avatarColor: "bg-[#A84300]",
     },
     {
         id: 9,
@@ -156,7 +156,7 @@ export const reviews: Review[] = [
         service: "Double glazed window & sliding door cleaning",
         content: "Fazal was prompt, professional & did an amazing job on our double glazed windows and sliding door. Would highly recommend. Thank you Fazal",
         source: "google",
-        avatarColor: "bg-[#43A047]",
+        avatarColor: "bg-[#2E7D32]",
     },
     {
         id: 10,
@@ -177,9 +177,9 @@ const getInitials = (name: string) => {
 
 const getAvatarColor = (name: string) => {
     const colors = [
-        "bg-[#1E88E5]", "bg-[#43A047]", "bg-[#E53935]", "bg-[#FB8C00]",
-        "bg-[#8E24AA]", "bg-[#D81B60]", "bg-[#3949AB]", "bg-[#00897B]",
-        "bg-[#F4511E]", "bg-[#00ACC1]"
+        "bg-[#1565C0]", "bg-[#2E7D32]", "bg-[#B71C1C]", "bg-[#A84300]",
+        "bg-[#8E24AA]", "bg-[#D81B60]", "bg-[#3949AB]", "bg-[#00695C]",
+        "bg-[#B93A10]", "bg-[#006978]"
     ];
     const index = name.charCodeAt(0) % colors.length;
     return colors[index];
@@ -191,7 +191,7 @@ const getAvatarColor = (name: string) => {
 export function LocalGuideBadge({ className = "w-4 h-4" }: { className?: string }) {
     return (
         <span
-            className={`inline-flex items-center justify-center rounded-full bg-[#E37400] text-white shadow-xs ${className}`}
+            className={`inline-flex items-center justify-center rounded-full bg-[#A84300] text-white shadow-xs ${className}`}
             title="Google Local Guide"
         >
             <svg viewBox="0 0 24 24" className="w-2.5 h-2.5 fill-white" aria-hidden="true">
@@ -552,7 +552,7 @@ export function ReviewsSection() {
                                                             Verified
                                                         </span>
                                                     </div>
-                                                    <p className="text-xs text-slate-500 mt-0.5">{review.reviews}</p>
+                                                    <p className="text-xs text-brand-slate mt-0.5">{review.reviews}</p>
                                                 </div>
                                             </div>
 
@@ -572,7 +572,7 @@ export function ReviewsSection() {
                                                         ))}
                                                     </div>
                                                 )}
-                                                <span className="text-xs text-slate-500">{review.date}</span>
+                                                <span className="text-xs text-brand-slate">{review.date}</span>
                                                 {review.badge && (
                                                     <span className="text-[10px] font-bold text-slate-700 border border-slate-300 px-1.5 py-0.2 rounded-[3px] uppercase tracking-wide">
                                                         {review.badge}
@@ -594,7 +594,7 @@ export function ReviewsSection() {
                                             {review.service && (
                                                 <div className={`mt-3 pt-2.5 border-t ${isTrustpilot ? 'border-emerald-100/80' : 'border-slate-100'}`}>
                                                     <p className="text-[11px] font-bold text-slate-900">Services</p>
-                                                    <p className="text-xs text-slate-600 font-medium">{review.service}</p>
+                                                    <p className="text-xs text-brand-slate font-medium">{review.service}</p>
                                                 </div>
                                             )}
                                         </div>
@@ -611,7 +611,7 @@ export function ReviewsSection() {
                                                         href={review.url || BUSINESS.trustpilot}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="font-semibold text-[#00b67a] hover:text-[#005128] underline decoration-dotted transition-colors"
+                                                        className="font-semibold text-[#007a52] hover:text-[#005128] underline decoration-dotted transition-colors"
                                                     >
                                                         Verify on Trustpilot ↗
                                                     </a>
@@ -625,7 +625,7 @@ export function ReviewsSection() {
                                                         </svg>
                                                         <span>Reply</span>
                                                     </div>
-                                                    <div className="flex items-center gap-1 text-[11px] text-slate-500 font-medium">
+                                                    <div className="flex items-center gap-1 text-[11px] text-brand-slate font-medium">
                                                         <GoogleGLogo className="w-3.5 h-3.5" />
                                                         <span>Verified Google Review</span>
                                                     </div>
@@ -698,7 +698,7 @@ export function ReviewsSection() {
                                                             Verified
                                                         </span>
                                                     </div>
-                                                    <p className="text-xs text-slate-500">{review.reviews}</p>
+                                                    <p className="text-xs text-brand-slate">{review.reviews}</p>
                                                 </div>
                                             </div>
 
@@ -717,7 +717,7 @@ export function ReviewsSection() {
                                                         ))}
                                                     </div>
                                                 )}
-                                                <span className="text-xs text-slate-500">{review.date}</span>
+                                                <span className="text-xs text-brand-slate">{review.date}</span>
                                                 {review.badge && (
                                                     <span className="text-[10px] font-bold text-slate-700 border border-slate-300 px-1 py-0.2 rounded-[3px] uppercase">
                                                         {review.badge}
@@ -736,7 +736,7 @@ export function ReviewsSection() {
                                             {review.service && (
                                                 <div className={`mt-2.5 pt-2 border-t ${isTrustpilot ? 'border-emerald-100' : 'border-slate-100'}`}>
                                                     <p className="text-[10px] font-bold text-slate-900">Services</p>
-                                                    <p className="text-xs text-slate-600">{review.service}</p>
+                                                    <p className="text-xs text-brand-slate">{review.service}</p>
                                                 </div>
                                             )}
                                         </div>
@@ -752,7 +752,7 @@ export function ReviewsSection() {
                                                         href={review.url || BUSINESS.trustpilot}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="font-semibold text-[#00b67a] hover:text-[#005128] underline decoration-dotted"
+                                                        className="font-semibold text-[#007a52] hover:text-[#005128] underline decoration-dotted"
                                                     >
                                                         Verify ↗
                                                     </a>
@@ -762,7 +762,7 @@ export function ReviewsSection() {
                                                     <div className="flex items-center gap-1 text-[#1a73e8] font-medium text-xs">
                                                         <span>↰ Reply</span>
                                                     </div>
-                                                    <div className="flex items-center gap-1 text-[11px] text-slate-500">
+                                                    <div className="flex items-center gap-1 text-[11px] text-brand-slate">
                                                         <GoogleGLogo className="w-3 h-3" />
                                                         <span>Google</span>
                                                     </div>
@@ -791,13 +791,13 @@ export function ReviewsSection() {
                         href={BUSINESS.trustpilot}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 bg-[#00b67a] hover:bg-[#009b67] text-white px-7 py-3 rounded-full font-semibold transition-all shadow-lg shadow-[#00b67a]/25 text-sm sm:text-base group"
+                        className="inline-flex items-center gap-2.5 bg-[#007a52] hover:bg-[#006644] text-white px-7 py-3 rounded-full font-semibold transition-all shadow-lg shadow-[#00b67a]/25 text-sm sm:text-base group"
                     >
                         <span className="inline-flex items-center justify-center w-5 h-5 bg-white text-[#00b67a] rounded-xs shrink-0 group-hover:scale-110 transition-transform">
                             <TrustpilotStar className="w-3.5 h-3.5 fill-[#00b67a]" />
                         </span>
                         <span>View on Trustpilot</span>
-                        <span className="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full font-bold ml-0.5">5.0 ★</span>
+                        <span className="bg-black/20 text-white text-xs px-2 py-0.5 rounded-full font-bold ml-0.5">5.0 ★</span>
                     </Link>
                 </div>
             </div>

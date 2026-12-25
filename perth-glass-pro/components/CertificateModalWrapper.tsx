@@ -39,16 +39,16 @@ export default function CertificateModalWrapper() {
             onClick={() => setIsOpen(false)}
         >
             <div className="bg-white rounded-2xl shadow-2xl overflow-hidden max-w-3xl w-full relative" onClick={e => e.stopPropagation()}>
-                <button onClick={() => setIsOpen(false)} className="absolute top-4 right-4 z-10 text-gray-800 bg-white/80 p-2 rounded-full hover:bg-white hover:text-gray-900 cursor-pointer shadow">
+                <button onClick={() => setIsOpen(false)} className="absolute top-4 right-4 z-10 text-slate-800 bg-white/80 p-2 rounded-full hover:bg-white hover:text-slate-900 cursor-pointer shadow">
                     <X className="w-6 h-6" />
                 </button>
                 <div className="relative w-full aspect-[4/3] md:h-[80vh]">
                     {currentUrl ? (
                         <Image src={currentUrl} alt={certType === "insured" ? "Insurance Certificate" : "Police Clearance"} fill className="object-contain bg-gray-100" />
                     ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100 text-gray-500 p-6 text-center">
-                            <Shield className="w-12 h-12 mb-4 text-gray-400" />
-                            <p className="text-xl font-bold text-gray-700 mb-2">{certType === 'insured' ? '$20M Insurance Policy' : 'Police Clearance Certificate'}</p>
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100 text-brand-slate p-6 text-center">
+                            <Shield className="w-12 h-12 mb-4 text-brand-slate" />
+                            <p className="text-xl font-bold text-slate-700 mb-2">{certType === 'insured' ? '$20M Insurance Policy' : 'Police Clearance Certificate'}</p>
                             <p className="text-sm">Certificate image pending update. The link will be placed here.</p>
                         </div>
                     )}

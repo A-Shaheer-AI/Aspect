@@ -333,7 +333,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                             </div>
                             {suburb.nearby_landmarks && suburb.nearby_landmarks.length > 0 && (
                                 <div className="pt-4 border-t border-slate-200/80">
-                                    <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-2">Key Local Destinations:</span>
+                                    <span className="text-xs font-semibold text-brand-slate uppercase tracking-wider block mb-2">Key Local Destinations:</span>
                                     <div className="flex flex-wrap gap-1.5">
                                         {suburb.nearby_landmarks.map((landmark, idx) => (
                                             <span key={idx} className="inline-flex items-center gap-1 bg-white border border-slate-200 text-slate-700 text-xs px-2.5 py-1 rounded-lg">
@@ -437,15 +437,15 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                                 <div className="pt-4 border-t border-slate-200/80 bg-white p-3.5 rounded-2xl border border-slate-200/60">
                                     <div className="grid sm:grid-cols-3 gap-2 text-center">
                                         <div>
-                                            <span className="text-slate-400 text-xs block">Depot Distance</span>
+                                            <span className="text-brand-slate text-xs block">Depot Distance</span>
                                             <span className="font-bold text-brand-navy text-sm">{suburb.distance_from_base.km} km</span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-400 text-xs block">Drive Time</span>
+                                            <span className="text-brand-slate text-xs block">Drive Time</span>
                                             <span className="font-bold text-brand-navy text-sm">~{suburb.distance_from_base.travel_time_mins} mins</span>
                                         </div>
                                         <div>
-                                            <span className="text-slate-400 text-xs block">Callout Fee</span>
+                                            <span className="text-brand-slate text-xs block">Callout Fee</span>
                                             <span className="font-bold text-green-600 text-sm">$0.00 (Free)</span>
                                         </div>
                                     </div>
@@ -473,7 +473,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                             </Link>
                         </div>
                         {area ? (
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">Our services, each with its own page:</p>
+                        <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-6">Our services, each with its own page:</p>
                         ) : (
                         <p className="text-sm sm:text-base text-brand-slate leading-relaxed mb-6">
                             Aspect Window Cleaning delivers specialist residential, strata, and commercial facade detailing for properties throughout {suburb.name} and surrounding communities. As Western Australia&apos;s trusted team for pure-water detailing and high-reach access, we connect local clients to our dedicated service divisions:
@@ -481,50 +481,50 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                         )}
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
                             <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-action-gold/50 transition-colors">
-                                <span className="text-xs font-bold text-slate-400 block mb-1">Perth Head Authority</span>
+                                <span className="text-xs font-bold text-brand-slate block mb-1">Perth Head Authority</span>
                                 <Link href="/" className="font-bold text-brand-navy hover:text-action-gold hover:underline">
                                     Window Cleaning Perth
                                 </Link>
-                                <p className="text-xs text-slate-500 mt-1">Metropolitan residential &amp; commercial glass care</p>
+                                <p className="text-xs text-brand-slate mt-1">Metropolitan residential &amp; commercial glass care</p>
                             </div>
                             <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-action-gold/50 transition-colors">
-                                <span className="text-xs font-bold text-slate-400 block mb-1">Commercial Division</span>
+                                <span className="text-xs font-bold text-brand-slate block mb-1">Commercial Division</span>
                                 <Link href="/services/commercial-window-cleaning" className="font-bold text-brand-navy hover:text-action-gold hover:underline">
                                     Commercial Window Cleaning Perth
                                 </Link>
-                                <p className="text-xs text-slate-500 mt-1">Multi-storey scissor lifts, EWPs &amp; pure water reach poles</p>
+                                <p className="text-xs text-brand-slate mt-1">Multi-storey scissor lifts, EWPs &amp; pure water reach poles</p>
                             </div>
                             <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-action-gold/50 transition-colors">
-                                <span className="text-xs font-bold text-slate-400 block mb-1">Residential Specialists</span>
+                                <span className="text-xs font-bold text-brand-slate block mb-1">Residential Specialists</span>
                                 <Link href="/services/residential-window-cleaning" className="font-bold text-brand-navy hover:text-action-gold hover:underline">
                                     Residential Window Cleaning Perth
                                 </Link>
-                                <p className="text-xs text-slate-500 mt-1">Inside &amp; outside glass, flyscreens, frames &amp; tracks</p>
+                                <p className="text-xs text-brand-slate mt-1">Inside &amp; outside glass, flyscreens, frames &amp; tracks</p>
                             </div>
                             <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-action-gold/50 transition-colors">
-                                <span className="text-xs font-bold text-slate-400 block mb-1">Solar PV Maintenance</span>
+                                <span className="text-xs font-bold text-brand-slate block mb-1">Solar PV Maintenance</span>
                                 <Link href="/services/solar-panel-washing" className="font-bold text-brand-navy hover:text-action-gold hover:underline">
                                     Solar Panel Cleaning Perth
                                 </Link>
-                                <p className="text-xs text-slate-500 mt-1">0ppm deionised wash to recover up to 30% solar yield</p>
+                                <p className="text-xs text-brand-slate mt-1">0ppm deionised wash to recover up to 30% solar yield</p>
                             </div>
                             <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-action-gold/50 transition-colors">
-                                <span className="text-xs font-bold text-slate-400 block mb-1">Roof &amp; Stormwater Care</span>
+                                <span className="text-xs font-bold text-brand-slate block mb-1">Roof &amp; Stormwater Care</span>
                                 <Link href="/services/gutter-cleaning" className="font-bold text-brand-navy hover:text-action-gold hover:underline">
                                     Roof Gutter Cleaning Perth
                                 </Link>
-                                <p className="text-xs text-slate-500 mt-1">Complete debris vacuuming, downpipe flush &amp; roof checks</p>
+                                <p className="text-xs text-brand-slate mt-1">Complete debris vacuuming, downpipe flush &amp; roof checks</p>
                             </div>
                             <div className="bg-white p-3.5 rounded-xl border border-slate-200/80 hover:border-action-gold/50 transition-colors">
-                                <span className="text-xs font-bold text-slate-400 block mb-1">Exterior Hard Surfaces</span>
+                                <span className="text-xs font-bold text-brand-slate block mb-1">Exterior Hard Surfaces</span>
                                 <Link href="/services/pressure-washing" className="font-bold text-brand-navy hover:text-action-gold hover:underline">
                                     Pressure Washing Perth
                                 </Link>
-                                <p className="text-xs text-slate-500 mt-1">High-pressure rotary wash for driveways, pavers &amp; patios</p>
+                                <p className="text-xs text-brand-slate mt-1">High-pressure rotary wash for driveways, pavers &amp; patios</p>
                             </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 pt-5 mt-5 border-t border-slate-200 text-xs sm:text-sm font-semibold">
-                            <span className="text-slate-400">Quick Links:</span>
+                            <span className="text-brand-slate">Quick Links:</span>
                             <Link href="/pricing" className="text-brand-navy hover:text-action-gold transition-colors underline underline-offset-4 decoration-action-gold">
                                 Pricing &amp; Packages &rarr;
                             </Link>
