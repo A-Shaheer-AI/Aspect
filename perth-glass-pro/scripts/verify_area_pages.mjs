@@ -15,6 +15,9 @@ const AREAS = {
   applecross: { see: 'Applecross at a glance', council: 'City of Melville', price: '$859', prices: ['$479', '$859', '$279', '$499', '$159', '$169', '$309'], faq: 'Can you clean the windows after a renovation in Applecross?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY], review: 'Hannah Hopkins', quote: 'Very responsive, good price and great attention to detail.', meta: 'Two-storey from $279 outside or $499 inside and out' },
   attadale: { see: 'Attadale at a glance', council: 'City of Melville', price: '$290', prices: ['$450', '$499', '$290', '$279', '$159'], faq: 'What does a gutter clean in Attadale include?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY], review: 'Elizabeth Campbell', quote: 'Very diligent workers and effective job gutter cleaning at our home in Attadale.', meta: 'Single-storey gutters from $290' },
   fremantle: { see: 'Fremantle at a glance', council: 'City of Fremantle', price: '$190', prices: ['$90', '$99', '$159', '$279', '$499', '$169', '$309', '$190', '$290', '$450'], faq: 'Is pressure cleaning safe for my old paving?', faqs: 5, studies: [FREMANTLE_STUDY], notStudies: [SUBIACO_STUDY, MOUNT_PLEASANT_STUDY], meta: 'pressure cleaning in Fremantle' },
+  ardross: { see: 'Ardross at a glance', council: 'City of Melville', price: '$290', prices: ['$159', '$279', '$499', '$290', '$450'], faq: 'How often should gutters be cleaned near Wireless Hill?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY, FREMANTLE_STUDY], meta: 'gutters from $290', not: ['Westfield Booragoon Border'] },
+  // The old text put the civic centre (it's in Booragoon) and Melville Plaza (it's in Bicton) in this suburb.
+  melville: { see: 'Melville at a glance', council: 'City of Melville', price: '$159', prices: ['$159', '$279', '$499', '$190', '$290', '$450'], faq: 'Which parts of Melville do you cover?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY, FREMANTLE_STUDY], review: 'Bruce Moore', quote: 'They took photos of the work they had done and I was extremely impressed with the completed work.', meta: 'from Canning Highway to Leach Highway', not: ['Melville Civic Centre', 'Melville Plaza', 'Melville train station'] },
 };
 // Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Joondalup's own),
 // the template meta description, and no nearby links or review block.
@@ -47,7 +50,7 @@ const faqSchema = (html) => {
   return [];
 };
 const phrases = (t) => {
-  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont|applecross|attadale|fremantle/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
+  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont|applecross|attadale|fremantle|ardross|melville/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
   const set = new Set();
   for (let i = 0; i + 5 <= w.length; i++) set.add(w.slice(i, i + 5).join(' '));
   return set;
@@ -67,6 +70,7 @@ for (const [slug, want] of Object.entries(AREAS)) {
   check(`${slug}: confirmed price shown`, t.includes(want.price));
   check(`${slug}: template guide replaced`, !t.includes(`Window & Exterior Cleaning Guide for`));
   if (slug === 'floreat') check('floreat: no "City of Perth"', !t.includes('City of Perth'));
+  for (const wrong of want.not ?? []) check(`${slug}: no "${wrong}"`, !t.includes(wrong));
   if (slug === 'jolimont') check('jolimont: no "Pat Goodridge"', !t.includes('Pat Goodridge'));
   const faqs = faqSchema(html);
   check(`${slug}: FAQ schema holds the local questions`, faqs.some((f) => f.name === want.faq) && faqs.length === want.faqs, `${faqs.length} questions`);
