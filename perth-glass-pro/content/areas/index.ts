@@ -12,6 +12,8 @@
 import subiaco from "./subiaco";
 import floreat from "./floreat";
 import jolimont from "./jolimont";
+import applecross from "./applecross";
+import attadale from "./attadale";
 
 export interface AreaFact {
     /** Short lead-in, shown in bold. */
@@ -38,6 +40,8 @@ export interface AreaPage {
     /** How the job goes here. */
     jobHeading: string;
     job: string[];
+    /** A Google review of a job in this suburb, quoted word for word. Leave it out where there isn't one. */
+    review?: { quote: string; name: string; about: string };
     /** The confirmed prices, said the way that fits this suburb. */
     prices: string;
     faqTitle: string;
@@ -52,4 +56,6 @@ export const AREA_PAGES: Record<string, AreaPage> = {
     [subiaco.slug]: subiaco,
     [floreat.slug]: floreat,
     [jolimont.slug]: jolimont,
+    [applecross.slug]: applecross,
+    [attadale.slug]: attadale,
 };

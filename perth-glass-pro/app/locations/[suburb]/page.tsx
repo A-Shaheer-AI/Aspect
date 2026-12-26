@@ -107,7 +107,7 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
 
     if (!suburb) notFound();
 
-    // Subiaco, Floreat and Jolimont have their own local guide, questions and nearby links (content/areas).
+    // A suburb listed in content/areas has its own local guide, questions and nearby links.
     const area = Object.hasOwn(AREA_PAGES, suburbSlug) ? AREA_PAGES[suburbSlug] : undefined;
 
     const customFaqs: { question: string; answer: string }[] = [];

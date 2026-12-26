@@ -6,13 +6,16 @@ const BASE = process.argv[2] || 'http://localhost:3000';
 // rule, 19 Dec 2026): West Perth's is about 3 km from Jolimont but 5.4 km from Floreat.
 const SUBIACO_STUDY = 'post-renovation-to-auction-window-cleaning-subiaco';
 const WEST_PERTH_STUDY = 'grounded-office-window-cleaning-west-perth';
+const MOUNT_PLEASANT_STUDY = 'mount-pleasant-pre-sale-window-cleaning';
 const AREAS = {
   subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?', faqs: 4, studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
   floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?', faqs: 5, studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY] },
   jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?', faqs: 4, studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
+  applecross: { see: 'Applecross at a glance', council: 'City of Melville', price: '$859', prices: ['$479', '$859', '$279', '$499', '$159', '$169', '$309'], faq: 'Can you clean the windows after a renovation in Applecross?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY], review: 'Hannah Hopkins', quote: 'Very responsive, good price and great attention to detail.', meta: 'Two-storey from $279 outside or $499 inside and out' },
+  attadale: { see: 'Attadale at a glance', council: 'City of Melville', price: '$290', prices: ['$450', '$499', '$290', '$279', '$159'], faq: 'What does a gutter clean in Attadale include?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY], review: 'Elizabeth Campbell', quote: 'Very diligent workers and effective job gutter cleaning at our home in Attadale.', meta: 'Single-storey gutters from $290' },
 };
 // Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Fremantle's own),
-// the template meta description, and no Service schema or nearby links.
+// the template meta description, and no nearby links or review block.
 const TEMPLATE_PAGES = [
   { slug: 'nedlands', name: 'Nedlands', faqs: 8, faq: 'How often should windows be cleaned in Nedlands?' },
   { slug: 'fremantle', name: 'Fremantle', faqs: 10, faq: 'How do you handle coastal salt spray on Fremantle windows?' },
@@ -42,7 +45,7 @@ const faqSchema = (html) => {
   return [];
 };
 const phrases = (t) => {
-  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
+  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont|applecross|attadale/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
   const set = new Set();
   for (let i = 0; i + 5 <= w.length; i++) set.add(w.slice(i, i + 5).join(' '));
   return set;
@@ -51,6 +54,7 @@ const phrases = (t) => {
 const results = [];
 const check = (name, ok, detail = '') => results.push({ name, ok, detail });
 const guides = {};
+const pricing = text((await get('/pricing')).html);
 
 for (const [slug, want] of Object.entries(AREAS)) {
   const { status, html } = await get(`/locations/${slug}`);
@@ -67,7 +71,23 @@ for (const [slug, want] of Object.entries(AREAS)) {
   const service = serviceSchema(html);
   const name = slug[0].toUpperCase() + slug.slice(1);
   check(`${slug}: Service schema names the area and provider`, service?.areaServed?.name === `${name}, Western Australia` && Boolean(service?.provider?.['@id']));
+  // A real customer's Google review of a job in this suburb, or no review block at all.
+  const review = html.match(/<figure id="local-review"[\s\S]*?<\/figure>/)?.[0] ?? '';
+  if (want.review) {
+    check(`${slug}: review is by ${want.review}, word for word`, text(review).includes(want.review) && text(review).includes(`“${want.quote}”`));
+    check(`${slug}: review links to our Google profile`, review.includes('href="https://maps.app.goo.gl/Ebz6bpfT7M4YguZs6"'));
+  }
+  else check(`${slug}: no review block without a local review`, !html.includes('id="local-review"'));
+  const h1 = text(html.match(/<h1[\s\S]*?<\/h1>/)?.[0] ?? '').trim();
+  const title = text(html.match(/<title>[\s\S]*?<\/title>/)?.[0] ?? '').trim();
+  check(`${slug}: title and H1 name the suburb`, h1 === `Window Cleaning in ${name}` && title.startsWith(`Window Cleaning in ${name} |`), `${title} / ${h1}`);
+  const meta = text(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '');
+  check(`${slug}: meta description is its own`, meta.includes(name) && meta.length < 160 && (!want.meta || meta.includes(want.meta)), `${meta.length} characters`);
+  const seen = text(html.replace(/<script[\s\S]*?<\/script>/g, ' '));
+  check(`${slug}: every question is on the page, not only in the schema`, faqs.length > 0 && faqs.every((f) => seen.includes(f.name)));
   const nav = html.match(/<nav aria-label="Suburbs near[\s\S]*?<\/nav>/);
+  for (const [, href, label] of nav ? nav[0].matchAll(/href="\/locations\/([a-z-]+)"[^>]*>([\s\S]*?)<\/a>/g) : [])
+    check(`${slug}: nearby label matches ${href}`, text(label).trim().toLowerCase().endsWith(href.replaceAll('-', ' ')), text(label).trim());
   const links = nav ? [...nav[0].matchAll(/href="(\/locations\/[a-z-]+)"/g)].map((m) => m[1]) : [];
   check(`${slug}: nearby suburbs listed`, links.length >= 4, `${links.length} links`);
   for (const link of links) {
@@ -81,6 +101,11 @@ for (const [slug, want] of Object.entries(AREAS)) {
   const guide = html.match(/id="local-guide"[\s\S]*?<\/nav>/);
   guides[slug] = guide ? text(guide[0]) : '';
   check(`${slug}: guide section found`, Boolean(guide));
+  if (want.prices) {
+    const shown = [...new Set(guides[slug].match(/\$\d+/g) ?? [])].sort();
+    check(`${slug}: guide shows these prices and no others`, shown.join() === [...want.prices].sort().join(), shown.join(' '));
+    check(`${slug}: each price is on the pricing page`, shown.every((p) => pricing.includes(p)));
+  }
   // No FAQ answer repeats the guide above it (Ahmed asked for duplicates to go, 19 Dec 2026).
   const guidePhrases = phrases(guides[slug]);
   for (const f of faqs) {
@@ -100,7 +125,7 @@ const record = (name) => Object.values(data.regions).flatMap((r) => r.suburbs).f
 check('data: Floreat is in the Town of Cambridge', record('Floreat')?.lga === 'Town of Cambridge');
 check('data: no "Pat Goodridge" in Jolimont', !JSON.stringify(record('Jolimont')).includes('Pat Goodridge'));
 
-// The three guides must not be one text with the names swapped: under 20% of five-word phrases shared, as the launch checks ask.
+// The guides must not be one text with the names swapped: under 20% of five-word phrases shared, as the launch checks ask.
 const slugs = Object.keys(guides);
 for (let i = 0; i < slugs.length; i++) {
   for (let j = i + 1; j < slugs.length; j++) {
@@ -119,7 +144,8 @@ for (const page of TEMPLATE_PAGES) {
   check(`${page.slug}: template guide unchanged`, status === 200 && text(html).includes(`Window & Exterior Cleaning Guide for ${page.name}`));
   check(`${page.slug}: template FAQs unchanged`, faqs.length === page.faqs && faqs.some((f) => f.name === page.faq), `${faqs.length} questions`);
   check(`${page.slug}: template meta description`, meta.includes(page.name) && !Object.keys(AREAS).some((s) => meta.toLowerCase().includes(s)));
-  check(`${page.slug}: no Service schema or nearby links`, !serviceSchema(html) && !html.includes('Suburbs near'));
+  // Every suburb page has a Service schema since the one-business change; only the area pages have nearby links and a review.
+  check(`${page.slug}: Service schema, and no nearby links or review block`, Boolean(serviceSchema(html)) && !html.includes('Suburbs near') && !html.includes('id="local-review"'));
 }
 
 for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? ` (${r.detail})` : ''}`);
