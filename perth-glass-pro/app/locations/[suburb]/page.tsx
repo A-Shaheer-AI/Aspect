@@ -122,17 +122,6 @@ export default async function SuburbPage({ params }: { params: Promise<{ suburb:
                 answer: "Yes. We service commercial buildings, retail shopfronts, and strata facilities up to 4 storeys across the Joondalup city centre using pure water reach poles and certified scissor lifts."
             }
         );
-    } else if (suburbSlug === 'fremantle') {
-        customFaqs.push(
-            {
-                question: "How do you handle coastal salt spray on Fremantle windows?",
-                answer: "Fremantle's coastal exposure and sea breezes off the harbour leave a sticky salt crust on glass. Our 0ppm pure water system dissolves salt and mineral residue without scratching glass or damaging heritage window frames."
-            },
-            {
-                question: "Do you clean heritage shopfronts and commercial glazing in Fremantle?",
-                answer: "Yes. Aspect provides specialized commercial window cleaning for Fremantle's heritage shopfronts, cafes, and historic buildings, taking extra care with character timber and vintage glazing."
-            }
-        );
     }
 
     const localizedFaqs = suburb.suburb_faqs || [];

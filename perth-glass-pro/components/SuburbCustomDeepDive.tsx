@@ -7,45 +7,6 @@ interface SuburbCustomDeepDiveProps {
 }
 
 export default function SuburbCustomDeepDive({ suburbSlug, suburbName }: SuburbCustomDeepDiveProps) {
-    if (suburbSlug === "fremantle") {
-        return (
-            <div className="mt-8 bg-gradient-to-br from-amber-50/60 to-slate-50 border border-amber-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full w-fit mb-3">
-                    <Building2 className="w-3.5 h-3.5 text-amber-700" />
-                    <span>Heritage Architecture &amp; Coastal Port Focus</span>
-                </div>
-                <h3 className="text-xl sm:text-2xl font-heading font-bold text-brand-navy mb-3">
-                    Specialist Heritage Glazing &amp; Coastal Window Cleaning in Fremantle
-                </h3>
-                <div className="space-y-4 text-sm sm:text-base text-brand-slate leading-relaxed">
-                    <p>
-                        Fremantle possesses one of Western Australia’s most celebrated architectural streetscapes—from 19th-century limestone merchant buildings and Victorian cottages to character Federation homes across South Fremantle and East Fremantle. However, maintaining historic glass in a bustling coastal port requires specialized trade experience. Antique double-hung timber sash windows, fragile leadlight cames, and aged linseed oil putty cannot withstand aggressive high-pressure washing, which easily forces moisture past delicate seals, damages lime-based mortar, or fractures irreplaceable vintage float glass.
-                    </p>
-                    <p>
-                        Simultaneously, Fremantle’s maritime geography exposes exterior glass to relentless airborne sea salt. Carried onshore by the afternoon &ldquo;Fremantle Doctor&rdquo; breeze from Victoria Quay and Fishing Boat Harbour, corrosive sodium chloride aerosol bonds tenaciously to glass surfaces. When left uncleaned, marine salt reacts with Perth’s intense UV radiation to trigger permanent silicate calcification and glass etching. Furthermore, street-facing commercial shopfronts along High Street, Market Street, and South Terrace’s Cappuccino Strip suffer from heavy diesel exhaust soot and pedestrian smudges that diminish business curb appeal.
-                    </p>
-                    <p>
-                        At Aspect Window Cleaning, our technicians deploy conservation-grade cleaning techniques designed specifically for character properties. We combine gentle lamb&rsquo;s wool hand applicators, pH-neutral biodegradable solutions, and surgical-grade brass squeegees for delicate heritage sashes, ensuring zero damage to vintage joinery. For contemporary rear additions, modern beachfront residences, and multi-storey port apartment complexes, we utilize 0 PPM deionised pure water reach poles up to 4 storeys. Whether you manage a heritage retail boutique requiring reliable <Link href="/services/commercial-window-cleaning" className="text-action-gold underline font-semibold">commercial window cleaning in Perth</Link> or own a historic cottage needing expert <Link href="/services/residential-window-cleaning" className="text-action-gold underline font-semibold">residential window cleaning in Fremantle</Link>, Aspect delivers crystal clarity with complete architectural preservation.
-                    </p>
-                </div>
-                <div className="mt-5 pt-4 border-t border-amber-200/60 grid sm:grid-cols-3 gap-3 text-xs text-brand-navy font-semibold">
-                    <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-                        <span>Preservation-Safe for Vintage Sashes &amp; Leadlights</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-                        <span>Marine Salt Dissolving Without Glass Scratches</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-                        <span>High-Reach Pure Water up to 4 Storeys</span>
-                    </div>
-                </div>
-            </div>
-        );
-    }
-
     if (suburbSlug === "joondalup") {
         return (
             <div className="mt-8 bg-gradient-to-br from-emerald-50/60 to-slate-50 border border-emerald-200/80 rounded-3xl p-6 sm:p-8 shadow-sm">

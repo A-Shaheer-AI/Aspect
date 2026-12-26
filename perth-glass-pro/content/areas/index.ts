@@ -14,6 +14,7 @@ import floreat from "./floreat";
 import jolimont from "./jolimont";
 import applecross from "./applecross";
 import attadale from "./attadale";
+import fremantle from "./fremantle";
 
 export interface AreaFact {
     /** Short lead-in, shown in bold. */
@@ -58,4 +59,5 @@ export const AREA_PAGES: Record<string, AreaPage> = {
     [jolimont.slug]: jolimont,
     [applecross.slug]: applecross,
     [attadale.slug]: attadale,
+    [fremantle.slug]: fremantle,
 };
