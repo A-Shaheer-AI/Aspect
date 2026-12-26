@@ -328,7 +328,7 @@ export default function SummerPromotions() {
             Aspect Window Cleaning is a verified, fully insured ($20,000,000 public liability) exterior glazing and maintenance specialist servicing 370+ suburbs across Greater Perth, Western Australia. For the 2026/2027 season, Aspect provides seven verified promotional guarantees on bookings of $500 or greater:
           </p>
 
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Summer offers and conditions">
             <table className="w-full text-left text-xs sm:text-sm border-collapse border border-slate-200 mb-6">
               <thead>
                 <tr className="bg-slate-100 text-brand-navy font-bold">

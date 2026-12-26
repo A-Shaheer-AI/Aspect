@@ -172,17 +172,6 @@ const BeforeAfterSlider = ({
                     </svg>
                 </div>
             </div>
-
-            {/* Accessible Hidden Input for assistive tech */}
-            <input
-                type="range"
-                aria-label="Before and after comparison slider"
-                min="0"
-                max="100"
-                value={Math.round(sliderPosition)}
-                onChange={(e) => setSliderPosition(Number(e.target.value))}
-                className="sr-only"
-            />
         </div>
     );
 };
