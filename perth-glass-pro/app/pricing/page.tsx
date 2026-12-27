@@ -45,7 +45,7 @@ const pricingFaqs = [
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
                     <li><strong>Fixed-Price Packages:</strong> For standard residential properties, our fixed packages (Single Storey from $159, Double Storey from $279) provide the best value with guaranteed pricing and zero surprise charges. You can use our instant online estimator below to calculate your package price in under 60 seconds.</li>
-                    <li><strong>Per-Panel Rates:</strong> Ideal for commercial shopfronts, solar panel arrays (from $1.80/panel for large arrays, or package rates for residential roofs), glass pool fencing ($10–$15 per panel), or when you only require a few specific glass panes detailed following renovations or localized bore water damage.</li>
+                    <li><strong>Per-Panel Rates:</strong> Ideal for commercial shopfronts, solar panels (from $10 a panel for up to 20 panels, from $8 a panel for more than 20, and from $1.80 a panel for large arrays), glass pool fencing ($10–$15 per panel), or when you only require a few specific glass panes detailed following renovations or localized bore water damage.</li>
                     <li><strong>Hourly Rates:</strong> Primarily utilized for post-construction builders cleans, complex architectural properties with non-standard access, or commercial properties requiring ongoing janitorial porter services.</li>
                     <li><strong>Free On-Site Assessments:</strong> For custom architectural homes, multi-storey commercial buildings, or strata complexes, an experienced technician visits in person to assess window accessibility, glass condition, and specific requirements, providing a fixed written quote with zero obligation.</li>
                 </ul>
@@ -411,11 +411,12 @@ export default function PricingPage() {
                             </div>
                             <div className="p-6">
                                 <p className="text-sm text-brand-slate mb-6 leading-relaxed">
-                                    Maximize your energy output with professional solar panel washing. We use advanced pure water systems with soft brushes to deliver a 100% streak-free finish without scratching anti-reflective coatings. <Link href="/services/solar-panel-washing" className="text-blue-600 hover:underline font-semibold">Read more about solar panel cleaning</Link>
+                                    Maximize your energy output with professional solar panel washing. We use advanced pure water systems with soft brushes to clean your panels without scratching anti-reflective coatings. A basic wash for a standard home usually comes to $150 to $250. Panels that haven&apos;t been cleaned in a while may not come up 100% spotless. <Link href="/services/solar-panel-washing" className="text-blue-600 hover:underline font-semibold">Read more about solar panel cleaning</Link>
                                 </p>
                                 <ul className="space-y-3">
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Single Storey Home</span><span className="font-bold text-brand-navy">From $290</span></li>
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Double Storey Home</span><span className="font-bold text-brand-navy">From $380</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Up to 20 Panels</span><span className="font-bold text-brand-navy whitespace-nowrap">From $10/panel</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">More Than 20 Panels</span><span className="font-bold text-brand-navy whitespace-nowrap">From $8/panel</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Minimum Job</span><span className="font-bold text-brand-navy">$120</span></li>
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Commercial Rooftops</span><span className="font-bold text-brand-navy">POA</span></li>
                                     <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Solar Farms</span><span className="font-bold text-brand-navy">From $1.80/panel</span></li>
                                 </ul>
@@ -451,7 +452,7 @@ export default function PricingPage() {
                                     Restore the pristine curb appeal of paved surfaces, driveways, and concrete areas. We utilize rotary flat-surface cleaners and eco-friendly solutions to strip away oil, mould, and grime. <Link href="/services/pressure-washing" className="text-blue-600 hover:underline font-semibold">Read more about pressure washing</Link>
                                 </p>
                                 <ul className="space-y-3">
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Floors (Driveways/Bricks)</span><span className="font-bold text-brand-navy">From $190</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Floors (Driveways/Bricks)</span><span className="font-bold text-brand-navy text-right">From $190<span className="block text-xs font-normal text-brand-slate">with another service</span></span></li>
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Walls (Concrete/Render)</span><span className="font-bold text-brand-navy">From $270</span></li>
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Commercial Shopfronts</span><span className="font-bold text-brand-navy">From $290</span></li>
                                     <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Full Facility Washdown</span><span className="font-bold text-brand-navy">POA</span></li>
