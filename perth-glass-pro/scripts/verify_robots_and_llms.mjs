@@ -71,6 +71,8 @@ for (const [name, file] of [['robots.txt', robots], ['llms.txt', llms]]) {
     const shown = line.match(/\$\d+/g) || [];
     report(prices.every(Boolean) && shown.join() === prices.join(), `${name}: ${service} ${shown.join(' ') || '(no price)'}, should be ${prices.join(' ')}`);
   }
+  // Ahmed, 19 Dec 2026: the driveway price is only for a driveway booked with another service.
+  report(/driveways[^,\n]*\$190 when booked with another service/.test(file.text), `${name}: the driveway price says it needs another service`);
   const known = new Set([...Object.values(wanted).flat(), '$20']);
   const other = (file.text.match(/\$\d+/g) || []).filter((price) => !known.has(price));
   report(file.status === 200 && other.length === 0, `${name}: no other price${other.length ? ` (found ${other.join(' ')})` : ''}`);

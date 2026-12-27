@@ -14,7 +14,8 @@ const PRICES: [service: string, price: string][] = [
     ["Gutter cleaning", "single storey from $290, double storey from $450"],
     // Ahmed, 19 Dec 2026: solar starts at $120, the minimum order for any job.
     ["Solar panel cleaning", "from $120, depending on the number of panels and the roof"],
-    ["Pressure cleaning", "driveways and brick floors from $190, concrete and rendered walls from $270"],
+    // Ahmed, 19 Dec 2026: the driveway price is only for a driveway booked with another service.
+    ["Pressure cleaning", "driveways and brick floors from $190 when booked with another service, concrete and rendered walls from $270"],
     ["Commercial and strata", "free quote"],
     ["Minimum order", "$120"],
 ];
