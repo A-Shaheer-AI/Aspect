@@ -6,7 +6,7 @@ const melville: AreaPage = {
     // Source: https://www.melvillecity.com.au/our-city/about-our-city/city-profile-and-demographics
     council: "City of Melville",
     heroLine: "Windows, gutters and driveways for Melville houses and townhouses.",
-    metaDescription: "Window and gutter cleaning in Melville, from Canning Highway to Leach Highway. Windows from $159, gutters from $290, driveways from $190. Free quotes.",
+    metaDescription: "Window and gutter cleaning in Melville, from Canning Highway to Leach Highway. Windows from $159, gutters from $290. Free quotes.",
     // "bound to the north by Canning Highway and Leach Highway in the south".
     // Source: https://reiwa.com.au/suburb/melville/
     guideHeading: "Window and gutter cleaning in Melville: homes between two highways",
@@ -52,10 +52,10 @@ const melville: AreaPage = {
         name: "Bruce Moore",
         about: "Gutter cleaning at home in Melville, reviewed July 2026",
     },
-    // Prices: app/pricing/page.tsx (windows single storey $159 / $279, double storey $279 / $499; pressure cleaning floors,
-    // driveways and bricks $190; gutters $290 / $450).
+    // Prices: app/pricing/page.tsx (windows single storey $159 / $279, double storey $279 / $499; driveways $190; gutters
+    // $290 / $450). Ahmed, 19 Dec 2026: the driveway price is only for a driveway booked with another service.
     prices:
-        "On a single-storey home, windows start at $159 for the outside or $279 for both sides. On a double-storey it's $279 or $499. Pressure cleaning a driveway starts at $190. Gutters are from $290, or $450 if you have an upstairs.",
+        "On a single-storey home, windows start at $159 for the outside or $279 for both sides. On a double-storey it's $279 or $499. Pressure cleaning a driveway starts at $190 when you book it with another service. Gutters are from $290, or $450 if you have an upstairs.",
     faqTitle: "Questions about window and gutter cleaning in Melville",
     faqs: [
         {

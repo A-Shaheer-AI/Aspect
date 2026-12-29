@@ -6,7 +6,7 @@ const fremantle: AreaPage = {
     // Source: https://www.fremantle.wa.gov.au/
     council: "City of Fremantle",
     heroLine: "Window and pressure cleaning for Fremantle homes, shops and cafes.",
-    metaDescription: "Window and pressure cleaning in Fremantle for homes, apartments and shops. Windows from $159, shopfronts from $90, driveways from $190. Free quotes.",
+    metaDescription: "Window and pressure cleaning in Fremantle for homes, apartments and shops. Windows from $159, shopfronts from $120, gutters from $290. Free quotes.",
     guideHeading: "Window and pressure cleaning in Fremantle: old limestone, sea air and shopfronts",
     answer:
         "Aspect Window Cleaning cleans windows, shopfronts, gutters and driveways in Fremantle. The buildings run from old limestone to blocks of flats, so how we clean changes with the job. We do homes, shops, cafes and offices, inside and out. Quotes are free.",
@@ -55,10 +55,11 @@ const fremantle: AreaPage = {
         "Driveways, paths and courtyards get a rotary surface cleaner. Concrete and brick can take more pressure than timber or render, so we set it to suit what you have.",
     ],
     // No review here: none of our Google reviews names Fremantle (checked 26 Dec 2026).
-    // Prices: app/pricing/page.tsx (single storey $159 / $279; double storey $279 / $499; apartment $169 / $309; shopfronts
-    // $90 / $99; pressure cleaning floors, driveways and bricks $190; gutters $290 / $450).
+    // Prices: app/pricing/page.tsx (single storey $159 / $279; double storey $279 / $499; apartment $169 / $309; driveways $190;
+    // gutters $290 / $450). Ahmed, 19 Dec 2026: $120 is the minimum for any job, so shopfronts start there, and the driveway
+    // price is only for a driveway booked with another service.
     prices:
-        "Windows start at $159 outside or $279 inside and out on one level, $279 or $499 on two, and $169 or $309 for an apartment. A ground-floor shopfront is from $90, or $99 with the inside too. Pressure cleaning a driveway or brick paving is from $190. Gutters are from $290, or $450 on two levels.",
+        "Windows start at $159 outside or $279 inside and out on one level, $279 or $499 on two, and $169 or $309 for an apartment. Shopfronts start at $120, our minimum for any job. Pressure cleaning a driveway is from $190 when you book it with another service. Gutters are from $290, or $450 on two levels.",
     faqTitle: "Questions about window and pressure cleaning in Fremantle",
     faqs: [
         {
