@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { MapPin, Eye, Wrench, Tag } from "lucide-react";
+import { MapPin, Eye, Wrench, Tag, Star } from "lucide-react";
 import type { AreaPage } from "@/content/areas";
+import { BUSINESS } from "@/lib/config";
 
 // The local guide for a suburb with words of its own (content/areas). It takes the place of the template's area profile
 // and cards on that suburb's page only.
@@ -50,6 +51,22 @@ export default function AreaLocalGuide({ area }: { area: AreaPage }) {
                     </div>
                 </div>
             </div>
+
+            {area.review && (
+                <figure id="local-review" className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm mb-6">
+                    <h3 className="flex items-center gap-2 text-brand-navy font-bold text-base sm:text-lg mb-3">
+                        <Star aria-hidden="true" className="w-4 h-4 text-action-gold fill-action-gold shrink-0" />
+                        A Google review from {area.name}
+                    </h3>
+                    <blockquote className="text-brand-navy text-base sm:text-lg leading-relaxed mb-2">“{area.review.quote}”</blockquote>
+                    <figcaption className="text-sm sm:text-base text-brand-slate leading-relaxed">
+                        <strong className="text-brand-navy">{area.review.name}</strong>. {area.review.about}.{" "}
+                        <a href={BUSINESS.google} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-navy hover:text-action-gold underline underline-offset-4 decoration-action-gold">
+                            See our reviews on Google
+                        </a>
+                    </figcaption>
+                </figure>
+            )}
 
             <div>
                 <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm">
