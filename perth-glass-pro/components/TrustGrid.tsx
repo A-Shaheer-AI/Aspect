@@ -262,7 +262,7 @@ export function TrustpilotRatingBoxes({
     const gapClass = gap === "xs" ? "gap-[2px]" : "gap-[3px]";
 
     return (
-        <div className={`inline-flex items-center ${gapClass}`} aria-label="5 out of 5 stars">
+        <div className={`inline-flex items-center ${gapClass}`} role="img" aria-label="5 out of 5 stars">
             {[1, 2, 3, 4, 5].map((i) => (
                 <span
                     key={i}

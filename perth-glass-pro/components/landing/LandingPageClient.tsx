@@ -196,10 +196,11 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                 .snap-x::-webkit-scrollbar { display: none; }
                             `}</style>
                             {galleryImages.map((img, index) => (
-                                <div
+                                <button
+                                    type="button"
                                     key={index}
                                     onClick={() => { setCurrentImageIndex(index); setGalleryOpen(true); }}
-                                    className="relative w-48 h-36 lg:w-full lg:aspect-[4/3] lg:h-auto flex-shrink-0 snap-center rounded-xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 cursor-pointer transition-all duration-300"
+                                    className="relative w-48 h-36 lg:w-full lg:aspect-[4/3] lg:h-auto flex-shrink-0 snap-center rounded-xl overflow-hidden shadow-lg border border-white/20 hover:scale-105 cursor-pointer transition-all duration-300 isolate focus-visible:outline-action-gold! focus-visible:-outline-offset-2!"
                                 >
                                     <Image
                                         src={img.thumb}
@@ -208,10 +209,10 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                         sizes="(max-width: 1024px) 192px, 33vw"
                                         loading={index === 0 ? "eager" : "lazy"}
                                         fetchPriority={index === 0 ? "high" : undefined}
-                                        className="object-cover"
+                                        className="object-cover -z-10"
                                         unoptimized
                                     />
-                                </div>
+                                </button>
                             ))}
                         </div>
 
@@ -664,7 +665,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                                         <span className="text-[11px] text-brand-slate font-medium hidden sm:inline">↔ Drag handle left/right</span>
                                     </div>
 
-                                    <LazyVisible className="rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 aspect-[4/3]">
+                                    <LazyVisible className="rounded-2xl overflow-hidden has-[:focus-visible]:overflow-visible shadow-sm border border-slate-200/80 aspect-[4/3]">
                                         {activeSliderJob === "residential" ? (
                                             <BeforeAfterSlider
                                                 afterImage="https://res.cloudinary.com/dr8tjrszy/image/upload/f_auto,q_auto,w_800/v1774345158/IMG_9593_1_2_b98bl5.png"
@@ -912,7 +913,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                         ) : (
                             /* Interactive Slider Mode in Large Space */
                             <div className="space-y-4">
-                                <LazyVisible className="w-full max-w-4xl mx-auto rounded-2xl overflow-hidden shadow-2xl border border-slate-700 aspect-[4/3]">
+                                <LazyVisible className="w-full max-w-4xl mx-auto rounded-2xl overflow-hidden has-[:focus-visible]:overflow-visible shadow-2xl border border-slate-700 aspect-[4/3]">
                                     <BeforeAfterSlider
                                         beforeImage="https://res.cloudinary.com/dr8tjrszy/image/upload/c_crop,w_512,h_1024,x_0,y_0,f_auto,q_auto/v1792771489/aspect_landing/track-cleaning-before-after.jpg"
                                         afterImage="https://res.cloudinary.com/dr8tjrszy/image/upload/c_crop,w_512,h_1024,x_512,y_0,f_auto,q_auto/v1792771489/aspect_landing/track-cleaning-before-after.jpg"
@@ -1085,21 +1086,28 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
 
             {/* GALLERY SLIDESHOW POPUP */}
             {galleryOpen && (
-                <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-4">
-                    <button onClick={() => setGalleryOpen(false)} className="absolute top-4 right-4 text-white p-2">
+                // showModal() keeps focus inside, closes on Escape and returns focus to the photo that opened it
+                <dialog
+                    ref={(node) => { if (node && !node.open) { node.showModal(); node.focus(); } }}
+                    tabIndex={-1}
+                    onClose={() => setGalleryOpen(false)}
+                    aria-label="Photos of recent work"
+                    className="fixed inset-0 m-0 w-full h-full max-w-none max-h-none flex flex-col items-center justify-center bg-black/95 p-4"
+                >
+                    <button aria-label="Close photos" onClick={(e) => e.currentTarget.closest("dialog")?.close()} className="absolute top-4 right-4 text-white p-2">
                         <X className="w-8 h-8" />
                     </button>
                     <div className="relative w-full max-w-4xl aspect-[4/3] lg:aspect-video rounded-xl overflow-hidden">
                         <Image src={galleryImages[currentImageIndex].full} alt="Gallery" fill className="object-contain" unoptimized />
                     </div>
-                    <button onClick={() => setCurrentImageIndex(prev => prev > 0 ? prev - 1 : galleryImages.length - 1)} className="absolute left-4 top-1/2 -translate-y-1/2 text-white p-2 bg-black/50 rounded-full hover:bg-black transition-colors">
+                    <button aria-label="Previous photo" onClick={() => setCurrentImageIndex(prev => prev > 0 ? prev - 1 : galleryImages.length - 1)} className="absolute left-4 top-1/2 -translate-y-1/2 text-white p-2 bg-black/50 rounded-full hover:bg-black transition-colors">
                         <ChevronLeft className="w-8 h-8" />
                     </button>
-                    <button onClick={() => setCurrentImageIndex(prev => prev < galleryImages.length - 1 ? prev + 1 : 0)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white p-2 bg-black/50 rounded-full hover:bg-black transition-colors">
+                    <button aria-label="Next photo" onClick={() => setCurrentImageIndex(prev => prev < galleryImages.length - 1 ? prev + 1 : 0)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white p-2 bg-black/50 rounded-full hover:bg-black transition-colors">
                         <ChevronRight className="w-8 h-8" />
                     </button>
                     <div className="text-white mt-4 font-semibold">{currentImageIndex + 1} / {galleryImages.length}</div>
-                </div>
+                </dialog>
             )}
             {/* WHAT'S INCLUDED DETAIL POP-UP MODAL */}
             <InclusionDetailModal

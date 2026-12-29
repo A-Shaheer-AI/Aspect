@@ -117,7 +117,7 @@ export default function GoogleReviews({ reviews }: Props) {
             </div>
 
             {/* Mobile Scroll (RESTORED STYLE) */}
-            <div className="md:hidden overflow-x-auto pb-4 -mx-4 px-4 scrollbar-hide">
+            <div className="md:hidden overflow-x-auto pb-4 -mx-4 px-4 scrollbar-hide" tabIndex={0} role="region" aria-label="Customer reviews">
                 <div className="flex gap-4" style={{ width: "max-content" }}>
                     {reviews.map((review, i) => (
                         <div
