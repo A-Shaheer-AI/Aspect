@@ -79,11 +79,11 @@ const pricingFaqs = [
                     <strong>None whatsoever.</strong> Aspect Window Cleaning operates with complete pricing transparency. We service all 370+ suburbs across the Greater Perth metropolitan region — from Joondalup and Alkimos in the north to Rockingham and Mandurah in the south, coastal suburbs to the Perth Hills — with <strong>zero travel charges or callout fees</strong> on all confirmed bookings.
                 </p>
                 <p>
-                    Every quote covers pure water filtration, professional labor, height safety equipment, eco-friendly supplies, and $20M public liability insurance. The price you are quoted is the price on your invoice.
+                    Every quote covers pure water filtration, professional labor, height safety equipment, eco-friendly supplies, and $20M public liability insurance. The price you are quoted is the price on your invoice, and the minimum for any job is $120.
                 </p>
             </div>
         ),
-        schemaAnswer: "There are no hidden fees, travel charges, or callout fees anywhere across the 370+ suburbs in Greater Perth. All quotes include pure water filtration, labor, equipment, and $20M public liability insurance."
+        schemaAnswer: "There are no hidden fees, travel charges, or callout fees anywhere across the 370+ suburbs in Greater Perth. All quotes include pure water filtration, labor, equipment, and $20M public liability insurance. The minimum for any job is $120."
     },
     {
         question: "How do you handle double-storey homes and high-reach glass, and how does it affect pricing?",
@@ -288,6 +288,17 @@ export default function PricingPage() {
             {/* Detailed Pricing Tables */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 
+                {/* Minimum job */}
+                <div className="bg-blue-50/70 p-6 rounded-2xl border border-blue-100 flex items-start gap-4 mb-12">
+                    <Info className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
+                    <div>
+                        <p className="text-lg font-bold text-brand-navy mb-1">$120 minimum for any job</p>
+                        <p className="text-brand-slate leading-relaxed">
+                            If your clean comes to less, you can add another service, or book together with someone nearby, to reach $120. Otherwise, the job is charged at $120.
+                        </p>
+                    </div>
+                </div>
+
                 {/* Residential */}
                 <div className="mb-20">
                     <div className="flex items-center justify-between mb-8 border-b pb-4">
@@ -336,7 +347,7 @@ export default function PricingPage() {
                         <div>
                             <h4 className="font-bold text-brand-navy mb-1">Residential Add-Ons (From $40)</h4>
                             <p className="text-sm text-brand-slate leading-relaxed">
-                                We offer highly specialized deep cleaning add-ons that can be integrated into any package. These include sliding door track deep scrubbing, interior mirrors, glass pool fencing, balustrades, and skylights. The minimum for any job is $120.
+                                We offer highly specialized deep cleaning add-ons that can be integrated into any package. These include sliding door track deep scrubbing, interior mirrors, glass pool fencing, balustrades, and skylights.
                             </p>
                         </div>
                     </div>
@@ -355,14 +366,17 @@ export default function PricingPage() {
                             Learn more about Commercial Services &rarr;
                         </Link>
                     </div>
+                    <p className="text-brand-slate leading-relaxed mb-6">
+                        <strong className="text-brand-navy">The minimum for any job is $120</strong>, even where a price below starts lower. If your clean comes to less, you can add another service, or book together with someone nearby, to reach $120.
+                    </p>
                     
                     <div className="grid md:grid-cols-3 gap-6 mb-8">
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                             <h4 className="text-xl font-bold text-slate-900 mb-1">Shopfronts (Ground)</h4>
                             <p className="text-sm text-brand-slate mb-4">Includes wiping all frames, sills, and glass</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $120</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $120</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $90</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $99</span></li>
                                 <li className="flex justify-between pb-2"><span className="text-brand-slate">Supreme (Detailing)</span><span className="font-bold text-brand-navy">From $179</span></li>
                             </ul>
                         </div>
@@ -379,7 +393,7 @@ export default function PricingPage() {
                             <h4 className="text-xl font-bold text-slate-900 mb-1">Office Partitions</h4>
                             <p className="text-sm text-brand-slate mb-4">Internal glass partitions & boardrooms</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Essential (One side)</span><span className="font-bold text-brand-navy">From $120</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Essential (One side)</span><span className="font-bold text-brand-navy">From $79</span></li>
                                 <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Standard (Both sides)</span><span className="font-bold text-brand-navy">From $139</span></li>
                                 <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Supreme (Detailed)</span><span className="font-bold text-brand-navy">From $229</span></li>
                             </ul>
@@ -390,7 +404,7 @@ export default function PricingPage() {
                         <div>
                             <h4 className="font-bold text-brand-navy mb-1">Commercial Add-Ons & Janitorial Bundles (From $80)</h4>
                             <p className="text-sm text-brand-slate leading-relaxed">
-                                Bundle high-reach exterior glass with regular office janitorial cleaning, signage washing, architectural skylights, or high balustrades for substantial multi-service contract discounts. The minimum for any job is $120.
+                                Bundle high-reach exterior glass with regular office janitorial cleaning, signage washing, architectural skylights, or high balustrades for substantial multi-service contract discounts.
                             </p>
                         </div>
                     </div>
