@@ -17,6 +17,7 @@ import attadale from "./attadale";
 import fremantle from "./fremantle";
 import ardross from "./ardross";
 import melville from "./melville";
+import dalkeith from "./dalkeith";
 
 export interface AreaFact {
     /** Short lead-in, shown in bold. */
@@ -64,4 +65,5 @@ export const AREA_PAGES: Record<string, AreaPage> = {
     [fremantle.slug]: fremantle,
     [ardross.slug]: ardross,
     [melville.slug]: melville,
+    [dalkeith.slug]: dalkeith,
 };

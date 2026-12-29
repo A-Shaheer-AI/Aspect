@@ -20,6 +20,7 @@ const AREAS = {
   ardross: { see: 'Ardross at a glance', council: 'City of Melville', price: '$290', prices: ['$159', '$279', '$499', '$290', '$450'], faq: 'How often should gutters be cleaned near Wireless Hill?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY, FREMANTLE_STUDY], says: ['Gutters start at $290 on one level and $450 on two'], meta: 'Windows from $159 outside or $279 inside and out, gutters from $290.', not: ['Westfield Booragoon Border'] },
   // The old text put the civic centre (it's in Booragoon) and Melville Plaza (it's in Bicton) in this suburb.
   melville: { see: 'Melville at a glance', council: 'City of Melville', price: '$159', prices: ['$159', '$279', '$499', '$190', '$290', '$450'], says: ['at $190 when you book it with another service', 'Gutters are from $290, or $450 if you have an upstairs'], faq: 'Which parts of Melville do you cover?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY, FREMANTLE_STUDY], review: 'Bruce Moore', quote: 'They took photos of the work they had done and I was extremely impressed with the completed work.', meta: 'Windows from $159, gutters from $290.', not: ['Melville Civic Centre', 'Melville Plaza', 'Melville train station'] },
+  dalkeith: { see: 'Dalkeith at a glance', council: 'City of Nedlands', price: '$159', prices: ['$159', '$279', '$499', '$290', '$450'], says: ['A two-storey home starts at $279 for the outside, or $499 inside and out', 'Gutters are from $290, or $450 on two storeys'], faq: 'What does it cost to clean a house with three levels?', faqs: 6, studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY, FREMANTLE_STUDY, MOUNT_PLEASANT_STUDY], meta: 'Windows from $159 outside or $279 inside and out, gutters from $290.' },
 };
 // Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Joondalup's own),
 // the template meta description, and no nearby links or review block.
@@ -52,7 +53,7 @@ const faqSchema = (html) => {
   return [];
 };
 const phrases = (t) => {
-  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont|applecross|attadale|fremantle|ardross|melville/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
+  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont|applecross|attadale|fremantle|ardross|melville|dalkeith/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
   const set = new Set();
   for (let i = 0; i + 5 <= w.length; i++) set.add(w.slice(i, i + 5).join(' '));
   return set;
