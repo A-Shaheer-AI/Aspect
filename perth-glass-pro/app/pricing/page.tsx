@@ -45,7 +45,7 @@ const pricingFaqs = [
                 </p>
                 <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
                     <li><strong>Fixed-Price Packages:</strong> For standard residential properties, our fixed packages (Single Storey from $159, Double Storey from $279) provide the best value with guaranteed pricing and zero surprise charges. You can use our instant online estimator below to calculate your package price in under 60 seconds.</li>
-                    <li><strong>Per-Panel Rates:</strong> Ideal for commercial shopfronts, solar panels (from $10 a panel for up to 20 panels, from $8 a panel for more than 20, and from $1.80 a panel for large arrays), glass pool fencing ($10–$15 per panel), or when you only require a few specific glass panes detailed following renovations or localized bore water damage.</li>
+                    <li><strong>Per-Panel Rates:</strong> Ideal for commercial shopfronts, solar panels (from $10 a panel for the first 20, from $8 for each panel after that, and from $3 a panel for large commercial arrays), glass pool fencing ($10–$15 per panel), or when you only require a few specific glass panes detailed following renovations or localized bore water damage.</li>
                     <li><strong>Hourly Rates:</strong> Primarily utilized for post-construction builders cleans, complex architectural properties with non-standard access, or commercial properties requiring ongoing janitorial porter services.</li>
                     <li><strong>Free On-Site Assessments:</strong> For custom architectural homes, multi-storey commercial buildings, or strata complexes, an experienced technician visits in person to assess window accessibility, glass condition, and specific requirements, providing a fixed written quote with zero obligation.</li>
                 </ul>
@@ -414,11 +414,11 @@ export default function PricingPage() {
                                     Maximize your energy output with professional solar panel washing. We use advanced pure water systems with soft brushes to clean your panels without scratching anti-reflective coatings. A basic wash for a standard home usually comes to $150 to $250. Panels that haven&apos;t been cleaned in a while may not come up 100% spotless. <Link href="/services/solar-panel-washing" className="text-blue-600 hover:underline font-semibold">Read more about solar panel cleaning</Link>
                                 </p>
                                 <ul className="space-y-3">
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Up to 20 Panels</span><span className="font-bold text-brand-navy whitespace-nowrap">From $10/panel</span></li>
-                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">More Than 20 Panels</span><span className="font-bold text-brand-navy whitespace-nowrap">From $8/panel</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">First 20 Panels</span><span className="font-bold text-brand-navy whitespace-nowrap">From $10/panel</span></li>
+                                    <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Each Panel After 20</span><span className="font-bold text-brand-navy whitespace-nowrap">From $8/panel</span></li>
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Minimum Job</span><span className="font-bold text-brand-navy">$120</span></li>
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Commercial Rooftops</span><span className="font-bold text-brand-navy">POA</span></li>
-                                    <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Solar Farms</span><span className="font-bold text-brand-navy">From $1.80/panel</span></li>
+                                    <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Solar Farms</span><span className="font-bold text-brand-navy">From $3/panel</span></li>
                                 </ul>
                             </div>
                         </div>
