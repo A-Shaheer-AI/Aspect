@@ -64,7 +64,7 @@ export default function PricingLayout({ children }: { children: React.ReactNode 
                                     "name": "Solar Panel Cleaning",
                                     "offers": {
                                         "@type": "Offer",
-                                        "price": "290.00",
+                                        "price": "120.00",
                                         "priceCurrency": "AUD"
                                     }
                                 },
