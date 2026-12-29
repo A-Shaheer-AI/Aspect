@@ -55,7 +55,7 @@ export default function PricingLayout({ children }: { children: React.ReactNode 
                                     "name": "Commercial Window Cleaning",
                                     "offers": {
                                         "@type": "Offer",
-                                        "price": "79.00",
+                                        "price": "120.00",
                                         "priceCurrency": "AUD"
                                     }
                                 },

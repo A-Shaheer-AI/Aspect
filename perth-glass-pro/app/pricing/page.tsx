@@ -48,10 +48,11 @@ const pricingFaqs = [
                     <li><strong>Per-Panel Rates:</strong> Ideal for commercial shopfronts, solar panel arrays (from $1.80/panel for large arrays, or package rates for residential roofs), glass pool fencing ($10–$15 per panel), or when you only require a few specific glass panes detailed following renovations or localized bore water damage.</li>
                     <li><strong>Hourly Rates:</strong> Primarily utilized for post-construction builders cleans, complex architectural properties with non-standard access, or commercial properties requiring ongoing janitorial porter services.</li>
                     <li><strong>Free On-Site Assessments:</strong> For custom architectural homes, multi-storey commercial buildings, or strata complexes, an experienced technician visits in person to assess window accessibility, glass condition, and specific requirements, providing a fixed written quote with zero obligation.</li>
+                    <li><strong>Minimum Job:</strong> The minimum for any job is $120, including when you only need a few windows done.</li>
                 </ul>
             </div>
         ),
-        schemaAnswer: "We offer fixed-price residential packages (from $159 single storey, $279 double storey), per-panel pricing (for solar panels, glass pool fencing, shopfronts, or isolated pane restoration), per-hour pricing (for builders cleans and complex commercial jobs), and free on-site quote assessments for custom architectural homes, strata, and commercial facilities."
+        schemaAnswer: "We offer fixed-price residential packages (from $159 single storey, $279 double storey), per-panel pricing (for solar panels, glass pool fencing, shopfronts, or isolated pane restoration), per-hour pricing (for builders cleans and complex commercial jobs), and free on-site quote assessments for custom architectural homes, strata, and commercial facilities. The minimum for any job is $120."
     },
     {
         question: "Do you offer combo discounts, multi-service packages, or referral rewards?",
@@ -335,7 +336,7 @@ export default function PricingPage() {
                         <div>
                             <h4 className="font-bold text-brand-navy mb-1">Residential Add-Ons (From $40)</h4>
                             <p className="text-sm text-brand-slate leading-relaxed">
-                                We offer highly specialized deep cleaning add-ons that can be integrated into any package. These include sliding door track deep scrubbing, interior mirrors, glass pool fencing, balustrades, and skylights.
+                                We offer highly specialized deep cleaning add-ons that can be integrated into any package. These include sliding door track deep scrubbing, interior mirrors, glass pool fencing, balustrades, and skylights. The minimum for any job is $120.
                             </p>
                         </div>
                     </div>
@@ -360,8 +361,8 @@ export default function PricingPage() {
                             <h4 className="text-xl font-bold text-slate-900 mb-1">Shopfronts (Ground)</h4>
                             <p className="text-sm text-brand-slate mb-4">Includes wiping all frames, sills, and glass</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $90</span></li>
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $99</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Essential (External only)</span><span className="font-bold text-brand-navy">From $120</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate">Standard (Inside & Out)</span><span className="font-bold text-brand-navy">From $120</span></li>
                                 <li className="flex justify-between pb-2"><span className="text-brand-slate">Supreme (Detailing)</span><span className="font-bold text-brand-navy">From $179</span></li>
                             </ul>
                         </div>
@@ -378,7 +379,7 @@ export default function PricingPage() {
                             <h4 className="text-xl font-bold text-slate-900 mb-1">Office Partitions</h4>
                             <p className="text-sm text-brand-slate mb-4">Internal glass partitions & boardrooms</p>
                             <ul className="space-y-3">
-                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Essential (One side)</span><span className="font-bold text-brand-navy">From $79</span></li>
+                                <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Essential (One side)</span><span className="font-bold text-brand-navy">From $120</span></li>
                                 <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Standard (Both sides)</span><span className="font-bold text-brand-navy">From $139</span></li>
                                 <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Supreme (Detailed)</span><span className="font-bold text-brand-navy">From $229</span></li>
                             </ul>
@@ -389,7 +390,7 @@ export default function PricingPage() {
                         <div>
                             <h4 className="font-bold text-brand-navy mb-1">Commercial Add-Ons & Janitorial Bundles (From $80)</h4>
                             <p className="text-sm text-brand-slate leading-relaxed">
-                                Bundle high-reach exterior glass with regular office janitorial cleaning, signage washing, architectural skylights, or high balustrades for substantial multi-service contract discounts.
+                                Bundle high-reach exterior glass with regular office janitorial cleaning, signage washing, architectural skylights, or high balustrades for substantial multi-service contract discounts. The minimum for any job is $120.
                             </p>
                         </div>
                     </div>

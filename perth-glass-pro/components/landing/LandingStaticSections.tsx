@@ -117,8 +117,8 @@ export function LandingPromoBlock() {
                         <div className="bg-blue-50 border border-blue-100 p-8 rounded-2xl shadow-sm text-center">
                             <Tag className="w-10 h-10 text-blue-500 mx-auto mb-4" />
                             <h3 className="font-bold text-xl text-brand-navy mb-2">Bundle & Save 10%</h3>
-                            <p className="text-brand-slate mb-4 text-sm leading-relaxed">Group multiple services togetherlike window cleaning, gutter cleaning, solar panel washing, or pressure washingand get a flat 10% off your entire package.</p>
-                            <p className="text-xs text-brand-slate font-bold uppercase">No minimum value</p>
+                            <p className="text-brand-slate mb-4 text-sm leading-relaxed">Group multiple services together, like window cleaning, gutter cleaning, solar panel washing, or pressure washing, and get a flat 10% off your entire package.</p>
+                            <p className="text-xs text-brand-slate font-bold uppercase">Min. order value $120</p>
                         </div>
                         <div className="bg-yellow-50 border border-yellow-100 p-8 rounded-2xl shadow-sm text-center transform md:-translate-y-4 mt-4 md:mt-0">
                             <div className="bg-action-gold text-brand-navy font-bold text-xs px-3 py-1 rounded-full w-max mx-auto mb-4 tracking-wider uppercase">Most Popular</div>
