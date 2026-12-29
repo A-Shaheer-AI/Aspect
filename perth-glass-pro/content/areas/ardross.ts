@@ -12,7 +12,7 @@ const ardross: AreaPage = {
     // Ardross and Applecross".
     // Source: https://www.melvillecity.com.au/planning-and-building/local-planning-strategy,-scheme-policies-and-plans/activity-centre-and-structure-plans/riseley-activity-centre
     answer:
-        "Aspect Window Cleaning cleans windows, gutters and solar panels in Ardross. The suburb has bushland on its western border, and shops and restaurants where Riseley Street meets Canning Highway. We clean houses, townhouses and shopfronts, inside and out, and every quote is free.",
+        "Aspect Window Cleaning cleans windows, gutters and solar panels in Ardross. The suburb has shops and restaurants where Riseley Street meets Canning Highway. We clean houses, townhouses and shopfronts, inside and out, and every quote is free.",
     seeHeading: "Ardross at a glance",
     see: [
         {
@@ -33,7 +33,7 @@ const ardross: AreaPage = {
             text: "The City's yearly fire notice requires every owner and occupier to keep roofs and gutters free of anything that could burn. The 2026-27 notice runs from 1 November to 30 April. Dates can change, so check the City's website each year.",
         },
         {
-            title: "Bigger homes than most.",
+            title: "More four-bedroom homes than usual.",
             // ABS 2021 QuickStats, Ardross (SAL50024): 1,668 occupied private dwellings; separate house 80.3%; 4 or more
             // bedrooms 51.3% (Western Australia 44.7%).
             // Source: https://www.abs.gov.au/census/find-census-data/quickstats/2021/SAL50024
@@ -73,9 +73,9 @@ const ardross: AreaPage = {
             answer: "Yes. Ask for both in one quote. We use a soft brush and purified water on the panels, with no chemicals.",
         },
         {
-            // Our case study: mount-pleasant-pre-sale-window-cleaning (content/case-studies.ts): four people, about four hours.
+            // Our case study, shown on this page: mount-pleasant-pre-sale-window-cleaning (content/case-studies.ts).
             question: "How long does it take to clean the windows on a large house?",
-            answer: "It depends on how much glass there is. As a guide, a big home in Mount Pleasant, the next suburb east, took four of us about four hours, with the louvres, tracks, flyscreens and pool fence included.",
+            answer: "It depends on how much glass there is, and on extras such as louvres, tracks and a pool fence. Our Mount Pleasant case study, on this page, shows what one large home in the next suburb took.",
         },
         {
             // Shopfronts: "Includes wiping all frames, sills, and glass"; offices "up to 4 storeys" (app/pricing/page.tsx).

@@ -6,7 +6,7 @@ const fremantle: AreaPage = {
     // Source: https://www.fremantle.wa.gov.au/
     council: "City of Fremantle",
     heroLine: "Window and pressure cleaning for Fremantle homes, shops and cafes.",
-    metaDescription: "Window and pressure cleaning in Fremantle for homes, apartments and shops. Windows from $159, shopfronts from $120, gutters from $290. Free quotes.",
+    metaDescription: "Window and pressure cleaning in Fremantle for homes, apartments and shops. Windows from $159, shopfront windows from $120, gutters from $290. Free quotes.",
     guideHeading: "Window and pressure cleaning in Fremantle: old limestone, sea air and shopfronts",
     answer:
         "Aspect Window Cleaning cleans windows, shopfronts, gutters and driveways in Fremantle. The buildings run from old limestone to blocks of flats, so how we clean changes with the job. We do homes, shops, cafes and offices, inside and out. Quotes are free.",
@@ -59,14 +59,14 @@ const fremantle: AreaPage = {
     // gutters $290 / $450). Ahmed, 19 Dec 2026: $120 is the minimum for any job, so shopfronts start there, and the driveway
     // price is only for a driveway booked with another service.
     prices:
-        "Windows start at $159 outside or $279 inside and out on one level, $279 or $499 on two, and $169 or $309 for an apartment. Shopfronts start at $120, our minimum for any job. Pressure cleaning a driveway is from $190 when you book it with another service. Gutters are from $290, or $450 on two levels.",
+        "Windows start at $159 outside or $279 inside and out on one level, $279 or $499 on two, and $169 or $309 for an apartment. Shopfront windows start at $120, our minimum for any job. Pressure cleaning a driveway is from $190 when you book it with another service. Gutters are from $290, or $450 on two levels.",
     faqTitle: "Questions about window and pressure cleaning in Fremantle",
     faqs: [
         {
             // "If you're unsure about a specific surface, just ask - we'll advise the safest and most effective approach."
             // (app/services/pressure-washing/page.tsx)
             question: "Is pressure cleaning safe for my old paving?",
-            answer: "The City's advice is about walls. With paving it depends on what it's made of and how worn it is, so send us a few photos and we'll tell you the safest way to clean it before you book.",
+            answer: "It depends on what it's made of and how worn it is. Send us a few photos and we'll tell you the safest way to clean it before you book.",
         },
         {
             // "an annual pressure wash is sufficient ... Properties near bushland, coastal areas, or with heavy tree coverage may

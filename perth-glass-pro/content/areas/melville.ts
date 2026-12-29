@@ -11,7 +11,7 @@ const melville: AreaPage = {
     // Source: https://reiwa.com.au/suburb/melville/
     guideHeading: "Window and gutter cleaning in Melville: homes between two highways",
     answer:
-        "Aspect Window Cleaning looks after windows, gutters, driveways and solar panels in Melville. Most homes here are separate houses, and nearly one in five is a townhouse, terrace or similar. Book one job or several together, and we'll give you a free quote for the lot.",
+        "Aspect Window Cleaning looks after windows, gutters, driveways and solar panels in Melville. We clean houses, townhouses and shopfronts. Book one job or several together, and we'll give you a free quote for the lot.",
     seeHeading: "Melville at a glance",
     see: [
         {
@@ -38,12 +38,12 @@ const melville: AreaPage = {
     jobHeading: "How we clean in Melville",
     job: [
         // Bruce Moore's Google review, 24 July 2026 (below): "placing ladders on the sides of the house", "they were on the roof
-        // cleaning the gutters", "They took photos of the work they had done".
-        "At the Melville home in the review below, we cleaned the gutters from ladders and up on the roof, then took photos of the finished work.",
+        // cleaning the gutters".
+        "At the Melville home in the review below, we cleaned the gutters from ladders and up on the roof.",
         "Is yours one of the older houses, with an extension on it? Tell us when you ask for a quote. The old part and the new part can have quite different windows, and we'd like to get the price right the first time.",
-        "In a townhouse, let us know which windows are yours and how we get to the back. If your neighbours want theirs done too, we can price the group together.",
+        "In a townhouse, let us know which windows are yours and how we get to the back.",
         // Rotary flat-surface cleaners for driveways and paving: app/pricing/page.tsx.
-        "Driveways and paving are pressure cleaned with a rotary surface cleaner. It makes sense to do them before the windows, so any splashes come off when we wash the glass.",
+        "Driveways and paving are pressure cleaned with a rotary surface cleaner.",
     ],
     // A Google review of a job in this suburb, 24 July 2026: "my place in Melville to clean my gutters". One sentence of it,
     // word for word.
@@ -64,11 +64,10 @@ const melville: AreaPage = {
             answer: "All of it, from Canning Highway down to Leach Highway, with the streets around Kadidjiny Park in between. If parking is tight on yours, tell us the best spot.",
         },
         {
-            // The package cards (components/pricing/pricingData.ts): Essential is the outside glass, frames and sills, "No
-            // flyscreen washing"; Standard adds the inside, "Flyscreens dusted and wiped down" and "Basic track wipe included";
-            // deep track cleaning is an add-on or part of Supreme.
+            // The package cards (components/pricing/pricingData.ts): Essential is the outside glass, frames and sills; Standard
+            // adds the inside and "Basic track wipe included"; deep track cleaning is an add-on or part of Supreme.
             question: "What do I get for the starting price?",
-            answer: "For windows, the lower price covers the outside glass, frames and sills. The higher one adds the inside, dusts the flyscreens and gives the tracks a basic wipe. Deep cleaning of the tracks is extra.",
+            answer: "For windows, the lower price covers the outside glass, frames and sills. The higher one adds the inside and gives the tracks a basic wipe. Deep cleaning of the tracks is extra.",
         },
         {
             // "a professional clean every 3 to 6 months ... extensive tree canopy coverage or is exposed to garden bore sprinklers,
@@ -79,8 +78,8 @@ const melville: AreaPage = {
         {
             // "Bundling window cleaning with solar panel washing, gutter cleaning, or driveway pressure washing on the same visit
             // unlocks multi-service bundle savings" (app/pricing/page.tsx).
-            question: "Is it cheaper to book the windows, gutters and driveway together?",
-            answer: "Yes. We take something off when you add gutters, a driveway or solar panels to a window clean on the same visit. Ask for everything in one quote and you'll see the saving.",
+            question: "Is it cheaper to book the windows and gutters together?",
+            answer: "Yes. We take something off when you add gutters or solar panels to a window clean on the same visit. Ask for everything in one quote and you'll see the saving.",
         },
         {
             // The Melville District Activity Centre: "the area around the Melville Plaza Shopping Centre and the corner of Stock Road
