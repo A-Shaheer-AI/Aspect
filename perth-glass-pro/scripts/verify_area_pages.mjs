@@ -7,18 +7,25 @@ const BASE = process.argv[2] || 'http://localhost:3000';
 const SUBIACO_STUDY = 'post-renovation-to-auction-window-cleaning-subiaco';
 const WEST_PERTH_STUDY = 'grounded-office-window-cleaning-west-perth';
 const MOUNT_PLEASANT_STUDY = 'mount-pleasant-pre-sale-window-cleaning';
+const FREMANTLE_STUDY = 'fremantle-heritage-brick-paver-pressure-clean';
+// The least any job costs (Ahmed, 19 Dec 2026).
+const MINIMUM = '$120';
 const AREAS = {
   subiaco: { see: 'Subiaco at a glance', council: 'City of Subiaco', price: '$279', faq: 'Can you work with my property manager or agent in Subiaco?', faqs: 4, studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
   floreat: { see: 'Floreat at a glance', council: 'Town of Cambridge', price: '$290', faq: 'How often should gutters be cleaned in Floreat?', faqs: 5, studies: [SUBIACO_STUDY], notStudies: [WEST_PERTH_STUDY] },
   jolimont: { see: 'Jolimont at a glance', council: 'City of Subiaco and Town of Cambridge', price: '$279', faq: 'Can our strata book the common glass in Jolimont?', faqs: 4, studies: [SUBIACO_STUDY, WEST_PERTH_STUDY], notStudies: [] },
   applecross: { see: 'Applecross at a glance', council: 'City of Melville', price: '$859', prices: ['$479', '$859', '$279', '$499', '$159', '$169', '$309'], faq: 'Can you clean the windows after a renovation in Applecross?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY], review: 'Hannah Hopkins', quote: 'Very responsive, good price and great attention to detail.', meta: 'Two-storey from $279 outside or $499 inside and out' },
   attadale: { see: 'Attadale at a glance', council: 'City of Melville', price: '$290', prices: ['$450', '$499', '$290', '$279', '$159'], faq: 'What does a gutter clean in Attadale include?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY], review: 'Elizabeth Campbell', quote: 'Very diligent workers and effective job gutter cleaning at our home in Attadale.', meta: 'Single-storey gutters from $290' },
+  fremantle: { see: 'Fremantle at a glance', council: 'City of Fremantle', price: '$190', prices: ['$120', '$159', '$279', '$499', '$169', '$309', '$190', '$290', '$450'], says: ['from $190 when you book it with another service', 'Shopfront windows start at $120', '$169 or $309 for an apartment', 'Gutters are from $290, or $450 on two levels'], faq: 'Is pressure cleaning safe for my old paving?', faqs: 5, studies: [FREMANTLE_STUDY], notStudies: [SUBIACO_STUDY, MOUNT_PLEASANT_STUDY], meta: 'Windows from $159, shopfront windows from $120, gutters from $290.' },
+  ardross: { see: 'Ardross at a glance', council: 'City of Melville', price: '$290', prices: ['$159', '$279', '$499', '$290', '$450'], faq: 'How often should gutters be cleaned near Wireless Hill?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY, FREMANTLE_STUDY], says: ['Gutters start at $290 on one level and $450 on two'], meta: 'Windows from $159 outside or $279 inside and out, gutters from $290.', not: ['Westfield Booragoon Border'] },
+  // The old text put the civic centre (it's in Booragoon) and Melville Plaza (it's in Bicton) in this suburb.
+  melville: { see: 'Melville at a glance', council: 'City of Melville', price: '$159', prices: ['$159', '$279', '$499', '$190', '$290', '$450'], says: ['at $190 when you book it with another service', 'Gutters are from $290, or $450 if you have an upstairs'], faq: 'Which parts of Melville do you cover?', faqs: 5, studies: [MOUNT_PLEASANT_STUDY], notStudies: [SUBIACO_STUDY, FREMANTLE_STUDY], review: 'Bruce Moore', quote: 'They took photos of the work they had done and I was extremely impressed with the completed work.', meta: 'Windows from $159, gutters from $290.', not: ['Melville Civic Centre', 'Melville Plaza', 'Melville train station'] },
 };
-// Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Fremantle's own),
+// Suburbs with no file of its own must render as before: the template guide, the template FAQs (and Joondalup's own),
 // the template meta description, and no nearby links or review block.
 const TEMPLATE_PAGES = [
   { slug: 'nedlands', name: 'Nedlands', faqs: 8, faq: 'How often should windows be cleaned in Nedlands?' },
-  { slug: 'fremantle', name: 'Fremantle', faqs: 10, faq: 'How do you handle coastal salt spray on Fremantle windows?' },
+  { slug: 'joondalup', name: 'Joondalup', faqs: 10, faq: 'Do you offer gutter cleaning and downpipe clearing in Joondalup?' },
 ];
 
 const get = async (path) => {
@@ -45,7 +52,7 @@ const faqSchema = (html) => {
   return [];
 };
 const phrases = (t) => {
-  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont|applecross|attadale/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
+  const w = t.toLowerCase().replace(/subiaco|floreat|jolimont|applecross|attadale|fremantle|ardross|melville/g, 'place').replace(/[^a-z0-9$ ]+/g, ' ').split(' ').filter(Boolean);
   const set = new Set();
   for (let i = 0; i + 5 <= w.length; i++) set.add(w.slice(i, i + 5).join(' '));
   return set;
@@ -65,6 +72,8 @@ for (const [slug, want] of Object.entries(AREAS)) {
   check(`${slug}: confirmed price shown`, t.includes(want.price));
   check(`${slug}: template guide replaced`, !t.includes(`Window & Exterior Cleaning Guide for`));
   if (slug === 'floreat') check('floreat: no "City of Perth"', !t.includes('City of Perth'));
+  for (const words of want.says ?? []) check(`${slug}: says "${words}"`, t.includes(words));
+  for (const wrong of want.not ?? []) check(`${slug}: no "${wrong}"`, !t.includes(wrong));
   if (slug === 'jolimont') check('jolimont: no "Pat Goodridge"', !t.includes('Pat Goodridge'));
   const faqs = faqSchema(html);
   check(`${slug}: FAQ schema holds the local questions`, faqs.some((f) => f.name === want.faq) && faqs.length === want.faqs, `${faqs.length} questions`);
@@ -104,7 +113,9 @@ for (const [slug, want] of Object.entries(AREAS)) {
   if (want.prices) {
     const shown = [...new Set(guides[slug].match(/\$\d+/g) ?? [])].sort();
     check(`${slug}: guide shows these prices and no others`, shown.join() === [...want.prices].sort().join(), shown.join(' '));
-    check(`${slug}: each price is on the pricing page`, shown.every((p) => pricing.includes(p)));
+    const elsewhere = [meta, ...faqs.map((f) => f.answer)].join(' ').match(/\$[\d,]*\d/g) ?? [];
+    check(`${slug}: no other price in the description or the answers`, elsewhere.every((p) => want.prices.includes(p)), elsewhere.join(' '));
+    check(`${slug}: each price is on the pricing page, or is the minimum`, shown.every((p) => p === MINIMUM || pricing.includes(p)));
   }
   // No FAQ answer repeats the guide above it (Ahmed asked for duplicates to go, 19 Dec 2026).
   const guidePhrases = phrases(guides[slug]);
