@@ -226,14 +226,14 @@ const solarFAQs: FaqsType[] = [
         answer: (
             <div className="space-y-2">
                 <p>
-                    Solar panel cleaning costs in Perth typically range from <strong>$150 to $250</strong> for a standard residential rooftop system (16 to 24 panels), which averages roughly <strong>$6.00 to $10.00 per panel</strong> depending on roof pitch, height (single vs. double storey), and accessibility.
+                    Solar panel cleaning in Perth starts from <strong>$10 per panel</strong> for the first 20 panels, then <strong>$8</strong> for each panel after that, with a <strong>$120 minimum</strong> for any job. A basic wash for a standard home usually comes to <strong>$150 to $250</strong>, depending on roof pitch, height (single vs. double storey), and accessibility. Panels that haven&apos;t been cleaned in a while may not come up 100% spotless.
                 </p>
                 <p>
-                    For commercial rooftop arrays or large installations (50 to 500+ panels), commercial volume rates start from <strong>$1.80 to $3.50 per panel</strong>. Furthermore, you can unlock <strong>15% to 20% multi-service bundle savings</strong> when adding solar panel washing to a residential window cleaning or gutter clearing booking. Check our full rates on our <Link href="/pricing" className="text-action-gold font-semibold underline">window cleaning prices Perth</Link> page.
+                    For commercial rooftop arrays or large installations (50 to 500+ panels), commercial volume rates start from <strong>$3 per panel</strong>. Furthermore, you can unlock <strong>15% to 20% multi-service bundle savings</strong> when adding solar panel washing to a residential window cleaning or gutter clearing booking. Check our full rates on our <Link href="/pricing" className="text-action-gold font-semibold underline">window cleaning prices Perth</Link> page.
                 </p>
             </div>
         ),
-        schemaAnswer: "Solar panel cleaning costs in Perth typically range from $150 to $250 for a standard residential rooftop system (16 to 24 panels), which averages roughly $6.00 to $10.00 per panel depending on roof pitch, height (single vs. double storey), and accessibility. For commercial rooftop arrays or large installations (50 to 500+ panels), commercial volume rates start from $1.80 to $3.50 per panel. Furthermore, you can unlock 15% to 20% multi-service bundle savings when adding solar panel washing to a residential window cleaning or gutter clearing booking. Check our full rates on our window cleaning prices Perth page.",
+        schemaAnswer: "Solar panel cleaning in Perth starts from $10 per panel for the first 20 panels, then $8 for each panel after that, with a $120 minimum for any job. A basic wash for a standard home usually comes to $150 to $250, depending on roof pitch, height (single vs. double storey), and accessibility. Panels that haven't been cleaned in a while may not come up 100% spotless. For commercial rooftop arrays or large installations (50 to 500+ panels), commercial volume rates start from $3 per panel. Furthermore, you can unlock 15% to 20% multi-service bundle savings when adding solar panel washing to a residential window cleaning or gutter clearing booking. Check our full rates on our window cleaning prices Perth page.",
     },
 ];
 
