@@ -10,7 +10,7 @@ export const HOME_FAQS: HomeFAQItem[] = [
     },
     {
         question: "Do you offer combo deals, package discounts, or referral rewards?",
-        answer: "Yes! We offer a flat 'Bundle & Save 10%' discount when you group two or more services in a single booking (e.g. window cleaning + gutter cleaning, solar panel washing, or pressure washing) with no minimum order value. For residential properties, single-storey packages start from $159 (Basic) and $279 (Standard including tracks, screens & sills), while double-storey packages start from $279. Furthermore, our Refer-a-Friend program rewards you with $30 to $50 off your next service when your referred neighbour or contact books with Aspect."
+        answer: "Yes! We offer a flat 'Bundle & Save 10%' discount when you group two or more services in a single booking (e.g. window cleaning + gutter cleaning, solar panel washing, or pressure washing). The minimum for any job is $120. For residential properties, single-storey packages start from $159 (Basic) and $279 (Standard including tracks, screens & sills), while double-storey packages start from $279. Furthermore, our Refer-a-Friend program rewards you with $30 to $50 off your next service when your referred neighbour or contact books with Aspect."
     },
     {
         question: "What equipment standards and technology do you use?",

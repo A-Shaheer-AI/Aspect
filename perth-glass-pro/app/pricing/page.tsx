@@ -48,10 +48,11 @@ const pricingFaqs = [
                     <li><strong>Per-Panel Rates:</strong> Ideal for commercial shopfronts, solar panel arrays (from $1.80/panel for large arrays, or package rates for residential roofs), glass pool fencing ($10–$15 per panel), or when you only require a few specific glass panes detailed following renovations or localized bore water damage.</li>
                     <li><strong>Hourly Rates:</strong> Primarily utilized for post-construction builders cleans, complex architectural properties with non-standard access, or commercial properties requiring ongoing janitorial porter services.</li>
                     <li><strong>Free On-Site Assessments:</strong> For custom architectural homes, multi-storey commercial buildings, or strata complexes, an experienced technician visits in person to assess window accessibility, glass condition, and specific requirements, providing a fixed written quote with zero obligation.</li>
+                    <li><strong>Minimum Job:</strong> The minimum for any job is $120, including when you only need a few windows done.</li>
                 </ul>
             </div>
         ),
-        schemaAnswer: "We offer fixed-price residential packages (from $159 single storey, $279 double storey), per-panel pricing (for solar panels, glass pool fencing, shopfronts, or isolated pane restoration), per-hour pricing (for builders cleans and complex commercial jobs), and free on-site quote assessments for custom architectural homes, strata, and commercial facilities."
+        schemaAnswer: "We offer fixed-price residential packages (from $159 single storey, $279 double storey), per-panel pricing (for solar panels, glass pool fencing, shopfronts, or isolated pane restoration), per-hour pricing (for builders cleans and complex commercial jobs), and free on-site quote assessments for custom architectural homes, strata, and commercial facilities. The minimum for any job is $120."
     },
     {
         question: "Do you offer combo discounts, multi-service packages, or referral rewards?",
@@ -78,11 +79,11 @@ const pricingFaqs = [
                     <strong>None whatsoever.</strong> Aspect Window Cleaning operates with complete pricing transparency. We service all 370+ suburbs across the Greater Perth metropolitan region — from Joondalup and Alkimos in the north to Rockingham and Mandurah in the south, coastal suburbs to the Perth Hills — with <strong>zero travel charges or callout fees</strong> on all confirmed bookings.
                 </p>
                 <p>
-                    Every quote covers pure water filtration, professional labor, height safety equipment, eco-friendly supplies, and $20M public liability insurance. The price you are quoted is the price on your invoice.
+                    Every quote covers pure water filtration, professional labor, height safety equipment, eco-friendly supplies, and $20M public liability insurance. The price you are quoted is the price on your invoice, and the minimum for any job is $120.
                 </p>
             </div>
         ),
-        schemaAnswer: "There are no hidden fees, travel charges, or callout fees anywhere across the 370+ suburbs in Greater Perth. All quotes include pure water filtration, labor, equipment, and $20M public liability insurance."
+        schemaAnswer: "There are no hidden fees, travel charges, or callout fees anywhere across the 370+ suburbs in Greater Perth. All quotes include pure water filtration, labor, equipment, and $20M public liability insurance. The minimum for any job is $120."
     },
     {
         question: "How do you handle double-storey homes and high-reach glass, and how does it affect pricing?",
@@ -287,6 +288,17 @@ export default function PricingPage() {
             {/* Detailed Pricing Tables */}
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 
+                {/* Minimum job */}
+                <div className="bg-blue-50/70 p-6 rounded-2xl border border-blue-100 flex items-start gap-4 mb-12">
+                    <Info className="w-6 h-6 text-blue-600 shrink-0 mt-1" />
+                    <div>
+                        <p className="text-lg font-bold text-brand-navy mb-1">$120 minimum for any job</p>
+                        <p className="text-brand-slate leading-relaxed">
+                            If your clean comes to less, you can add another service, or book together with someone nearby, to reach $120. Otherwise, the job is charged at $120.
+                        </p>
+                    </div>
+                </div>
+
                 {/* Residential */}
                 <div className="mb-20">
                     <div className="flex items-center justify-between mb-8 border-b pb-4">
@@ -354,6 +366,9 @@ export default function PricingPage() {
                             Learn more about Commercial Services &rarr;
                         </Link>
                     </div>
+                    <p className="text-brand-slate leading-relaxed mb-6">
+                        <strong className="text-brand-navy">The minimum for any job is $120</strong>, even where a price below starts lower. If your clean comes to less, you can add another service, or book together with someone nearby, to reach $120.
+                    </p>
                     
                     <div className="grid md:grid-cols-3 gap-6 mb-8">
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
