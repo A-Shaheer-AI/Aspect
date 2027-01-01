@@ -266,13 +266,13 @@ async function save(lead: LeadEmailData, done: Done, lastJobId: string | undefin
         });
         const { opportunity } = same
             ? await ask(answerMs, "PUT", `/opportunities/${same.id}`, job)
-            : await ask(answerMs, "POST", "/opportunities", {
+            : await ask(answerMs, "POST", "/opportunities/", { // GHL's docs leave off the last slash; without it, 404
                 ...job, pipelineId, pipelineStageId: stageId, contactId: done.contactId, status: "open", source: FROM_WEBSITE + form,
             });
         done.jobId = (opportunity as Json).id as string;
     }
 
-    await ask(answerMs, "POST", "/notes", {
+    await ask(answerMs, "POST", "/notes/", { // the last slash is needed here too
         body: noteFor(lead, form, leadSource),
         relations: [{ objectKey: "contact", recordId: done.contactId }, { objectKey: "opportunity", recordId: done.jobId }],
     });

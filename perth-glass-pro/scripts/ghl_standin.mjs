@@ -67,7 +67,7 @@ export async function startStandIn(port = 0) {
       const { fields, ...rest } = job;
       return [200, { opportunity: { ...rest, customFields: Object.entries(fields).map(([k, fieldValue]) => ({ id: `field-${k}`, fieldValue })) } }];
     }
-    if ((method === 'POST' && path === '/opportunities') || (method === 'PUT' && job)) {
+    if ((method === 'POST' && path === '/opportunities/') || (method === 'PUT' && job)) {
       if (method === 'POST') for (const k of ['pipelineId', 'name', 'status']) if (!body[k]) return [422, { message: `${k} is required` }];
       if (body.name?.length > 255) return [422, { message: 'name is too long' }];
       if ('monetaryValue' in body && !(typeof body.monetaryValue === 'number' && body.monetaryValue >= 0)) return [422, { code: 'OPPORTUNITY_MONETARY_VALUE_INVALID' }];
@@ -76,7 +76,7 @@ export async function startStandIn(port = 0) {
       if (job) { Object.assign(job, rest); Object.assign(job.fields, fields); return [200, { opportunity: job }]; }
       return [201, { opportunity: crm.addJob({ ...rest, fields }) }];
     }
-    if (method === 'POST' && path === '/notes') {
+    if (method === 'POST' && path === '/notes/') {
       if (!body.body || body.body.length > 65000 || !body.relations?.length) return [422, { message: 'body and relations are required' }];
       const note = { id: id('note'), ...body };
       crm.notes.push(note);
