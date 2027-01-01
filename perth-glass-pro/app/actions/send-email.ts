@@ -407,8 +407,15 @@ export async function sendLeadEmail(data: LeadEmailData) {
             </div>
         `;
 
-        // The enquiry also goes into GHL, once the visitor has their answer, so no form waits for it and a GHL
-        // fault can't stop the email below. If GHL doesn't take it, a second email asks for it to be added by hand.
+        const { data: emailResult, error } = await resend.emails.send({
+            from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+            to: toEmail,
+            subject: subject,
+            html: htmlContent,
+        });
+
+        // The enquiry also goes into GHL, after the email above is sent and the visitor has their answer, so neither
+        // waits for GHL. If GHL doesn't take it, a second email asks for it to be added by hand.
         if (ghlIsOn()) {
             after(async () => {
                 const saved = await sendEnquiryToGhl({
@@ -423,6 +430,7 @@ export async function sendLeadEmail(data: LeadEmailData) {
                     fbclid: extractedFbclid,
                     msclkid: extractedMsclkid,
                     utmSource: extractedSource,
+                    utmMedium: extractedMedium,
                     utmCampaign: extractedCampaign,
                     utmTerm: extractedKeyword,
                 });
@@ -438,13 +446,6 @@ export async function sendLeadEmail(data: LeadEmailData) {
                 if (alertError) console.error("GHL alert email failed:", alertError);
             });
         }
-
-        const { data: emailResult, error } = await resend.emails.send({
-            from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
-            to: toEmail,
-            subject: subject,
-            html: htmlContent,
-        });
 
         if (error) {
             console.error("Resend API Error:", error);

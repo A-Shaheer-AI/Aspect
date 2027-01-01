@@ -2,7 +2,8 @@
  * Puts a website enquiry into GoHighLevel: the customer, a job in New Leads, and a note with everything they typed.
  *
  * - Someone already in GHL (same phone or email) is left exactly as they are. They only get a new job and a note.
- * - The same person sending again within a day, before the office has moved the job on, stays on one job.
+ * - The same person sending again within a day, before the office has moved the job on, stays on one job. The pricing
+ *   estimator needs this: it sends up to three times, seconds apart.
  * - It is off until GHL_API_KEY, GHL_PIPELINE_ID and GHL_NEW_LEAD_STAGE_ID are set on the server. The key is a
  *   private integration made in the GHL sub-account, allowed to: view and edit contacts, view and edit
  *   opportunities, and edit notes.
@@ -20,6 +21,7 @@ const SERVICES = [
     "Solar Panel Cleaning", "Gutter Cleaning", "Pressure Cleaning",
 ];
 const NO_SERVICE = "website enquiry";
+const FROM_WEBSITE = "Website: "; // starts the source of every customer and job made here
 
 const settings = () => ({
     key: process.env.GHL_API_KEY,
@@ -43,7 +45,7 @@ class GhlError extends Error {
     }
 }
 
-async function ask(signal: AbortSignal, method: string, path: string, body?: Json): Promise<Json> {
+async function ask(answerMs: number, method: string, path: string, body?: Json): Promise<Json> {
     let res: Response;
     let answer: unknown;
     try {
@@ -57,7 +59,7 @@ async function ask(signal: AbortSignal, method: string, path: string, body?: Jso
             },
             body: body && JSON.stringify(body),
             cache: "no-store",
-            signal,
+            signal: AbortSignal.timeout(answerMs),
         });
         answer = res.ok ? await res.json() : null;
     } catch {
@@ -72,14 +74,16 @@ async function ask(signal: AbortSignal, method: string, path: string, body?: Jso
 const filled = <T extends Json>(values: T) =>
     Object.fromEntries(Object.entries(values).filter(([, v]) => v !== undefined && v !== null && v !== "")) as Partial<T>;
 
-/** An Australian number the way GHL stores it, +61. A number without an area code is read as a Perth one. */
+/**
+ * A phone number the way GHL stores it: +61 for an Australian one, and a number without an area code is a Perth one.
+ * GHL refuses a number it can't read, so a mistyped one is left off the customer. It's still in the note.
+ */
 function phoneForGhl(typed: string): string | undefined {
     const digits = typed.replace(/\D/g, "");
-    if (typed.trim().startsWith("+")) return `+${digits}`;
-    if (/^0[2-478]\d{8}$/.test(digits)) return `+61${digits.slice(1)}`;
-    if (/^4\d{8}$/.test(digits) || /^1[38]00\d{6}$/.test(digits)) return `+61${digits}`;
-    if (/^[69]\d{7}$/.test(digits)) return `+618${digits}`;
-    return undefined;
+    if (/^\s*\+(?!61)/.test(typed)) return `+${digits}`;
+    const national = digits.replace(/^(00)?(61)?0*/, "");
+    if (/^([2-478]\d{8}|1[38]00\d{6})$/.test(national)) return `+61${national}`;
+    return /^[69]\d{7}$/.test(digits) ? `+618${digits}` : undefined;
 }
 
 const emailForGhl = (typed = "") => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(typed.trim()) ? typed.trim() : undefined);
@@ -127,7 +131,7 @@ function leadSourceFor(lead: LeadEmailData): string {
     if (lead.gclid || lead.gbraid || lead.wbraid || words.includes("google ads")) return "Google Ads";
     if (lead.fbclid || from("facebook", "instagram") || /\b(facebook|instagram|meta)\b/.test(words)) return "Facebook";
     if (from("chatgpt", "openai", "perplexity", "claude") || /\b(chatgpt|openai|perplexity|claude)\b/.test(words)) return "ChatGPT";
-    if (!lead.msclkid && from("google", "bing", "yahoo", "duckduckgo")) return "Organic";
+    if (lead.utmMedium === "organic" || (!lead.msclkid && from("google", "bing", "yahoo", "duckduckgo"))) return "Organic";
     return "Website form";
 }
 
@@ -146,7 +150,7 @@ function noteFor(lead: LeadEmailData, form: string, leadSource: string): string 
         "Asked for": lead.serviceType,
         Package: packageFor(lead.selectedTier).name,
         "Package price shown": lead.packagePrice,
-        "Website estimate": lead.priceEstimate && `$${Number(lead.priceEstimate).toFixed(2)}, not a quote`,
+        "Website estimate": lead.priceEstimate && `$${Number(lead.priceEstimate).toFixed(2)} + GST, not a quote`,
         Urgent: lead.isUrgent && "Yes",
         Storeys: storeysFor(lead.storeys) || lead.storeys,
         Windows: scope,
@@ -163,24 +167,49 @@ function noteFor(lead: LeadEmailData, form: string, leadSource: string): string 
     return ["<b>Website enquiry</b>", ...typed].join("<br>").slice(0, 60000);
 }
 
-async function findCustomer(signal: AbortSignal, phone?: string, email?: string): Promise<string | undefined> {
+async function findCustomer(answerMs: number, phone?: string, email?: string): Promise<string | undefined> {
     for (const [by, value] of [["number", phone], ["email", email]]) {
         if (!value) continue;
-        const { contact } = await ask(signal, "GET", `/contacts/search/duplicate?${by}=${encodeURIComponent(value)}`);
+        const { contact } = await ask(answerMs, "GET", `/contacts/search/duplicate?${by}=${encodeURIComponent(value)}`);
         if (contact) return (contact as Json).id as string;
     }
 }
 
-/** The job this person started in the last day and the office hasn't moved yet, if there is one. */
-async function findSameEnquiry(signal: AbortSignal, contactId: string): Promise<Json | undefined> {
-    const { pipelineId, stageId } = settings();
-    const query = new URLSearchParams({ contactId, pipelineId: pipelineId!, pipelineStageId: stageId!, status: "open" });
-    const { opportunities } = await ask(signal, "GET", `/opportunities/search?${query}`);
-    return (opportunities as Json[]).find((job) => Date.now() - Date.parse(String(job.createdAt)) < DAY_MS);
+/** A job this website made in the last day that the office hasn't moved yet. Only such a job is ever added to. */
+function isOpenEnquiry(job: Json): boolean {
+    return job.status === "open"
+        && job.pipelineStageId === settings().stageId
+        && String(job.source).startsWith(FROM_WEBSITE)
+        && Date.now() - Date.parse(String(job.createdAt)) < DAY_MS;
 }
 
+async function searchOpenEnquiry(answerMs: number, contactId: string): Promise<Json | undefined> {
+    const { pipelineId, stageId } = settings();
+    const query = new URLSearchParams({ contactId, pipelineId: pipelineId!, pipelineStageId: stageId!, status: "open" });
+    const { opportunities } = await ask(answerMs, "GET", `/opportunities/search?${query}`);
+    return (opportunities as Json[]).find(isOpenEnquiry);
+}
+
+async function readOpenEnquiry(answerMs: number, jobId: string): Promise<Json | undefined> {
+    try {
+        const { opportunity } = await ask(answerMs, "GET", `/opportunities/${jobId}`);
+        return isOpenEnquiry(opportunity as Json) ? (opportunity as Json) : undefined;
+    } catch (error) {
+        if ((error as GhlError).status === 404) return undefined; // the office deleted it
+        throw error;
+    }
+}
+
+/** The services already ticked on a job: the one box whose ticks are all services. */
+function tickedServices(job?: Json): string[] {
+    const boxes = ((job?.customFields as Json[] | undefined) ?? []).map((f) => f.fieldValueArray ?? f.fieldValue);
+    return (boxes.find((v) => Array.isArray(v) && v.length && v.every((s) => SERVICES.includes(s))) as string[]) ?? [];
+}
+
+type Done = { contactId?: string; jobId?: string };
+
 /** One go at it. `done` remembers what was saved, so a second go carries on instead of starting again. */
-async function save(lead: LeadEmailData, done: { contactId?: string; jobId?: string }, signal: AbortSignal) {
+async function save(lead: LeadEmailData, done: Done, lastJobId: string | undefined, answerMs: number) {
     const { pipelineId, stageId } = settings();
     const name = lead.name.trim();
     const asked = lead.serviceType || "";
@@ -189,44 +218,41 @@ async function save(lead: LeadEmailData, done: { contactId?: string; jobId?: str
     const leadSource = leadSourceFor(lead);
     const isFreeTrial = /free trial/i.test(`${asked} ${form}`); // its "suburb" box asks for the street address
 
-    let isNew = false;
+    let same = lastJobId && !done.jobId ? await readOpenEnquiry(answerMs, lastJobId) : undefined;
+    if (same) done.contactId = same.contactId as string;
+
     if (!done.contactId) {
         const phone = phoneForGhl(lead.phone);
         const email = emailForGhl(lead.email);
-        done.contactId = await findCustomer(signal, phone, email);
+        done.contactId = await findCustomer(answerMs, phone, email);
         if (!done.contactId) {
             const [firstName, ...rest] = name.split(/\s+/);
             try {
-                const { contact } = await ask(signal, "POST", "/contacts", filled({
+                const { contact } = await ask(answerMs, "POST", "/contacts", filled({
                     firstName, lastName: rest.join(" "), phone, email,
                     [isFreeTrial ? "address1" : "city"]: place,
-                    state: "WA", country: "AU", source: `Website: ${form}`,
+                    state: "WA", country: "AU", source: FROM_WEBSITE + form,
                 }));
                 done.contactId = (contact as Json).id as string;
-                isNew = true;
             } catch (error) {
                 // GHL says 400 when someone with that phone or email was added since we looked.
                 if ((error as GhlError).status !== 400) throw error;
-                done.contactId = await findCustomer(signal, phone, email);
+                done.contactId = await findCustomer(answerMs, phone, email);
                 if (!done.contactId) throw error;
             }
         }
     }
 
     if (!done.jobId) {
-        const same = isNew ? undefined : await findSameEnquiry(signal, done.contactId);
+        same ??= await searchOpenEnquiry(answerMs, done.contactId);
         const service = serviceFor(asked);
         const propertyType = propertyTypeFor(asked);
         const label = isFreeTrial ? "free trial" : service || (propertyType ? asked : NO_SERVICE);
         const jobName = `${name.slice(0, 180)}: ${label.slice(0, 70)}`; // GHL allows 255 letters
-        // The services box is the one whose ticks are all services. Add to it, so an earlier ask isn't lost.
-        const ticked = ((same?.customFields as Json[] | undefined) ?? [])
-            .map((f) => f.fieldValueArray as string[] | undefined)
-            .find((v) => v?.length && v.every((s) => SERVICES.includes(s))) ?? [];
         const fields = filled({
             lead_source: same ? undefined : leadSource,
             [isFreeTrial ? "job_address" : "job_suburb"]: place,
-            services_on_this_job: service && [...new Set([...ticked, service])],
+            services_on_this_job: service && [...new Set([...tickedServices(same), service])],
             package: packageFor(lead.selectedTier).choice,
             storeys: storeysFor(lead.storeys),
             property_type: propertyType,
@@ -238,28 +264,23 @@ async function save(lead: LeadEmailData, done: { contactId?: string; jobId?: str
             customFields: Object.entries(fields).map(([key, fieldValue]) => ({ key, fieldValue })),
         });
         const { opportunity } = same
-            ? await ask(signal, "PUT", `/opportunities/${same.id}`, job)
-            : await ask(signal, "POST", "/opportunities", {
-                ...job, pipelineId, pipelineStageId: stageId, contactId: done.contactId, status: "open", source: leadSource,
+            ? await ask(answerMs, "PUT", `/opportunities/${same.id}`, job)
+            : await ask(answerMs, "POST", "/opportunities", {
+                ...job, pipelineId, pipelineStageId: stageId, contactId: done.contactId, status: "open", source: FROM_WEBSITE + form,
             });
         done.jobId = (opportunity as Json).id as string;
     }
 
-    await ask(signal, "POST", "/notes", {
+    await ask(answerMs, "POST", "/notes", {
         body: noteFor(lead, form, leadSource),
         relations: [{ objectKey: "contact", recordId: done.contactId }, { objectKey: "opportunity", recordId: done.jobId }],
     });
 }
 
-/** Never throws. `lead` is the enquiry with its phone cleaned and its tracking filled in, as send-email.ts has it. */
-export async function sendEnquiryToGhl(
-    lead: LeadEmailData,
-    { answerMs, pauseMs } = { answerMs: 8000, pauseMs: 1500 },
-): Promise<GhlResult> {
-    const done = {};
+async function saveWithSecondGo(lead: LeadEmailData, done: Done, lastJobId: string | undefined, answerMs: number, pauseMs: number): Promise<GhlResult> {
     for (let go = 1; ; go++) {
         try {
-            await save(lead, done, AbortSignal.timeout(answerMs));
+            await save(lead, done, lastJobId, answerMs);
             return { ok: true };
         } catch (error) {
             const known = error instanceof GhlError;
@@ -272,4 +293,25 @@ export async function sendEnquiryToGhl(
             return { ok: false, reason };
         }
     }
+}
+
+// The last job made for each phone number. The next send from that number waits its turn here and then joins that job
+// by its id, because GHL's search can run a few seconds behind. Another server has its own list, and uses the search.
+const lastJobs = new Map<string, Promise<string | undefined>>();
+
+/**
+ * Never throws. `lead` is the enquiry with its phone cleaned and its tracking filled in, as send-email.ts has it.
+ * The pause before a second go gives GHL's search time to show what the first one did save.
+ */
+export async function sendEnquiryToGhl(
+    lead: LeadEmailData,
+    { answerMs, pauseMs } = { answerMs: 8000, pauseMs: 5000 },
+): Promise<GhlResult> {
+    const number = lead.phone.replace(/\D/g, "");
+    const lastJob = lastJobs.get(number);
+    const done: Done = {};
+    const saving = (async () => saveWithSecondGo(lead, done, await lastJob, answerMs, pauseMs))();
+    if (lastJobs.size > 500) lastJobs.clear();
+    lastJobs.set(number, saving.then(async () => done.jobId ?? (await lastJob)));
+    return saving;
 }

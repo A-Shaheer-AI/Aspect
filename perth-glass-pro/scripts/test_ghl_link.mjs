@@ -12,6 +12,9 @@ const HOUR = 36e5;
 const ago = (hours) => new Date(Date.now() - hours * HOUR).toISOString();
 const jane = { name: 'Jane Smith', phone: '0491 570 156', suburb: 'Subiaco', formName: 'Contact Page - Main Form', sourceSummary: 'Direct Visit / Organic' };
 const send = (lead) => sendEnquiryToGhl(lead, QUICK);
+// The website runs on more than one server at times. A fresh copy of the code knows nothing of what another one saved.
+let copies = 0;
+const sendFromAnotherServer = async (lead) => (await import(`../lib/leads/ghl.ts?copy=${++copies}`)).sendEnquiryToGhl(lead, QUICK);
 
 let crm;
 beforeEach(async () => {
@@ -36,7 +39,7 @@ describe('someone new', () => {
     assert.equal(job.pipelineStageId, STAGES.newLeads);
     assert.equal(job.status, 'open');
     assert.equal(job.name, 'Jane Smith: Solar Panel Cleaning');
-    assert.equal(job.source, 'Website form');
+    assert.equal(job.source, 'Website: Contact Page - Main Form');
     assert.deepEqual(job.fields, { lead_source: 'Website form', job_suburb: 'Subiaco', services_on_this_job: ['Solar Panel Cleaning'] });
   });
 
@@ -55,7 +58,9 @@ describe('someone new', () => {
 
   for (const [typed, saved] of [
     ['0491570156', '+61491570156'], ['(08) 6117 0456', '+61861170456'], ['6117 0456', '+61861170456'], ['491 570 156', '+61491570156'],
-    ['1300 975 707', '+611300975707'], ['+65 6123 4567', '+6561234567'], ['12345678901', undefined],
+    ['1300 975 707', '+611300975707'], ['+61 491 570 156', '+61491570156'], ['61 491 570 156', '+61491570156'],
+    ['00491 570 156', '+61491570156'], ['+61 (0)491 570 156', '+61491570156'], ['8 6117 0456', '+61861170456'], ['9117 0456', '+61891170456'],
+    ['+65 6123 4567', '+6561234567'], ['12345678901', undefined],
   ]) {
     test(`phone typed as ${typed} is saved as ${saved ?? 'nothing, but kept in the note'}`, async () => {
       assert.deepEqual(await send({ ...jane, phone: typed }), { ok: true });
@@ -77,6 +82,11 @@ describe('someone new', () => {
     assert.equal(crm.jobs[0].fields.job_address, '12 Sample Street, Subiaco');
     assert.ok(!('job_suburb' in crm.jobs[0].fields));
     assert.equal(crm.jobs[0].name, 'Jane Smith: free trial');
+  });
+
+  test('nothing typed can add its own formatting to the note, and a very long message is cut', async () => {
+    await send({ ...jane, suburb: '<img src=x>', formName: '<b>form</b>', serviceType: '<i>x</i>', message: 'm'.repeat(90000) });
+    assert.doesNotMatch(crm.notes[0].body, /<(?!\/?b>|br>)|<b>form/);
   });
 
   test('a one-word name and a very long name both go in', async () => {
@@ -109,6 +119,38 @@ describe('someone already in the CRM', () => {
     assert.ok(crm.notes[0].body.includes('0491570999'));
   });
 
+  test("another customer's new lead is never touched", async () => {
+    const other = crm.addContact({ firstName: 'Omar', phone: '+61491570888' });
+    const theirs = structuredClone(crm.addJob({ contactId: other.id, name: 'Omar: website enquiry', source: 'Website: Contact Page - Main Form' }));
+    crm.addContact(before);
+    await sendFromAnotherServer({ ...jane, serviceType: 'Gutter Cleaning' });
+    assert.equal(crm.jobs.length, 2);
+    assert.deepEqual(crm.jobs[0], theirs);
+  });
+
+  test('the phone decides first when the phone and email belong to two customers', async () => {
+    crm.addContact({ firstName: 'Omar', email: 'omar@example.com', phone: '+61491570888' });
+    const known = crm.addContact(before);
+    await send({ ...jane, email: 'omar@example.com' });
+    assert.equal(crm.jobs[0].contactId, known.id);
+  });
+
+  test('a job the office typed in today is left alone, and the website enquiry gets its own', async () => {
+    const known = crm.addContact(before);
+    const typed = structuredClone(crm.addJob({ contactId: known.id, name: 'Phone call, Claremont', monetaryValue: 350, fields: { storeys: 'Single Storey' } }));
+    await send({ ...jane, storeys: 'double', priceEstimate: 499 });
+    assert.equal(crm.jobs.length, 2);
+    assert.deepEqual(crm.jobs[0], typed);
+  });
+
+  test('a lost enquiry from this morning stays lost, and the new one gets its own job', async () => {
+    const known = crm.addContact(before);
+    crm.addJob({ contactId: known.id, name: 'Janet: website enquiry', source: 'Website: Contact Page - Main Form', status: 'lost' });
+    await send(jane);
+    assert.equal(crm.jobs.length, 2);
+    assert.equal(crm.jobs[0].status, 'lost');
+  });
+
   test('a job already booked is left alone, and the new enquiry gets its own', async () => {
     const known = crm.addContact(before);
     const booked = structuredClone(crm.addJob({ contactId: known.id, name: 'Jan clean', pipelineStageId: STAGES.booked, monetaryValue: 279 }));
@@ -117,19 +159,19 @@ describe('someone already in the CRM', () => {
     assert.deepEqual(crm.jobs[0], booked);
   });
 
-  test('a new lead from last week is left alone too', async () => {
+  test('a new lead from over a day ago is left alone too', async () => {
     const known = crm.addContact(before);
-    const old = structuredClone(crm.addJob({ contactId: known.id, name: 'Janet Jones: website enquiry', createdAt: ago(24 * 7) }));
+    const old = structuredClone(crm.addJob({ contactId: known.id, name: 'Janet Jones: website enquiry', source: 'Website: Contact Page - Main Form', createdAt: ago(25) }));
     await send(jane);
     assert.equal(crm.jobs.length, 2);
     assert.deepEqual(crm.jobs[0], old);
   });
 });
 
-describe('the same person sending again within a day', () => {
+for (const [where, again] of [['the same server', send], ['another server', sendFromAnotherServer]]) describe(`the same person sending again within a day, on ${where}`, () => {
   test('the same form twice makes one customer, one job and two notes', async () => {
     await send(jane);
-    await send(jane);
+    await again(jane);
     assert.deepEqual([crm.contacts.length, crm.jobs.length, crm.notes.length], [1, 1, 2]);
   });
 
@@ -137,8 +179,8 @@ describe('the same person sending again within a day', () => {
     await send({ ...jane, formName: 'Residential Estimator - Step 2 (Phone Capturing)' });
     assert.equal(crm.jobs[0].name, 'Jane Smith: website enquiry');
     const full = { ...jane, serviceType: 'Residential Window Cleaning', storeys: 'double', scope: 'int_ext', bedrooms: 4, condition: 'dirty' };
-    await send({ ...full, selectedTier: 'standard', priceEstimate: 499, formName: 'Residential Estimator - Package Select' });
-    await send({ ...full, selectedTier: 'premium', priceEstimate: 698.6, formName: 'Residential Estimator - Final Request', flexibleNotes: 'Any Friday' });
+    await again({ ...full, selectedTier: 'standard', priceEstimate: 499, formName: 'Residential Estimator - Package Select' });
+    await again({ ...full, selectedTier: 'premium', priceEstimate: 698.6, formName: 'Residential Estimator - Final Request', flexibleNotes: 'Any Friday' });
     assert.equal(crm.contacts.length, 1);
     assert.equal(crm.jobs.length, 1);
     const [job] = crm.jobs;
@@ -149,12 +191,12 @@ describe('the same person sending again within a day', () => {
     assert.equal(job.fields.storeys, 'Double Storey');
     assert.equal(job.fields.property_type, 'Residential');
     assert.equal(crm.notes.length, 3);
-    for (const part of ['Window Revival', '$698.60', 'Any Friday', 'Inside and out', '4', 'dirty']) assert.ok(crm.notes[2].body.includes(part), part);
+    for (const part of ['Window Revival', '$698.60 + GST', 'Any Friday', 'Inside and out', '4', 'dirty']) assert.ok(crm.notes[2].body.includes(part), part);
   });
 
   test('solar first, gutters later the same day: one job with both ticked', async () => {
     await send({ ...jane, serviceType: 'Solar Panel Cleaning' });
-    await send({ ...jane, serviceType: 'Gutter Cleaning' });
+    await again({ ...jane, serviceType: 'Gutter Cleaning' });
     assert.equal(crm.jobs.length, 1);
     assert.deepEqual(crm.jobs[0].fields.services_on_this_job, ['Solar Panel Cleaning', 'Gutter Cleaning']);
   });
@@ -162,9 +204,69 @@ describe('the same person sending again within a day', () => {
   test("a name and price the office typed on the job aren't replaced by a send that has none", async () => {
     await send({ ...jane, serviceType: 'Solar Panel Cleaning' });
     Object.assign(crm.jobs[0], { name: 'JOB-41 Smith', monetaryValue: 200 });
-    await send({ ...jane, serviceType: 'Gutter Cleaning' });
+    await again({ ...jane, serviceType: 'Gutter Cleaning' });
     assert.equal(crm.jobs[0].name, 'JOB-41 Smith');
     assert.equal(crm.jobs[0].monetaryValue, 200);
+  });
+
+  test('the first lead source stays, and a job the office moved on gets no more changes', async () => {
+    await send({ ...jane, gclid: 'abc' });
+    await again(jane);
+    assert.equal(crm.jobs[0].fields.lead_source, 'Google Ads');
+    assert.ok(crm.called(/^PUT/).every(({ body }) => !('pipelineStageId' in body) && !('status' in body)));
+    crm.jobs[0].pipelineStageId = STAGES.contacted;
+    const moved = structuredClone(crm.jobs[0]);
+    await again({ ...jane, serviceType: 'Gutter Cleaning' });
+    assert.equal(crm.jobs.length, 2);
+    assert.deepEqual(crm.jobs[0], moved);
+  });
+});
+
+describe('sends only seconds apart', () => {
+  const steps = [jane, { ...jane, selectedTier: 'standard', priceEstimate: 499 }, { ...jane, selectedTier: 'premium', priceEstimate: 699 }];
+  const oneOfEach = () => {
+    assert.deepEqual([crm.contacts.length, crm.jobs.length, crm.notes.length], [1, 1, 3]);
+    assert.equal(crm.jobs[0].monetaryValue, 699);
+  };
+
+  test('a slow CRM, with the next send arriving before the last is saved: one job', async () => {
+    crm.slowMs = 60;
+    await Promise.all(steps.map(async (lead, i) => { await new Promise((r) => setTimeout(r, i * 30)); assert.deepEqual(await send(lead), { ok: true }); }));
+    oneOfEach();
+  });
+
+  test("the CRM's search hasn't caught up yet: one job", async () => {
+    crm.searchLagMs = 60_000;
+    for (const lead of steps) assert.deepEqual(await send(lead), { ok: true });
+    oneOfEach();
+  });
+
+  test('a mistyped number, which the CRM can\'t look up: still one customer and one job', async () => {
+    for (const lead of steps) assert.deepEqual(await send({ ...lead, phone: '0491 570 15' }), { ok: true });
+    oneOfEach();
+  });
+
+  test('the office deleted the job in between: the next send starts a new one', async () => {
+    await send(jane);
+    crm.jobs.length = 0;
+    assert.deepEqual(await send(jane), { ok: true });
+    assert.equal(crm.jobs.length, 1);
+  });
+
+  test('the office marked the job lost in between: it stays as it is, and the next send starts a new one', async () => {
+    await send(jane);
+    crm.jobs[0].status = 'lost';
+    const lost = structuredClone(crm.jobs[0]);
+    await send({ ...jane, priceEstimate: 499 });
+    assert.equal(crm.jobs.length, 2);
+    assert.deepEqual(crm.jobs[0], lost);
+  });
+
+  test('a failed send doesn\'t block the next one', async () => {
+    crm.fault(/./, { status: 500, times: 2 });
+    assert.equal((await send(jane)).ok, false);
+    assert.deepEqual(await send(jane), { ok: true });
+    assert.deepEqual([crm.contacts.length, crm.jobs.length], [1, 1]);
   });
 });
 
@@ -179,6 +281,7 @@ describe('what the office sees on the job', () => {
     ['a Google search', { referrer: 'https://www.google.com/', sourceSummary: 'Google Organic Search' }, 'Organic'],
     ['a Bing search', { referrer: 'https://www.bing.com/', sourceSummary: 'Bing Organic Search' }, 'Organic'],
     ['a Bing ad, which has no choice of its own', { msclkid: 'abc', referrer: 'https://www.bing.com/', sourceSummary: 'Bing Ads (Paid Search)' }, 'Website form'],
+    ['the Google profile', { utmSource: 'gbp', utmMedium: 'organic', sourceSummary: 'gbp / organic' }, 'Organic'],
     ['a direct visit', { referrer: 'Direct / None', sourceSummary: 'Direct Visit / Organic' }, 'Website form'],
     ['another website', { referrer: 'https://hipages.com.au/', sourceSummary: 'Hipages Referral' }, 'Website form'],
     ['a web address that only looks like Google', { referrer: 'https://notgoogle.example/', sourceSummary: 'Referral (notgoogle.example)' }, 'Website form'],
@@ -282,6 +385,12 @@ describe('when something goes wrong', () => {
       assert.deepEqual([crm.contacts.length, crm.jobs.length, crm.notes.length], [1, 1, 1]);
     });
   }
+
+  test('each call is slow but answers: saved once, with one note', async () => {
+    crm.slowMs = 150; // five calls, 750 ms in all, with 400 ms allowed for each
+    assert.deepEqual(await send(jane), { ok: true });
+    assert.deepEqual([crm.contacts.length, crm.jobs.length, crm.notes.length], [1, 1, 1]);
+  });
 
   for (const [what, match] of [['customer', /POST \/contacts/], ['job', /POST \/opportunities/]]) {
     test(`the ${what} was saved but the answer never came: the second try makes no copy`, async () => {

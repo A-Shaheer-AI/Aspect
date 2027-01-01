@@ -10,10 +10,12 @@ export const STAGES = { newLeads: 'stage-new', contacted: 'stage-contacted', boo
 // The job boxes that exist in the CRM, by key. Any other key is ignored, as the docs say.
 const JOB_FIELDS = new Set(['lead_source', 'job_suburb', 'job_address', 'services_on_this_job', 'package', 'storeys', 'property_type']);
 
+let n = 0; // across every stand-in in a run, so an id is never used twice, as in the real one
+
 export async function startStandIn(port = 0) {
   // searchLagMs: how long a new job stays out of search results, as in a CRM whose search runs a little behind.
-  const crm = { contacts: [], jobs: [], notes: [], calls: [], faults: [], searchLagMs: 0 };
-  let n = 0;
+  // slowMs: how long every call takes.
+  const crm = { contacts: [], jobs: [], notes: [], calls: [], faults: [], searchLagMs: 0, slowMs: 0 };
   const id = (kind) => `${kind}-${++n}`;
   crm.addContact = (c) => { const made = { id: id('contact'), ...c }; crm.contacts.push(made); return made; };
   crm.addJob = (j) => {
@@ -24,6 +26,13 @@ export async function startStandIn(port = 0) {
   // The next `times` calls that match answer with `status`, or only after `delay` ms. `saves` still does the work.
   crm.fault = (match, { status, delay, times = 1, saves = false }) => crm.faults.push({ match, status, delay, times, saves });
   crm.called = (match) => crm.calls.filter((c) => match.test(c.line));
+
+  const shown = ({ fields, ...job }) => ({
+    ...job,
+    customFields: Object.entries(fields).map(([k, v]) => Array.isArray(v)
+      ? { id: `field-${k}`, type: 'array', fieldValueArray: v }
+      : { id: `field-${k}`, type: 'string', fieldValueString: v }),
+  });
 
   const answer = (method, url, body) => {
     const path = url.pathname;
@@ -36,6 +45,7 @@ export async function startStandIn(port = 0) {
     }
     if (method === 'POST' && path === '/contacts') {
       for (const k of ['email', 'phone', 'country']) if (body[k] === '') return [422, { message: `${k} must not be empty` }];
+      if (body.phone && !/^\+(61([2-478]\d{8}|1[38]00\d{6})|(?!61)[1-9]\d{7,14})$/.test(body.phone)) return [422, { message: 'phone must be a valid phone number' }];
       if (body.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) return [422, { message: 'email must be an email' }];
       if (crm.contacts.some((c) => (body.phone && c.phone === body.phone) || (body.email && c.email === body.email))) {
         return [400, { message: 'This location does not allow duplicated contacts.' }];
@@ -49,15 +59,14 @@ export async function startStandIn(port = 0) {
         && (!q.get('status') || j.status === q.get('status'))
         && Date.now() - Date.parse(j.createdAt) >= crm.searchLagMs)
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-        .map(({ fields, ...j }) => ({
-          ...j,
-          customFields: Object.entries(fields).map(([k, v]) => Array.isArray(v)
-            ? { id: `field-${k}`, type: 'array', fieldValueArray: v }
-            : { id: `field-${k}`, type: 'string', fieldValueString: v }),
-        }));
+        .map(shown);
       return [200, { opportunities: list, meta: { total: list.length } }];
     }
     const job = crm.jobs.find((j) => path === `/opportunities/${j.id}`);
+    if (method === 'GET' && job) { // one job on its own gives its boxes in another shape than the search does
+      const { fields, ...rest } = job;
+      return [200, { opportunity: { ...rest, customFields: Object.entries(fields).map(([k, fieldValue]) => ({ id: `field-${k}`, fieldValue })) } }];
+    }
     if ((method === 'POST' && path === '/opportunities') || (method === 'PUT' && job)) {
       if (method === 'POST') for (const k of ['pipelineId', 'name', 'status']) if (!body[k]) return [422, { message: `${k} is required` }];
       if (body.name?.length > 255) return [422, { message: 'name is too long' }];
@@ -68,7 +77,7 @@ export async function startStandIn(port = 0) {
       return [201, { opportunity: crm.addJob({ ...rest, fields }) }];
     }
     if (method === 'POST' && path === '/notes') {
-      if (!body.body || !body.relations?.length) return [422, { message: 'body and relations are required' }];
+      if (!body.body || body.body.length > 65000 || !body.relations?.length) return [422, { message: 'body and relations are required' }];
       const note = { id: id('note'), ...body };
       crm.notes.push(note);
       return [201, note];
@@ -92,6 +101,7 @@ export async function startStandIn(port = 0) {
           : req.headers.version !== 'v4' ? [400, { message: 'version header is invalid' }]
           : answer(req.method, url, body);
       }
+      if (crm.slowMs) await new Promise((r) => setTimeout(r, crm.slowMs));
       if (fault?.delay) await new Promise((r) => setTimeout(r, fault.delay));
       if (fault?.status) reply = [fault.status, { message: 'stand-in fault' }];
       res.writeHead(reply[0], { 'content-type': 'application/json' });
