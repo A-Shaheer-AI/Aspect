@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { openCertificateModal } from "@/components/CertificateModalWrapper";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import { BUSINESS } from "@/lib/config";
 import Image from "next/image";
-import { getGmbData } from "@/app/actions/gmb";
+import { useGmb } from "@/components/GmbProvider";
 
-export default async function Footer() {
-    const gmbData = await getGmbData();
+// Not async: the layout that shows this footer runs in the browser, and React can't recover a page there if an async
+// component has to be drawn again. On 1 January 2027 that froze every public page (the built page said 2026, the visitor's clock 2027).
+export default function Footer() {
+    const { address } = useGmb();
     const currentYear = new Date().getFullYear();
 
     const services = [
@@ -59,7 +63,7 @@ export default async function Footer() {
                         </p>
                         <div className="flex items-start gap-2 text-slate-300 text-xs mt-1">
                             <MapPin className="w-4 h-4 text-action-gold shrink-0 mt-0.5" aria-hidden="true" />
-                            <span>{gmbData.address}</span>
+                            <span>{address}</span>
                         </div>
                     </div>
 
@@ -184,7 +188,7 @@ export default async function Footer() {
                 {/* Bottom Bar */}
                 <div className="border-t border-white/10 mt-8 sm:mt-12 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
                     <p className="text-xs text-slate-300">
-                        © {currentYear} Aspect Window Cleaning. All rights reserved.
+                        © <span suppressHydrationWarning>{currentYear}</span> Aspect Window Cleaning. All rights reserved.
                     </p>
                     <div className="flex gap-4 sm:gap-6 text-xs text-slate-300">
                         <Link href="/privacy" className="hover:text-action-gold transition-colors">
