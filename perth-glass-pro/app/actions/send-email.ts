@@ -2,6 +2,8 @@
 
 import { Resend } from "resend";
 import { headers } from "next/headers";
+import { after } from "next/server";
+import { ghlIsOn, sendEnquiryToGhl } from "@/lib/leads/ghl";
 import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 import { checkRateLimit, getClientIpFromHeaders } from "@/lib/rate-limit";
 
@@ -404,6 +406,38 @@ export async function sendLeadEmail(data: LeadEmailData) {
                 </div>
             </div>
         `;
+
+        // The enquiry also goes into GHL, once the visitor has their answer, so no form waits for it and a GHL
+        // fault can't stop the email below. If GHL doesn't take it, a second email asks for it to be added by hand.
+        if (ghlIsOn()) {
+            after(async () => {
+                const saved = await sendEnquiryToGhl({
+                    ...data,
+                    phone: sanitizedPhone,
+                    formName: displayForm,
+                    sourceSummary: displaySource,
+                    referrer: extractedReferrer,
+                    gclid: extractedGclid,
+                    gbraid: extractedGbraid,
+                    wbraid: extractedWbraid,
+                    fbclid: extractedFbclid,
+                    msclkid: extractedMsclkid,
+                    utmSource: extractedSource,
+                    utmCampaign: extractedCampaign,
+                    utmTerm: extractedKeyword,
+                });
+                if (saved.ok) return;
+                const { error: alertError } = await resend.emails.send({
+                    from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
+                    to: toEmail,
+                    subject: `⚠️ Please add to GHL by hand: ${subjectName}`,
+                    html: `<p>This enquiry may not have been saved in GHL (${escapeHtml(saved.reason)}). Please look for it there, and add it by hand if it's missing.</p>
+                        <p><strong>${safe.name}</strong><br>${safe.phone}<br>${safe.suburb}</p>
+                        <p>Everything they typed is in the email "${escapeHtml(subject)}".</p>`,
+                });
+                if (alertError) console.error("GHL alert email failed:", alertError);
+            });
+        }
 
         const { data: emailResult, error } = await resend.emails.send({
             from: process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev",
