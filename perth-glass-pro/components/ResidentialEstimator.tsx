@@ -174,6 +174,9 @@ export default function ResidentialEstimator() {
         setShowSuggestions(false);
     };
 
+    // The date they picked in step 1, for every email this estimator sends.
+    const preferredDate = formData.isFlexible ? "Flexible" : formData.date;
+
     const handleSubmitOnSecondStep = async () => {
         try {
             const attribution = getLeadAttribution("Residential Estimator - Step 2 (Phone Capturing)");
@@ -181,6 +184,8 @@ export default function ResidentialEstimator() {
                 name: formData.name,
                 phone: formData.phone,
                 suburb: formData.suburb,
+                preferredDate,
+                serviceType: "Residential Window Cleaning",
                 anonId: getOpinlyAnonId(),
                 ...attribution,
             });
@@ -207,6 +212,7 @@ export default function ResidentialEstimator() {
                 bedrooms: formData.bedrooms,
                 condition: formData.condition,
                 selectedTier: tier,
+                preferredDate,
                 priceEstimate: calculateTotal(tier),
                 isUrgent,
                 flexibleNotes: formData.flexibleNotes,
@@ -264,6 +270,7 @@ export default function ResidentialEstimator() {
                 bedrooms: formData.bedrooms,
                 condition: formData.condition,
                 selectedTier: formData.selectedTier || undefined,
+                preferredDate,
                 priceEstimate: calculateTotal(formData.selectedTier || "standard"),
                 isUrgent,
                 flexibleNotes: formData.flexibleNotes,

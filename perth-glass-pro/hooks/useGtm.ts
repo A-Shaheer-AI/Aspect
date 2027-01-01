@@ -3,8 +3,8 @@ import { sendGTMEvent } from "@next/third-parties/google";
 /**
  * The form_name sent with every quote_request_complete, one per form, so the
  * forms can be told apart in Google Analytics. (Analytics records the page
- * each request came from on its own.) landing_quote covers both quote forms on
- * /landing, the hero form and the pop-up, which share one handler.
+ * each request came from on its own.) On /landing, landing_quote is the hero
+ * form and landing_quote_popup the pop-up; until January 2027 both were landing_quote.
  */
 export type QuoteFormName =
     | "quote_popup"
@@ -16,6 +16,7 @@ export type QuoteFormName =
     | "pressure_page_quote"
     | "solar_page_quote"
     | "landing_quote"
+    | "landing_quote_popup"
     | "landing_free_trial"
     | "landing_package";
 

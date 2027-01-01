@@ -157,7 +157,7 @@ function noteFor(lead: LeadEmailData, form: string, leadSource: string): string 
         Bedrooms: lead.bedrooms,
         Condition: lead.condition,
         Message: lead.message,
-        "When it suits": lead.flexibleNotes,
+        "When it suits": [lead.preferredDate, lead.flexibleNotes].filter(Boolean).join(". "),
         Form: form,
         "Came from": lead.sourceSummary || leadSource,
         Campaign: lead.utmCampaign,
