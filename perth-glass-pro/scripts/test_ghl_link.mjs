@@ -59,7 +59,7 @@ describe('someone new', () => {
   for (const [typed, saved] of [
     ['0491570156', '+61491570156'], ['(08) 6117 0456', '+61861170456'], ['6117 0456', '+61861170456'], ['491 570 156', '+61491570156'],
     ['1300 975 707', '+611300975707'], ['+61 491 570 156', '+61491570156'], ['61 491 570 156', '+61491570156'],
-    ['00491 570 156', '+61491570156'], ['+61 (0)491 570 156', '+61491570156'], ['8 6117 0456', '+61861170456'], ['9117 0456', '+61891170456'],
+    ['00491 570 156', '+61491570156'], ['+61 (0)491 570 156', '+61491570156'], ['8 6117 0456', '+61861170456'], ['+0491 570 156', '+61491570156'], ['+ 61 0491 570 156', '+61491570156'], ['9117 0456', '+61891170456'],
     ['+65 6123 4567', '+6561234567'], ['12345678901', undefined],
   ]) {
     test(`phone typed as ${typed} is saved as ${saved ?? 'nothing, but kept in the note'}`, async () => {
@@ -244,6 +244,20 @@ describe('sends only seconds apart', () => {
   test('a mistyped number, which the CRM can\'t look up: still one customer and one job', async () => {
     for (const lead of steps) assert.deepEqual(await send({ ...lead, phone: '0491 570 15' }), { ok: true });
     oneOfEach();
+  });
+
+  test('two people who both type a made-up number stay two customers with a job each', async () => {
+    await send({ ...jane, name: 'Alice Ray', phone: '00000000', email: 'alice@example.com' });
+    await send({ ...jane, name: 'Bob Tan', phone: '00000000', email: 'bob@example.com' });
+    assert.deepEqual(crm.contacts.map((c) => c.firstName), ['Alice', 'Bob']);
+    assert.deepEqual(crm.jobs.map((j) => j.name), ['Alice Ray: website enquiry', 'Bob Tan: website enquiry']);
+  });
+
+  test("the CRM can't read the last job back: the search finds it, still one job", async () => {
+    await send(jane);
+    crm.fault(/GET \/opportunities\/job/, { status: 400 });
+    assert.deepEqual(await send(jane), { ok: true });
+    assert.deepEqual([crm.contacts.length, crm.jobs.length], [1, 1]);
   });
 
   test('the office deleted the job in between: the next send starts a new one', async () => {

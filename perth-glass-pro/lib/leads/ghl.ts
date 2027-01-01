@@ -80,7 +80,7 @@ const filled = <T extends Json>(values: T) =>
  */
 function phoneForGhl(typed: string): string | undefined {
     const digits = typed.replace(/\D/g, "");
-    if (/^\s*\+(?!61)/.test(typed)) return `+${digits}`;
+    if (/^\s*\+/.test(typed) && !/^(61|0)/.test(digits)) return `+${digits}`;
     const national = digits.replace(/^(00)?(61)?0*/, "");
     if (/^([2-478]\d{8}|1[38]00\d{6})$/.test(national)) return `+61${national}`;
     return /^[69]\d{7}$/.test(digits) ? `+618${digits}` : undefined;
@@ -195,7 +195,8 @@ async function readOpenEnquiry(answerMs: number, jobId: string): Promise<Json | 
         const { opportunity } = await ask(answerMs, "GET", `/opportunities/${jobId}`);
         return isOpenEnquiry(opportunity as Json) ? (opportunity as Json) : undefined;
     } catch (error) {
-        if ((error as GhlError).status === 404) return undefined; // the office deleted it
+        // 404: the office deleted it. GHL also uses 400 for some faults of its own. Either way, search instead.
+        if ([400, 404].includes((error as GhlError).status!)) return undefined;
         throw error;
     }
 }
@@ -295,7 +296,7 @@ async function saveWithSecondGo(lead: LeadEmailData, done: Done, lastJobId: stri
     }
 }
 
-// The last job made for each phone number. The next send from that number waits its turn here and then joins that job
+// The last job made for each phone number. The next send from it waits its turn here and then joins that job
 // by its id, because GHL's search can run a few seconds behind. Another server has its own list, and uses the search.
 const lastJobs = new Map<string, Promise<string | undefined>>();
 
@@ -307,11 +308,12 @@ export async function sendEnquiryToGhl(
     lead: LeadEmailData,
     { answerMs, pauseMs } = { answerMs: 8000, pauseMs: 5000 },
 ): Promise<GhlResult> {
-    const number = lead.phone.replace(/\D/g, "");
-    const lastJob = lastJobs.get(number);
+    // Two people can type the same made-up number, so a number GHL can't read only counts together with the name.
+    const sender = phoneForGhl(lead.phone) ?? `${lead.phone} ${lead.name}`.toLowerCase();
+    const lastJob = lastJobs.get(sender);
     const done: Done = {};
     const saving = (async () => saveWithSecondGo(lead, done, await lastJob, answerMs, pauseMs))();
     if (lastJobs.size > 500) lastJobs.clear();
-    lastJobs.set(number, saving.then(async () => done.jobId ?? (await lastJob)));
+    lastJobs.set(sender, saving.then(async () => done.jobId ?? (await lastJob)));
     return saving;
 }
