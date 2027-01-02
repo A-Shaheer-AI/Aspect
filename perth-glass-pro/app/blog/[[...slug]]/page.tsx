@@ -16,7 +16,7 @@ import type { SeoResolved } from '@opinly/shared';
 import type { FullPost, Post, CategorySummary, AuthorPage, Authors } from '@opinly/backend';
 
 import { opinly } from '@/clients/opinly';
-import { blogs, type BlogPost as LocalBlogPost } from '@/content/blogs';
+import { blogs, type BlogPost as LocalBlogPost, type PhotoRow } from '@/content/blogs';
 import { SITE_URL } from '@/lib/constants';
 import '@/app/blog/blog-content.css';
 
@@ -577,12 +577,35 @@ function OpinlyPostView({ post }: { post: FullPost }) {
   );
 }
 
+function PhotoRowView({ row }: { row: PhotoRow }) {
+  return (
+    <figure className="pt-2">
+      <div className="flex gap-2 sm:gap-3">
+        {row.images.map((photo) => (
+          // Each photo grows by its own shape, so the row lines up at one height and nothing is cropped.
+          <div key={photo.src} className="min-w-0" style={{ flex: `${photo.width / photo.height} 1 0%` }}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              width={photo.width}
+              height={photo.height}
+              unoptimized={true}
+              className="w-full h-auto rounded-xl"
+            />
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-2 text-sm text-brand-slate">{row.caption}</figcaption>
+    </figure>
+  );
+}
+
 function LocalPostView({ post }: { post: LocalBlogPost }) {
   const localJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
-    image: post.thumbnail ? [post.thumbnail] : [],
+    image: post.thumbnail ? [new URL(post.thumbnail, SITE_URL).href] : [],
     datePublished: post.date,
     dateModified: post.date,
     mainEntityOfPage: {
@@ -670,6 +693,8 @@ function LocalPostView({ post }: { post: LocalBlogPost }) {
 
       {/* Content Body */}
       <div className="max-w-3xl mx-auto px-4 py-16 space-y-10">
+        {post.photos && <PhotoRowView row={post.photos} />}
+
         {post.intro && (
           <p
             className="text-lg text-slate-700 leading-relaxed"
@@ -724,9 +749,18 @@ function LocalPostView({ post }: { post: LocalBlogPost }) {
               </ul>
             )}
 
+            {section.after && (
+              <p
+                className="text-slate-700 leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: section.after }}
+              />
+            )}
+
             {'note' in section && section.note && (
               <p className="text-sm text-brand-slate italic mt-2">{section.note}</p>
             )}
+
+            {section.photos && <PhotoRowView row={section.photos} />}
           </div>
         ))}
 

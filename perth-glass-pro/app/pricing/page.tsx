@@ -46,13 +46,14 @@ const pricingFaqs = [
                 <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
                     <li><strong>Fixed-Price Packages:</strong> For standard residential properties, our fixed packages (Single Storey from $159, Double Storey from $279) provide the best value with guaranteed pricing and zero surprise charges. You can use our instant online estimator below to calculate your package price in under 60 seconds.</li>
                     <li><strong>Per-Panel Rates:</strong> Ideal for commercial shopfronts, solar panels (from $10 a panel for the first 20, from $8 a panel for the next 50, and from $3 for each panel after 70), glass pool fencing ($10–$15 per panel), or when you only require a few specific glass panes detailed following renovations or localized bore water damage.</li>
-                    <li><strong>Hourly Rates:</strong> Primarily utilized for post-construction builders cleans, complex architectural properties with non-standard access, or commercial properties requiring ongoing janitorial porter services.</li>
+                    <li><strong>Builders Cleans:</strong> Priced by the number of panes and how much build-up is on them. Every window is at our usual rate, and only the windows with build-up left on them (render, paint, silicone or tape) need our Supreme detailing on top. For a home renovation, use the estimator on this page and choose &quot;Construction / Coastal / Renovation&quot; as the window condition. See our <Link href="/blog/post-construction-window-cleaning-perth" className="text-blue-600 hover:underline font-semibold">post-construction window cleaning guide</Link>.</li>
+                    <li><strong>Hourly Rates:</strong> Primarily utilized for complex architectural properties with non-standard access, or commercial properties requiring ongoing janitorial porter services.</li>
                     <li><strong>Free On-Site Assessments:</strong> For custom architectural homes, multi-storey commercial buildings, or strata complexes, an experienced technician visits in person to assess window accessibility, glass condition, and specific requirements, providing a fixed written quote with zero obligation.</li>
                     <li><strong>Minimum Job:</strong> The minimum for any job is $120, including when you only need a few windows done.</li>
                 </ul>
             </div>
         ),
-        schemaAnswer: "We offer fixed-price residential packages (from $159 single storey, $279 double storey), per-panel pricing (for solar panels, glass pool fencing, shopfronts, or isolated pane restoration), per-hour pricing (for builders cleans and complex commercial jobs), and free on-site quote assessments for custom architectural homes, strata, and commercial facilities. The minimum for any job is $120."
+        schemaAnswer: "We offer fixed-price residential packages (from $159 single storey, $279 double storey), per-panel pricing (for solar panels, glass pool fencing, shopfronts, or isolated pane restoration), builders cleans priced by the number of panes and how much build-up is on them, per-hour pricing (for complex commercial jobs), and free on-site quote assessments for custom architectural homes, strata, and commercial facilities. The minimum for any job is $120."
     },
     {
         question: "Do you offer combo discounts, multi-service packages, or referral rewards?",
@@ -433,7 +434,7 @@ export default function PricingPage() {
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Next 50 Panels</span><span className="font-bold text-brand-navy whitespace-nowrap">From $8/panel</span></li>
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Each Panel After 70</span><span className="font-bold text-brand-navy whitespace-nowrap">From $3/panel</span></li>
                                     <li className="flex justify-between border-b border-gray-50 pb-2"><span className="text-brand-slate text-sm">Minimum Job</span><span className="font-bold text-brand-navy">$120</span></li>
-                                    <li className="flex justify-between pb-2"><span className="text-brand-slate text-sm">Commercial Rooftops</span><span className="font-bold text-brand-navy">POA</span></li>
+                                    <li className="flex justify-between gap-3 pb-2"><span className="text-brand-slate text-sm">Commercial Rooftops</span><span className="font-bold text-brand-navy text-right">From $3/panel<span className="block text-xs font-normal text-brand-slate">after 70 panels</span></span></li>
                                 </ul>
                             </div>
                         </div>

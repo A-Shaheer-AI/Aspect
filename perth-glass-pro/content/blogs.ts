@@ -1,9 +1,18 @@
+// Photos shown side by side, such as a before and after. Width and height are the file's own, so the page doesn't jump.
+export type PhotoRow = {
+  images: { src: string; alt: string; width: number; height: number }[];
+  caption: string;
+};
+
 export type Section = {
   heading: string;
   body?: string;
   subsections?: { heading: string; body: string }[];
   bullets?: { label: string; body?: string }[];
+  // Shown after the subsections and bullets.
+  after?: string;
   note?: string;
+  photos?: PhotoRow;
 };
 
 export type BlogPost = {
@@ -13,6 +22,8 @@ export type BlogPost = {
   date: string;
   thumbnail: string;
   excerpt: string;
+  // Shown above the intro.
+  photos?: PhotoRow;
   intro: string;
   sections: Section[];
   conclusion: string;
@@ -1200,7 +1211,7 @@ export const blogs: BlogPost[] = [
         },
         {
           "heading": "Post-Construction & Builder Cleans for Managers and Renovators",
-          "body": "Post-construction window cleaning is a specialized discipline targeted at <strong>property managers, construction managers, commercial builders, and home renovators</strong>. Following renovation or construction, glazing is coated in render splatters, concrete slurry, silicone caulking, brick wash acid overspray, and adhesive tape residue.<br/><br/>Attempting to scrape post-construction debris without proper lubrication and designated glass safety blades will permanently scratch expensive architectural windows. <em>(Building superintendents and site managers: stay tuned for our upcoming dedicated Post-Construction Window Cleaning Guide for commercial handovers)</em>. In the meantime, see how our team managed a multi-stage project from handover to auction day in our <a href='/case-studies/post-renovation-to-auction-window-cleaning-subiaco' class='text-action-gold hover:underline font-semibold'>Subiaco post-renovation case study</a>."
+          "body": "Post-construction window cleaning is a specialized discipline targeted at <strong>property managers, construction managers, commercial builders, and home renovators</strong>. Following renovation or construction, glazing is coated in render splatters, concrete slurry, silicone caulking, brick wash acid overspray, and adhesive tape residue.<br/><br/>Attempting to scrape post-construction debris without proper lubrication and designated glass safety blades will permanently scratch expensive architectural windows. <em>(Site managers: see our <a href='/blog/post-construction-window-cleaning-perth' class='text-action-gold hover:underline font-semibold'>post-construction window cleaning guide</a>.)</em> See how our team managed a multi-stage project from handover to auction day in our <a href='/case-studies/post-renovation-to-auction-window-cleaning-subiaco' class='text-action-gold hover:underline font-semibold'>Subiaco post-renovation case study</a>."
         }
       ]
     },
@@ -1364,5 +1375,182 @@ export const blogs: BlogPost[] = [
     }
   ],
   "conclusion": "Mastering <strong>how to clean fly screens</strong> keeps your Perth home brighter, improves airflow, and stops trapped dust from blowing straight onto freshly cleaned window glass every time the Fremantle Doctor arrives. Whether you use the two-towel damp sandwich method for a quick monthly maintenance refresh or pop your screens out for an annual outdoor patio wash, gentle agitation and zero harsh chemicals are the golden rules for protecting your mesh.<br/><br/>If your screens are high up, sun-baked, or you simply want the entire job handled from frames and tracks to sparkling, streak-free glass, Aspect Window Cleaning is here to help. Review our fixed packages on our <a href='/pricing' class='text-action-gold hover:underline font-semibold'>window cleaning prices Perth</a> page or contact our friendly team today for guaranteed streak-free results across all Perth suburbs."
+},
+{
+  "id": 21,
+  "title": "Post-Construction Window Cleaning in Perth",
+  "slug": "post-construction-window-cleaning-perth",
+  // Ahmed approved this text on 2 January 2027. Where each fact comes from is in a comment above its section.
+  // Viridian, "Glass Cleaning Guide". Pilkington, "Protecting Flat Glass Surfaces" (ATS-104, April 2025). National Glass
+  // Association, "Heat-Treated Glass Surfaces are Different" (FB02-02, October 2023):
+  // https://www.glass.org/sites/default/files/2023-10/FB02-02_2023_Heat-Treated_Glass_Surfaces_Different.pdf
+  // Photos: Ahmed's own, taken on 17 May (before) and 18 May 2026 (after).
+  "date": "2027-01-02T09:00:00Z",
+  "thumbnail": "/assets/blog/post-construction/doors-after.webp",
+  "excerpt": "Post-construction window cleaning in Perth: how to get render, paint, silicone and dust off new glass without scratching it, and when to call us.",
+  "photos": {
+    "images": [
+      { "src": "/assets/blog/post-construction/doors-before.webp", "alt": "Big sliding glass doors covered in building dust, splashes and smears before a builders clean", "width": 750, "height": 1000 },
+      { "src": "/assets/blog/post-construction/doors-after.webp", "alt": "The same sliding glass doors after the clean, with a clear view into the new kitchen and living area", "width": 1000, "height": 750 }
+    ],
+    "caption": "Sliding doors at a home still being finished: before our builders clean, and the next day."
+  },
+  "intro": "A post-construction window clean, often called a builders clean, is the first careful clean after building, renovating or painting. The builders have packed up, the painters are gone, and your new windows are covered in render splashes, paint specks, silicone smears and a film of site dust. It's tempting to grab a scraper and get stuck in. Hold off. New glass is easier to damage than most people expect, and the wrong tool can turn a cleaning job into a glass replacement job.<br/><br/>This guide covers what ends up on glass during a build, renovation or repaint, why it needs a different approach from a normal clean, what you can safely do yourself, and when to call in a professional.",
+  "sections": [
+    {
+      // Alkali and etching: Pilkington technical bulletin ATS-104, "Protecting Flat Glass Surfaces". Concrete dust: Viridian, Glass Cleaning Guide, p. 6.
+      "heading": "What ends up on your glass during a build",
+      "bullets": [
+        { "label": "", "body": "<strong>Concrete, render and mortar splashes.</strong> These are alkaline. Glass maker Pilkington warns that alkali washing off concrete can stain or etch glass if it sits for a few days, and once glass is etched there's no practical way to restore it." },
+        { "label": "", "body": "<strong>Paint overspray and specks</strong> from walls, eaves and window frames." },
+        { "label": "", "body": "<strong>Silicone and sealant smears</strong> around new frames, shower screens and splashbacks." },
+        { "label": "", "body": "<strong>Plaster and cornice dust</strong>, which settles on every pane inside the house." },
+        { "label": "", "body": "<strong>Stickers, labels, tape and protective film</strong> left on new glass and frames." },
+        { "label": "", "body": "<strong>Site dust and sand.</strong> On Perth's sandy blocks, grit gets everywhere. Viridian, an Australian glass maker, notes that concrete dust is abrasive, so glass next to concrete slabs needs extra care." }
+      ],
+      "photos": {
+        "images": [
+          { "src": "/assets/blog/post-construction/corner-before.webp", "alt": "A corner window with white marks and specks on the glass and black frame before a builders clean", "width": 750, "height": 1000 },
+          { "src": "/assets/blog/post-construction/corner-after.webp", "alt": "The same corner window after the clean, with clear glass and a clean frame", "width": 750, "height": 1000 }
+        ],
+        "caption": "A corner window at the same home, before and after."
+      }
+    },
+    {
+      // Toughened glass and scrapers: National Glass Association, Glass Technical Paper FB02-02 (Oct 2023).
+      // Blades, steel wool, the warranty and Low-E glass: Viridian, Glass Cleaning Guide, pp. 3 and 5.
+      "heading": "Why new glass scratches so easily",
+      "body": "Two things catch people out.",
+      "subsections": [
+        {
+          "heading": "1. Toughened glass",
+          "body": "Glass doors and shower screens are often toughened safety glass. When toughened glass is made, tiny particles can fuse to its surface. You often can't see them, but you can sometimes feel them as grit. A blade can knock those particles loose and drag them across the pane, leaving scratches. The US National Glass Association says this is why scrapers aren't recommended on any glass. Viridian advises against razor blades, metal tools and steel wool on its glass, and it won't cover damage caused by razor blades or metal scrapers."
+        },
+        {
+          "heading": "2. Coated glass",
+          "body": "Some new windows have a Low-E (energy-efficient) coating. On some single-glazed Low-E glass, such as Viridian's EnergyTech, the coating is on the inside face. Viridian says that face needs different cleaning: no squeegee on the coated surface, and no alkaline or alcohol-based cleaners, which leave streaks."
+        }
+      ],
+      "after": "So the scraper-and-elbow-grease approach that works on an old window can do real harm on a new one. For more on how different glass types and treatments are cleaned, see our guide to <a href='/blog/how-to-choose-a-window-cleaner-perth' class='text-action-gold hover:underline font-semibold'>choosing a window cleaner in Perth</a>."
+    },
+    {
+      // Viridian, Glass Cleaning Guide, p. 3. Tinted film: our own "How to choose a window cleaner" post. Protective film:
+      // https://starke.knowledgeowl.com/help/cleaning-protection-tape (for aluplast).
+      // Tape on new frames on Perth jobs: Ahmed, 22 Dec 2026.
+      "heading": "What you can safely do yourself",
+      "bullets": [
+        { "label": "", "body": "<strong>Rinse before you wipe.</strong> Outside, hose loose dust and sand off first. Inside, wet the glass with a spray bottle and keep a towel on the sill. Wiping dry grit across glass is how scratches start." },
+        { "label": "", "body": "<strong>Get fresh concrete or render off the same day,</strong> while it's still wet. Don't let it dry and sit." },
+        { "label": "", "body": "<strong>Use a soft, clean cloth and a mild cleaner.</strong> Viridian suggests 1 part vinegar to 10 parts water for uncoated glass. Not on tinted film: use a pH-neutral cleaner there." },
+        { "label": "", "body": "<strong>Clean in the shade.</strong> Viridian advises against cleaning hot glass or glass in direct sun, because the solution dries too fast and streaks. In a Perth summer that means early morning or evening." },
+        { "label": "", "body": "<strong>Skip the harsh stuff:</strong> no steel wool, scouring pads, abrasive powders, or cleaners containing hydrofluoric or phosphoric acid. Viridian says these can permanently damage glass." },
+        { "label": "", "body": "<strong>Peel protective film and tape off new frames promptly</strong> once the messy trades have finished. We see tape and film baked onto new frames on Perth jobs all the time. Window-profile maker aluplast says its film should come off straight after installation, because sun can leave adhesive residue behind." },
+        { "label": "", "body": "<strong>Leave dried paint, silicone, render and baked-on film to a professional.</strong> These are the jobs where scratches happen." }
+      ]
+    },
+    {
+      // Compliance stamp: Viridian, "Tips to maintain and care for glass in your home, Part 2", https://www.viridianglass.com/?p=5441
+      // How we work: Ahmed, 22 Dec 2026.
+      "heading": "How a professional builders clean works",
+      "body": "A builders clean takes longer than a normal window clean, because most of the time goes into lifting residue safely rather than washing. A careful clean goes in this order:",
+      "subsections": [
+        {
+          "heading": "1. Look first",
+          "body": "Walk the property and point out any scratches or chips already on the glass, before anyone touches it."
+        },
+        {
+          "heading": "2. Soak and rinse",
+          "body": "Wash loose dust and sand off so nothing gets dragged across the glass."
+        },
+        {
+          "heading": "3. Soften and dissolve",
+          "body": "Use products matched to each residue (paint, silicone, adhesive or cement) to loosen it before any tool goes near the glass."
+        },
+        {
+          "heading": "4. Check the glass",
+          "body": "Is it toughened (look for its standards compliance stamp), coated or tinted?"
+        },
+        {
+          "heading": "5. Agree the method with the owner",
+          "body": "Some residues can come off more than one way. A good cleaner explains the options and what each one risks on your glass (a blade on toughened glass, for example), and you choose. Tinted, Low-E and other specialised glass gets non-abrasive methods only. Try the chosen method on a small corner first."
+        },
+        {
+          "heading": "6. Tracks, frames and sills",
+          "body": "Vacuum render dust and sand out of sliding door and window tracks, and wipe frames and sills."
+        },
+        {
+          "heading": "7. Final wash and walk-through",
+          "body": "Finish with pure water for a streak-free result, then check every pane with you."
+        }
+      ],
+      "after": "At Aspect, we use the method you choose and follow the glass maker's instructions as closely as we can. On tinted, Low-E and other specialised glass, we only use non-abrasive methods. In the rare case we can't get the finish you want, we do our best and tell you.<br/><br/>Our Supreme package and our commercial <a href='/services/commercial-window-cleaning' class='text-action-gold hover:underline font-semibold'>builders post-construction glass detailing</a> cover plaster, render, paint overspray, silicone and sticker removal. For what a visit looks like from start to finish, see <a href='/blog/what-to-expect-professional-window-clean-perth' class='text-action-gold hover:underline font-semibold'>what to expect from a professional window clean</a>."
+    },
+    {
+      // Four months: Home Building Contracts Act 1991 (WA), s 11. Contract values, time limits and phone number:
+      // https://www.wa.gov.au/organisation/building-and-energy/building-or-renovating-your-home and
+      // https://www.wa.gov.au/government/multi-step-guides/building-dispute-resolution (read December 2026).
+      "heading": "New build? Check the glass before handover",
+      "body": "In Western Australia, the Home Building Contracts Act 1991 makes your builder fix, at their own cost, defects you notify <strong>in writing within four months of practical completion</strong> (section 11). According to the WA Government's Building and Energy pages, the Act covers new homes and renovations under fixed-price contracts between $7,500 and $500,000. Complaint time limits vary, some as short as three years, so act early.<br/><br/>What that means for your windows:",
+      "bullets": [
+        { "label": "", "body": "<strong>Inspect every pane in good light,</strong> looking along the glass at an angle, where scratches and etching show up." },
+        { "label": "", "body": "<strong>Photograph any scratches, chips or etching,</strong> and put them in writing to your builder." },
+        { "label": "", "body": "<strong>Book the professional clean after the last trade has left,</strong> including the painters and the floor sanders." },
+        { "label": "", "body": "<strong>Book it soon enough</strong> that anything the clean uncovers can still go to your builder in writing within the four months." },
+        { "label": "", "body": "<strong>Tell your window cleaner about any marks you found,</strong> so everyone knows what was there before the clean." }
+      ],
+      "after": "This is general information, not legal advice. Check your contract, or ask Building and Energy on 1300 489 099."
+    },
+    {
+      // Pilkington ATS-104; Viridian, Glass Cleaning Guide, p. 6.
+      "heading": "For builders, site managers and fit-out handovers",
+      "body": "Pilkington's guidance is that protecting glass on site is usually the head contractor's job, and that glass should be washed during construction as well as after it, for as long as alkali keeps washing off new concrete and masonry. Viridian adds that every trade should leave glass protection in place, and that temporary screens should go up for welding, sandblasting and floor sanding near glass.<br/><br/>In practice:",
+      "bullets": [
+        { "label": "", "body": "<strong>Wash the glass as you go,</strong> not just at the end. Cement wash that sits for weeks is the expensive kind." },
+        { "label": "", "body": "<strong>Brief the trades</strong> that work near glass: painters, renderers, tilers and welders." },
+        { "label": "", "body": "<strong>Allow time in the program</strong> for the glass detail before handover. It's slower than a maintenance clean." }
+      ],
+      "after": "We do builders and fit-out handover cleans across Perth, from shopfronts to multi-storey glass. Our pure-water poles reach up to four storeys from the ground, and our team includes licensed EWP operators. See our <a href='/services/commercial-window-cleaning' class='text-action-gold hover:underline font-semibold'>commercial window cleaning</a> and <a href='/services/commercial-cleaning' class='text-action-gold hover:underline font-semibold'>commercial and handover cleaning</a> services."
+    },
+    {
+      // How builders cleans are priced: Ahmed, 22 Dec 2026. The pricing page says the same.
+      "heading": "What does a builders clean cost?",
+      "body": "Every site is different. Some builders leave the glass almost clean, and others leave render on every pane. So for a builders clean we price by the number of panes and how much build-up is on them:",
+      "bullets": [
+        { "label": "", "body": "<strong>Every window at our usual rate.</strong>" },
+        { "label": "", "body": "<strong>Supreme detailing on top, only for the windows that need it.</strong> Any window with build-up left on it, such as render, paint, silicone or tape, needs our Supreme detailing." },
+        { "label": "", "body": "<strong>Light build-up:</strong> when it's easy to see how much there is, we can often give you one price for the whole job up front." },
+        { "label": "", "body": "<strong>Heavy build-up:</strong> we quote our usual rate for all the windows and tell you which ones need detailing. The detailing is charged separately once it's done." },
+        { "label": "", "body": "<strong>More than one house on the site?</strong> We can offer a bulk discount." }
+      ],
+      "after": "For homes, our <strong>Supreme</strong> detailing package covers paint overspray, plaster, render, silicone and sticker removal, plus deep-cleaned tracks and flyscreens (<a href='/pricing' class='text-action-gold hover:underline font-semibold'>see pricing</a>, and our <a href='/services/residential-window-cleaning' class='text-action-gold hover:underline font-semibold'>residential window cleaning</a> service). For a home renovation, use the estimator on our pricing page and choose \"Construction / Coastal / Renovation\" as the window condition. For custom architectural homes, multi-storey commercial buildings and strata complexes, we offer free on-site assessments."
+    },
+    {
+      "heading": "A real job: Subiaco, from renovation to auction",
+      "body": "After a major renovation and repaint in Subiaco, the glass was covered in paint marks, oil residue and construction dust. The home had big modern panes, sliding doors, delicate older windows, skylights and a glass pool fence. We did the post-renovation builders clean, then came back for the pre-sale clean and a final touch-up in auction week. <a href='/case-studies/post-renovation-to-auction-window-cleaning-subiaco' class='text-action-gold hover:underline font-semibold'>Read the Subiaco case study</a>."
+    },
+    {
+      // Blades: Viridian, Glass Cleaning Guide, p. 3. Solvents and graffiti removers: the same guide, p. 6. Concrete: Pilkington ATS-104.
+      "heading": "Common questions",
+      "subsections": [
+        {
+          "heading": "Can I use a razor blade to get paint off new windows?",
+          "body": "Not yourself. Viridian won't cover damage caused by razor blades or metal scrapers, and on toughened glass a blade can drag stuck particles across the pane. Soften the paint first, and leave stubborn spots to a professional who checks the glass type first."
+        },
+        {
+          "heading": "How do I get paint off windows after painting?",
+          "body": "Viridian suggests solvents or graffiti removers rather than blades, checked first to make sure they won't damage the glass. Dried paint on toughened, coated or tinted glass is a job for a professional."
+        },
+        {
+          "heading": "How soon should I clean concrete or render off glass?",
+          "body": "The same day if you can, while it's wet. Left for a few days, alkali from concrete can etch glass for good."
+        },
+        {
+          "heading": "When should I book the clean?",
+          "body": "After the last trade has finished, especially the painters and floor sanders. On a new build, check the glass yourself before handover, and put any damage in writing to your builder."
+        }
+      ]
+    }
+  ],
+  "conclusion": "New glass deserves a careful first clean. Rinse before you wipe, get wet concrete off fast, don't take a blade or steel wool to it yourself, and check the glass before handover. If your build or renovation is wrapping up, <a href='/contact' class='text-action-gold hover:underline font-semibold'>tell us what's on the glass</a> and we'll quote a builders clean that gets it off safely."
 }
 ];
