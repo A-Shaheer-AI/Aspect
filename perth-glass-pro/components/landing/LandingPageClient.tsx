@@ -97,7 +97,8 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
         }
         setIsSubmitting(true);
         try {
-            const attribution = getLeadAttribution("Landing Page - Hero Quote Form");
+            // The hero form and the pop-up share this handler, so each says which one was filled in.
+            const attribution = getLeadAttribution(modalOpen ? "Landing Page - Quote Pop-up" : "Landing Page - Hero Quote Form");
             const combinedMessage = `${formData.promo || ""}${includeTracks ? " | Deep Track Restoration Add-On Requested" : ""}`.trim();
             const result = await sendLeadEmail({
                 name: formData.name,
@@ -107,7 +108,7 @@ export default function WindowCleaningAdsPage({ reviewsBlock, staticMiddle, prom
                 ...attribution,
             });
             if (result.success) {
-                trackFormCompleted("landing_quote");
+                trackFormCompleted(modalOpen ? "landing_quote_popup" : "landing_quote");
                 setSubmitted(true);
             } else {
                 setFormError(result.error || "Failed to send request. Please try again or call 0426 996 192.");

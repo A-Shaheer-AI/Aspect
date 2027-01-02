@@ -39,10 +39,27 @@ const STORAGE_KEYS = {
     UTM_CONTENT: "aspect_lead_utm_content",
 };
 
+// Facebook puts an fbclid on ordinary links too, so that one alone doesn't prove an ad.
+const AD_CLICK_KEYS = [STORAGE_KEYS.GCLID, STORAGE_KEYS.GBRAID, STORAGE_KEYS.WBRAID, STORAGE_KEYS.MSCLKID];
+const isPaidMedium = (medium: string) => /^(cpc|ppc|paid)/i.test(medium);
+
+function clearLastVisit() {
+    try {
+        Object.values(STORAGE_KEYS).forEach((key) => {
+            sessionStorage.removeItem(key);
+            localStorage.removeItem(key);
+        });
+    } catch {
+        // Ignore browsers that block storage
+    }
+}
+
 function safeGetStorage(key: string): string {
     if (typeof window === "undefined") return "";
     try {
-        return sessionStorage.getItem(key) || localStorage.getItem(key) || "";
+        // This tab's visit if it has one, otherwise the last one kept on this device. Never a bit of each.
+        const visit = sessionStorage.getItem(STORAGE_KEYS.LANDING_URL) ? sessionStorage : localStorage;
+        return visit.getItem(key) || "";
     } catch {
         return "";
     }
@@ -92,14 +109,21 @@ export function initAttribution(): void {
         const utmTerm = searchParams.get("utm_term") || searchParams.get("keyword") || "";
         const utmContent = searchParams.get("utm_content") || "";
 
-        const hasAdOrUtm = Boolean(
-            gclid || gbraid || wbraid || fbclid || msclkid || utmSource || utmCampaign
-        );
+        const hasAdClick = Boolean(gclid || gbraid || wbraid || msclkid) || isPaidMedium(utmMedium);
+        const hasAdOrUtm = hasAdClick || Boolean(fbclid || utmSource || utmCampaign);
 
         const existingLanding = safeGetStorage(STORAGE_KEYS.LANDING_URL);
 
-        // Record if this is a fresh session OR if a new paid click arrived
-        if (!existingLanding || hasAdOrUtm) {
+        // A tagged link replaces everything kept from the visit before, so two visits never mix. The same link again
+        // (this also runs when a form is sent) changes nothing, and an ad click only gives way to a newer one.
+        const cameFromAd = AD_CLICK_KEYS.some((key) => safeGetStorage(key)) || isPaidMedium(safeGetStorage(STORAGE_KEYS.UTM_MEDIUM));
+        const isNewArrival = hasAdOrUtm
+            && window.location.search !== safeGetStorage(STORAGE_KEYS.FULL_QUERY)
+            && (hasAdClick || !cameFromAd);
+
+        // Record if this is a first visit OR if a new tagged arrival came in
+        if (!existingLanding || isNewArrival) {
+            clearLastVisit();
             safeSetStorage(STORAGE_KEYS.LANDING_URL, window.location.href);
             safeSetStorage(STORAGE_KEYS.FULL_QUERY, window.location.search);
             safeSetStorage(STORAGE_KEYS.LANDING_TIME, new Date().toISOString());
@@ -185,6 +209,12 @@ export function determineSourceSummary(data: {
     return "Direct Visit / Organic";
 }
 
+/** The page they're on, for a form that appears on several: "Home", "Pricing", "Subiaco". */
+export function currentPageName(): string {
+    const slug = typeof window === "undefined" ? "" : window.location.pathname.split("/").filter(Boolean).pop() || "home";
+    return slug.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+}
+
 /**
  * Returns complete standardized attribution to attach to any form submission.
  * Guaranteed to never return empty strings for landingUrl, submissionUrl, or sourceSummary.
@@ -219,7 +249,7 @@ export function getLeadAttribution(formName = "Website Form"): LeadAttribution {
     const utmCampaign = safeGetStorage(STORAGE_KEYS.UTM_CAMPAIGN) || undefined;
     const utmTerm = safeGetStorage(STORAGE_KEYS.UTM_TERM) || undefined;
     const utmContent = safeGetStorage(STORAGE_KEYS.UTM_CONTENT) || undefined;
-    const landingTime = safeGetStorage(STORAGE_KEYS.LANDING_TIME) || new Date().toISOString();
+    const landingTime = safeGetStorage(STORAGE_KEYS.LANDING_TIME) || undefined;
     const device = detectDevice();
 
     const sourceSummary = determineSourceSummary({

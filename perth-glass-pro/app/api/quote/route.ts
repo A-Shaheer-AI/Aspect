@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
         const refererHeader = request.headers.get("referer") || "";
         const submissionUrl = (data.submissionUrl as string) || (data.sourceUrl as string) || refererHeader || "https://aspectwindowcleaning.com.au/landing";
         const landingUrl = (data.landingUrl as string) || submissionUrl;
-        const formName = (data.formName as string) || (data.quoteType as string) || (isFormSubmit ? "Native Form Fallback POST" : "Direct API Quote");
+        const formName = (data.formName as string) || (data.quoteType as string) || (isFormSubmit ? "Website Form (sent before the page finished loading)" : "Direct API Quote");
 
         const rawPhone = (data.phone as string) || "";
         const cleanPhone = sanitizePhoneInput(rawPhone);
@@ -71,10 +71,17 @@ export async function POST(request: NextRequest) {
                 sourceSummary: (data.sourceSummary as string) || undefined,
                 formName: formName,
                 gclid: (data.gclid as string) || undefined,
+                gbraid: (data.gbraid as string) || undefined,
+                wbraid: (data.wbraid as string) || undefined,
+                fbclid: (data.fbclid as string) || undefined,
+                msclkid: (data.msclkid as string) || undefined,
                 utmCampaign: (data.utmCampaign as string) || undefined,
                 utmSource: (data.utmSource as string) || undefined,
                 utmMedium: (data.utmMedium as string) || undefined,
+                utmTerm: (data.utmTerm as string) || undefined,
+                utmContent: (data.utmContent as string) || undefined,
                 device: (data.device as string) || undefined,
+                landingTime: (data.landingTime as string) || undefined,
             });
         } catch (mailErr) {
             console.error("Lead email notification error:", mailErr);

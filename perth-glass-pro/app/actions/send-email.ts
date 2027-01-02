@@ -34,6 +34,8 @@ export interface LeadEmailData {
     message?: string;
     isUrgent?: boolean;
     flexibleNotes?: string;
+    /** yyyy-mm-dd, or "Flexible" */
+    preferredDate?: string;
     quoteType?: string;
     anonId?: string;
 
@@ -111,6 +113,7 @@ export async function sendLeadEmail(data: LeadEmailData) {
         let extractedFbclid = data.fbclid || "";
         let extractedMsclkid = data.msclkid || "";
         let extractedKeyword = data.utmTerm || "";
+        let extractedContent = data.utmContent || "";
         let extractedDevice = data.device || "";
         let extractedCampaign = data.utmCampaign || "";
         let extractedSource = data.utmSource || "";
@@ -127,6 +130,7 @@ export async function sendLeadEmail(data: LeadEmailData) {
                 if (!extractedFbclid) extractedFbclid = u.searchParams.get("fbclid") || "";
                 if (!extractedMsclkid) extractedMsclkid = u.searchParams.get("msclkid") || "";
                 if (!extractedKeyword) extractedKeyword = u.searchParams.get("utm_term") || u.searchParams.get("keyword") || "";
+                if (!extractedContent) extractedContent = u.searchParams.get("utm_content") || "";
                 if (!extractedDevice) extractedDevice = u.searchParams.get("device") || "";
                 if (!extractedCampaign) extractedCampaign = u.searchParams.get("utm_campaign") || "";
                 if (!extractedSource) extractedSource = u.searchParams.get("utm_source") || "";
@@ -182,10 +186,26 @@ export async function sendLeadEmail(data: LeadEmailData) {
             return data.scope;
         })();
 
+        const displayDate = (() => {
+            if (!data.preferredDate) return null;
+            const day = new Date(`${data.preferredDate}T00:00:00Z`);
+            if (Number.isNaN(day.getTime())) return data.preferredDate;
+            return day.toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+        })();
+
+        // When they first came to the site, or last clicked an ad. Long before the enquiry means the source is from then.
+        const displayArrived = (() => {
+            const at = new Date(data.landingTime || "");
+            if (Number.isNaN(at.getTime())) return null;
+            return `${at.toLocaleString("en-AU", { timeZone: "Australia/Perth", dateStyle: "medium", timeStyle: "short" })} (Perth time)`;
+        })();
+
+        const displaySourceMedium = [extractedSource, extractedMedium].filter(Boolean).join(" / ");
+
         const displayPackagePrice = (() => {
             if (data.packagePrice) return data.packagePrice;
             if (data.message && data.message.includes("Selected Price:")) {
-                const match = data.message.match(/Selected Price:\s*(.+)/i);
+                const match = data.message.match(/Selected Price:\s*([^|\n]+)/i);
                 if (match) return match[1].trim();
             }
             return null;
@@ -194,7 +214,8 @@ export async function sendLeadEmail(data: LeadEmailData) {
         const displayNotes = (() => {
             let notes = (data.message || data.flexibleNotes || "").trim();
             if (notes.startsWith("Selected Price:")) {
-                const remainder = notes.replace(/^Selected Price:[^\n]*\n?/i, "").trim();
+                // The price has its own row above. What follows it, like the track add-on, must stay.
+                const remainder = notes.replace(/^Selected Price:[^|\n]*[|\n]?/i, "").trim();
                 return remainder || null;
             }
             return notes || null;
@@ -213,6 +234,14 @@ export async function sendLeadEmail(data: LeadEmailData) {
             scope: escapeHtml(displayScope),
             bedrooms: escapeHtml(data.bedrooms),
             condition: escapeHtml(data.condition),
+            preferredDate: escapeHtml(displayDate),
+            arrived: escapeHtml(displayArrived),
+            gbraid: escapeHtml(extractedGbraid),
+            wbraid: escapeHtml(extractedWbraid),
+            fbclid: escapeHtml(extractedFbclid),
+            msclkid: escapeHtml(extractedMsclkid),
+            sourceMedium: escapeHtml(displaySourceMedium),
+            adContent: escapeHtml(extractedContent),
             source: escapeHtml(displaySource),
             form: escapeHtml(displayForm),
             landing: escapeHtml(displayLanding),
@@ -258,9 +287,15 @@ export async function sendLeadEmail(data: LeadEmailData) {
                         </tr>
                     </table>
 
-                    ${displayStoreys || displayTier || displayPackagePrice || displayScope || data.bedrooms || data.condition ? `
+                    ${displayStoreys || displayTier || displayPackagePrice || displayScope || data.bedrooms || data.condition || displayDate ? `
                     <h2 style="color: #0F2B4C; margin-top: 30px;">Property & Package Details</h2>
                     <table style="width: 100%; border-collapse: collapse;">
+                        ${displayDate ? `
+                        <tr>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Preferred Date:</strong></td>
+                            <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: #0F2B4C;">${safe.preferredDate}</td>
+                        </tr>
+                        ` : ""}
                         ${displayStoreys ? `
                         <tr>
                             <td style="padding: 8px 0; border-bottom: 1px solid #e2e8f0; width: 35%;"><strong>Storeys:</strong></td>
@@ -336,7 +371,7 @@ export async function sendLeadEmail(data: LeadEmailData) {
                                     </a>
                                 </td>
                             </tr>
-                            ${displaySubmission && displaySubmission !== displayLanding ? `
+                            ${displaySubmission ? `
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Submission Page:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; word-break: break-all;">
@@ -352,6 +387,22 @@ export async function sendLeadEmail(data: LeadEmailData) {
                                     ${safe.referrer}
                                 </td>
                             </tr>
+                            ${displayArrived ? `
+                            <tr>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Arrived:</strong></td>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C; word-break: break-all;">
+                                    ${safe.arrived}
+                                </td>
+                            </tr>
+                            ` : ""}
+                            ${displaySourceMedium ? `
+                            <tr>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Source / Medium:</strong></td>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C; word-break: break-all;">
+                                    ${safe.sourceMedium}
+                                </td>
+                            </tr>
+                            ` : ""}
                             ${extractedGclid ? `
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Google Click ID (GCLID):</strong></td>
@@ -360,11 +411,51 @@ export async function sendLeadEmail(data: LeadEmailData) {
                                 </td>
                             </tr>
                             ` : ""}
+                            ${extractedGbraid ? `
+                            <tr>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Google Click ID (GBRAID):</strong></td>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C; word-break: break-all;">
+                                    ${safe.gbraid}
+                                </td>
+                            </tr>
+                            ` : ""}
+                            ${extractedWbraid ? `
+                            <tr>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Google Click ID (WBRAID):</strong></td>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C; word-break: break-all;">
+                                    ${safe.wbraid}
+                                </td>
+                            </tr>
+                            ` : ""}
+                            ${extractedFbclid ? `
+                            <tr>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Facebook Click ID:</strong></td>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C; word-break: break-all;">
+                                    ${safe.fbclid}
+                                </td>
+                            </tr>
+                            ` : ""}
+                            ${extractedMsclkid ? `
+                            <tr>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Bing Click ID:</strong></td>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C; word-break: break-all;">
+                                    ${safe.msclkid}
+                                </td>
+                            </tr>
+                            ` : ""}
                             ${extractedCampaign || extractedKeyword ? `
                             <tr>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Campaign / Keyword:</strong></td>
                                 <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C;">
                                     ${extractedCampaign ? `Campaign: <strong>${safe.campaign}</strong> ` : ""}${extractedKeyword ? `| Keyword: <em>${safe.keyword}</em>` : ""}
+                                </td>
+                            </tr>
+                            ` : ""}
+                            ${extractedContent ? `
+                            <tr>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;"><strong>Ad Content:</strong></td>
+                                <td style="padding: 7px 0; border-bottom: 1px solid #f1f5f9; color: #0F2B4C; word-break: break-all;">
+                                    ${safe.adContent}
                                 </td>
                             </tr>
                             ` : ""}

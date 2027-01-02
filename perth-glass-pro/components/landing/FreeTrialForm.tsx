@@ -64,6 +64,7 @@ export function FreeTrialForm() {
             method="POST"
             className="flex flex-col gap-3"
         >
+            <input type="hidden" name="formName" value="Landing Page - Free Trial Form (sent before the page finished loading)" />
             <input type="hidden" name="service" value="FREE TRIAL - 2 Windows" />
             <input type="hidden" name="message" value="User requested the 2-window free trial." />
             <input

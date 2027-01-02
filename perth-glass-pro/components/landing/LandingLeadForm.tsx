@@ -61,6 +61,7 @@ export function LeadForm({
             className="flex flex-col gap-2.5 text-left"
         >
             <input type="hidden" name="source" value="landing-lead-form" />
+            <input type="hidden" name="formName" value="Landing Page - Hero Quote Form (sent before the page finished loading)" />
             <input type="hidden" name="service" value="Residential Window Cleaning" />
             <input type="hidden" name="tracksAddon" value={includeTracks ? "Yes - Deep Track Detailing" : "No"} />
             <input

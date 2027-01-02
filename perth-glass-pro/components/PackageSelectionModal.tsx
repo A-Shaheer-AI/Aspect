@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { X, CheckCircle2 } from "lucide-react";
-import { getLeadAttribution } from "@/lib/attribution";
+import { getLeadAttribution, currentPageName } from "@/lib/attribution";
 import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 import { trackFormCompleted } from "@/hooks/useGtm";
 
@@ -44,7 +44,7 @@ export default function PackageSelectionModal({ isOpen, onClose, packageName, pa
         }
         setIsPkgSubmitting(true);
         try {
-            const attribution = getLeadAttribution("Pricing Page - Package Selection Modal");
+            const attribution = getLeadAttribution(`${currentPageName()} Page - Package Selection Modal`);
             const res = await fetch("/api/quote", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

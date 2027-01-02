@@ -5,7 +5,7 @@ import { X, ArrowRight, Loader2, CheckCircle, Home, Building2, MapPin, Sparkles 
 import { sendLeadEmail } from "@/app/actions/send-email";
 import { trackFormStart, trackFormStep2, trackFormCompleted } from "@/hooks/useGtm";
 import { getOpinlyAnonId, identifyOpinly } from "@/lib/opinly-client";
-import { getLeadAttribution } from "@/lib/attribution";
+import { getLeadAttribution, currentPageName } from "@/lib/attribution";
 import { isValidPhoneInput, sanitizePhoneInput } from "@/lib/phone";
 
 interface QuoteModalProps {
@@ -88,7 +88,7 @@ export default function QuoteModal({
             if (formData.email) {
                 identifyOpinly(formData.email);
             }
-            const attribution = getLeadAttribution(`Quote Modal (${quoteType || "General"})`);
+            const attribution = getLeadAttribution(`Quote Pop-up - ${currentPageName()} Page (${quoteType})`);
             const cleanPhone = sanitizePhoneInput(formData.phone);
             const result = await sendLeadEmail({
                 name: formData.name.trim(),
